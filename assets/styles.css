@@ -805,3 +805,471 @@ address {
 	align-items: center;
 	min-height: 2.75rem;
 }
+
+/* ==========================================================================
+   Interactive layer (progressive enhancement; see assets/app.js)
+   ========================================================================== */
+[hidden] {
+	display: none !important;
+}
+
+.js .lens-panel[data-hidden] {
+	display: none;
+}
+
+/* Frame drawings: colours come from the parent's data-colour */
+.frame {
+	--frame: #1e2629;
+	--lens: rgb(30 38 41 / 0.08);
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.frame__lens {
+	fill: var(--lens);
+}
+
+.frame__rim,
+.frame__line {
+	fill: none;
+	stroke: var(--frame);
+	stroke-width: 7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: stroke 0.35s ease;
+}
+
+.frame__lens {
+	transition: fill 0.35s ease;
+}
+
+[data-colour="ecaille"] .frame { --frame: #6b3e26; --lens: rgb(107 62 38 / 0.1); }
+[data-colour="dore"] .frame { --frame: #a8842f; --lens: rgb(168 132 47 / 0.08); }
+[data-colour="rouge"] .frame,
+.frame.c-rouge { --frame: #cc0000; --lens: rgb(204 0 0 / 0.07); }
+[data-colour="cristal"] .frame { --frame: #7d8f95; --lens: rgb(125 143 149 / 0.06); }
+
+/* Floating glasses over the hero photo */
+.hero__photo {
+	position: relative;
+}
+
+.hero__glasses {
+	position: absolute;
+	right: -0.75rem;
+	bottom: -1.5rem;
+	width: min(42%, 13rem);
+	padding: 0.9rem 1rem;
+	border-radius: 1.25rem;
+	background: #fff;
+	box-shadow: 0 16px 36px -14px rgb(30 38 41 / 0.35);
+}
+
+.frame--float {
+	animation: uv-float 5s ease-in-out infinite;
+}
+
+@keyframes uv-float {
+	0%, 100% { transform: translateY(0) rotate(-3deg); }
+	50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* Chips and swatches (native radios, styled) */
+.chips,
+.swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+}
+
+.chips legend,
+.swatches legend {
+	width: 100%;
+	margin-bottom: 0.5rem;
+	padding: 0;
+	font-weight: 700;
+}
+
+.chip,
+.swatch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: #fff;
+	cursor: pointer;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip input,
+.swatch input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.chip:has(input:checked) {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: #fff;
+}
+
+.swatch:has(input:checked) {
+	border-color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.chip:has(input:focus-visible),
+.swatch:has(input:focus-visible) {
+	outline: 3px solid var(--red);
+	outline-offset: 3px;
+}
+
+.chip:hover,
+.swatch:hover {
+	border-color: var(--ink);
+}
+
+.swatch__dot {
+	width: 1.1rem;
+	height: 1.1rem;
+	border-radius: 50%;
+	background: var(--sw);
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
+}
+
+/* Frame finder */
+.finder__app {
+	margin-top: 1.5rem;
+	padding: clamp(1.25rem, 3vw, 2.5rem);
+	border-radius: var(--radius-lg);
+	background: var(--mist);
+}
+
+.finder__advice {
+	max-width: 46rem;
+	min-height: 3.2em;
+	color: var(--grey);
+}
+
+.shapes {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: repeat(2, 1fr);
+	margin: 0 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 48rem) {
+	.shapes {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (min-width: 72rem) {
+	.shapes {
+		grid-template-columns: repeat(6, 1fr);
+	}
+}
+
+.shape {
+	position: relative;
+	display: grid;
+	gap: 0.6rem;
+	justify-items: center;
+	padding: 1.1rem 0.9rem 0.9rem;
+	border: 2px solid transparent;
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--notes);
+	transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.shape .frame {
+	opacity: 0.35;
+	transition: opacity 0.3s ease;
+}
+
+.shape.is-match .frame {
+	opacity: 1;
+}
+
+.shape.is-match {
+	border-color: var(--red);
+	color: var(--ink);
+	transform: translateY(-3px);
+}
+
+.shape.is-match::after {
+	content: "Conseillée";
+	position: absolute;
+	top: -0.7rem;
+	right: 0.6rem;
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background: var(--red);
+	color: #fff;
+	font-size: 0.6875rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+.shape .frame {
+	max-width: 9.5rem;
+}
+
+.shape__name {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.finder__fallback {
+	display: grid;
+	gap: 1rem;
+	margin: 1.5rem 0 0;
+}
+
+.finder__fallback dt {
+	font-weight: 700;
+}
+
+.finder__fallback dd {
+	margin: 0;
+	color: var(--grey);
+}
+
+/* Lens explainer */
+.lenses__card {
+	display: grid;
+	gap: 2rem;
+	align-items: center;
+	padding: clamp(1.5rem, 4vw, 3.5rem);
+	border-radius: var(--radius-lg);
+	background: var(--gradient);
+}
+
+@media (min-width: 60rem) {
+	.lenses__card {
+		grid-template-columns: 1.2fr 1fr;
+	}
+}
+
+.lens-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.25rem 0 1rem;
+}
+
+.lens-tabs [role="tab"] {
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.lens-tabs [role="tab"][aria-selected="true"] {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: #fff;
+}
+
+.lens-panel h3 {
+	margin-top: 1rem;
+}
+
+.lens-panel p {
+	max-width: 36rem;
+	color: var(--grey);
+}
+
+.toggle {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+	color: var(--grey);
+	font-size: 0.9375rem;
+}
+
+.lens-demo {
+	display: block;
+	width: 100%;
+	max-width: 26rem;
+	margin-inline: auto;
+	filter: drop-shadow(0 18px 30px rgb(30 38 41 / 0.18));
+}
+
+.lens-demo rect,
+.lens-demo g,
+.lens-demo path {
+	transition: opacity 0.7s ease;
+}
+
+.ld-prog,
+.ld-zones,
+.ld-tint,
+.ld-blue {
+	opacity: 0;
+}
+
+.ld-glare {
+	opacity: 0.35;
+}
+
+[data-mode="zones-1"] .ld-single,
+.lenses__demo:not([data-mode]) .ld-single {
+	opacity: 1;
+}
+
+.ld-single {
+	opacity: 0;
+}
+
+[data-mode="zones-3"] .ld-prog,
+[data-mode="zones-3"] .ld-zones {
+	opacity: 1;
+}
+
+[data-mode="photo"].is-sun .ld-tint {
+	opacity: 0.6;
+}
+
+[data-mode="reflet"] .ld-glare {
+	opacity: 0.75;
+}
+
+[data-mode="reflet"].no-glare .ld-glare {
+	opacity: 0;
+}
+
+[data-mode="bleu"] .ld-blue {
+	opacity: 0.22;
+}
+
+/* Message builder */
+.builder__card {
+	display: grid;
+	gap: 2rem;
+	padding: clamp(1.5rem, 4vw, 3.5rem);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+}
+
+@media (min-width: 60rem) {
+	.builder__card {
+		grid-template-columns: 1fr 1.3fr;
+		align-items: start;
+	}
+}
+
+.field {
+	display: grid;
+	gap: 0.4rem;
+	margin-bottom: 1rem;
+	font-weight: 700;
+}
+
+.field select {
+	max-width: 20rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 0.9rem;
+	border: 1px solid var(--ink);
+	border-radius: 0.6rem;
+	background: #fff;
+	color: var(--ink);
+	font: inherit;
+	font-weight: 500;
+}
+
+.builder__preview {
+	padding: 1rem 1.25rem;
+	border-radius: var(--radius);
+	background: #e7f8ee;
+	color: var(--ink);
+}
+
+.builder__preview q {
+	quotes: "« " " »";
+	font-weight: 600;
+}
+
+/* Store photos */
+.gallery {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: 2fr 1fr;
+	align-items: end;
+}
+
+.zoom {
+	display: block;
+	position: relative;
+	border-radius: var(--radius-lg);
+	cursor: zoom-in;
+}
+
+.zoom img {
+	transition: transform 0.4s ease;
+}
+
+.zoom:hover img {
+	transform: scale(1.02);
+}
+
+.zoom--small img {
+	aspect-ratio: 3 / 4;
+}
+
+.zoom-dialog {
+	max-width: min(92vw, 64rem);
+	padding: 0.75rem;
+	border: 0;
+	border-radius: var(--radius-lg);
+	background: #fff;
+}
+
+.zoom-dialog::backdrop {
+	background: rgb(30 38 41 / 0.75);
+}
+
+.zoom-dialog img {
+	max-height: 80vh;
+	border-radius: var(--radius);
+}
+
+.zoom-dialog form {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.frame--float {
+		animation: none;
+	}
+
+	.shape.is-match {
+		transform: none;
+	}
+}

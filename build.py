@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import interactive as ix
+
 ROOT = Path(__file__).parent
 SITE = "https://budeny.github.io/uvision/"
 BASE_PATH = "/uvision/"
@@ -169,7 +171,7 @@ DESCRIPTION = "UVISION, centre optique à Meknès : lunettes de vue et de soleil
 def head(title, description, path, robots="index, follow, max-image-preview:large", extra=""):
     canonical = f'<link rel="canonical" href="{SITE}{path}">' if path is not None else ""
     return f"""<!doctype html>
-<html lang="fr-MA">
+<html lang="fr-MA" data-wa="{FACTS['whatsapp']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -195,6 +197,7 @@ def head(title, description, path, robots="index, follow, max-image-preview:larg
 <link rel="preload" href="{BASE_PATH}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{BASE_PATH}assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {extra}<link rel="stylesheet" href="{BASE_PATH}assets/styles.css">
+<script src="{BASE_PATH}assets/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -237,7 +240,8 @@ def build_index():
 <a class="logo" href="{BASE_PATH}"><img src="assets/img/logo-uvision.png" width="720" height="270" alt="UVISION, centre optique — accueil"></a>
 <nav class="nav" aria-label="Navigation principale">
 <a href="#services">Services</a>
-<a href="#comment">Comment ça se passe</a>
+<a href="#formes">Montures</a>
+<a href="#verres">Verres</a>
 <a href="#magasin">Le magasin</a>
 <a href="#questions">Questions</a>
 </nav>
@@ -256,7 +260,7 @@ def build_index():
 </div>
 <p class="note">{fr("Un message n’est pas un rendez-vous confirmé : nous vous répondons pendant les horaires d’ouverture.")}</p>
 </div>
-<div class="hero__photo">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 34rem, 100vw", "L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage noir et blanc", eager=True, w=1024, h=575)}</div>
+<div class="hero__photo">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 34rem, 100vw", "L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage noir et blanc", eager=True, w=1024, h=575)}{ix.hero_glasses()}</div>
 </div></div></section>
 
 <section class="facts" aria-label="En bref"><div class="wrap"><ul>
@@ -273,6 +277,7 @@ def build_index():
 <ul class="tiles">{tiles}</ul>
 </div></section>
 
+{ix.finder_section(wa)}
 <section id="comment" aria-labelledby="comment-titre"><div class="wrap"><div class="steps__card">
 <h2 id="comment-titre">Vos lunettes en trois étapes</h2>
 <ol>
@@ -282,8 +287,12 @@ def build_index():
 </ol>
 </div></div></section>
 
+{ix.lenses_section()}
 <section id="magasin" aria-labelledby="magasin-titre"><div class="wrap store">
-<div>{picture("magasin-facade", [640, 1080], "(min-width: 60rem) 34rem, 100vw", "La façade du magasin UVISION à Meknès, avec son enseigne rouge", w=1080, h=840)}</div>
+<div class="gallery">
+<a class="zoom" href="assets/img/magasin-facade-1080.jpg" data-zoom data-alt="La façade du magasin UVISION à Meknès, avec son enseigne rouge">{picture("magasin-facade", [640, 1080], "(min-width: 60rem) 34rem, 100vw", "La façade du magasin UVISION à Meknès, avec son enseigne rouge (agrandir)", w=1080, h=840)}</a>
+<a class="zoom zoom--small" href="assets/img/magasin-interieur-1024.jpg" data-zoom data-alt="L’intérieur du magasin UVISION : murs de montures, comptoir et carrelage">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 16rem, 50vw", "L’intérieur du magasin UVISION (agrandir)", w=1024, h=575)}</a>
+</div>
 <div>
 <span class="pill">Le magasin</span>
 <h2 id="magasin-titre">Opticien UVISION à Meknès : adresse et horaires</h2>
@@ -299,6 +308,7 @@ def build_index():
 </div>
 </div></section>
 
+{ix.builder_section(FACTS['whatsapp'])}
 <section aria-labelledby="avis-titre"><div class="wrap"><div class="reviews__card">
 <div><span class="pill">Avis</span><h2 id="avis-titre">Ce que disent nos clients</h2>
 <p class="lead">{fr("Les avis de nos clients sont publics sur notre fiche Google. Nos montures et nos conseils sont aussi sur Instagram.")}</p></div>
@@ -316,6 +326,7 @@ def build_index():
 </main>
 
 {FOOTER}
+<dialog class="zoom-dialog" data-zoom-dialog aria-label="Photo du magasin"><form method="dialog"><button class="btn btn--small zoom-dialog__close" type="submit">Fermer</button></form><div data-zoom-slot></div></dialog>
 <nav class="phonebar" aria-label="Contact rapide">
 <a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
 <a class="btn btn--line" href="{TEL}">Appeler</a>
