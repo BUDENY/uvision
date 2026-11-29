@@ -731,3 +731,77 @@ section {
 .contact-list .i {
 	margin-top: 0;
 }
+
+/* SEO / social pass */
+address {
+	font-style: normal;
+}
+
+.strip__links {
+	display: inline-flex;
+	gap: 1.5rem;
+}
+
+.note-inline {
+	color: inherit;
+	font-size: 0.875em;
+	opacity: 0.85;
+}
+
+.footer-social,
+.social {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-social a,
+.social a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 2.75rem;
+}
+
+.footer-social .i {
+	width: 1.35rem;
+	height: 1.35rem;
+}
+
+.footer .copyright {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.btns--stack {
+	margin: 0;
+}
+
+@media (min-width: 48rem) {
+	.btns--stack {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+.crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+	color: var(--notes);
+	font-size: 0.875rem;
+}
+
+.crumbs li + li::before {
+	content: "/";
+	margin-inline-end: 0.5rem;
+}
+
+.crumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
