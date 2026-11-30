@@ -66,14 +66,14 @@ def frame_svg(shape, cls="frame", title=None):
     return (
         f'<svg class="{cls}" viewBox="0 0 240 110" {label}>'
         f'<g class="frame__lens">{LENS[shape]}</g>'
-        f'<path class="frame__line" d="{BRIDGE[shape]} {TEMPLE}"/>'
-        f'<g class="frame__rim">{LENS[shape]}</g>'
+        f'<path class="frame__line" pathLength="1" d="{BRIDGE[shape]} {TEMPLE}"/>'
+        f'<g class="frame__rim">{LENS[shape].replace("/>", " pathLength=" + chr(39) + "1" + chr(39) + "/>")}</g>'
         "</svg>"
     ).replace("'", '"')
 
 
 def hero_glasses():
-    return f'<div class="hero__glasses" aria-hidden="true">{frame_svg("papillon", "frame frame--float c-rouge")}</div>'
+    return f'<div class="hero__glasses" aria-hidden="true">{frame_svg("papillon", "frame frame--float draw c-rouge")}</div>'
 
 
 # ---------------------------------------------------------------- frame finder
@@ -87,7 +87,7 @@ def finder_section(wa):
         for i, (key, name, hexa, _l) in enumerate(COLOURS)
     )
     cards = "".join(
-        f'<li class="shape" data-shape="{key}">{frame_svg(key)}<span class="shape__name">{name}</span></li>'
+        f'<li class="shape" data-shape="{key}">{frame_svg(key, "frame draw")}<span class="shape__name">{name}</span></li>'
         for key, name in SHAPES.items()
     )
     faces_json = html.escape(json.dumps({k: {"name": n, "shapes": s, "text": t} for k, n, s, t in FACES}, ensure_ascii=False), quote=True)

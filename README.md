@@ -1,9 +1,21 @@
-# UVISION — landing page (GitHub Pages)
+# voir.ma — voir by UVISION (static site)
 
-Static page for ads (Google Ads, Meta, TikTok) and other platforms: business identity, services, store, hours, contact, privacy policy and legal notice. No form, no cookies, no trackers.
+Static, multi-page site for UVISION, centre optique à Meknès: SEO landing pages, ads landing page,
+business identity, store, hours, WhatsApp, privacy policy and legal notice. No form, no cookies, no trackers.
 
-- Edit facts and texts in `build.py`, then run `python3 build.py` (it regenerates the HTML pages, sitemap, robots.txt and manifest). Styles are in `assets/styles.css`.
-- Social profiles: add confirmed URLs to `FACTS["social"]` in `build.py`; they appear in the header strip, store section, footer and the business data (`sameAs`).
-- Facts come from the Google Business Profile (read 2026-11-15) and owner confirmations; do not add prices, delivery, stock or medical claims that are not confirmed.
-- If you later add an ads pixel or analytics, update the privacy policy first and add a consent banner.
-- URL: https://budeny.github.io/uvision/ (if the repository or domain changes, update canonical, og:url, JSON-LD, robots.txt, sitemap.xml and the /uvision/ paths in 404.html).
+## Edit and build
+- Facts and texts: `build.py` (pages, FAQ, hours, social links). Interactive parts: `interactive.py`,
+  `assets/app.js`. Styles: `assets/styles.css`.
+- Build: `python3 build.py` (canonical address https://voir.ma/). To preview the build at another
+  address: `SITE_URL=https://example.github.io/uvision/ python3 build.py` (no CNAME is written for *.github.io).
+- Only verified facts (Google Business Profile, owner confirmations). No prices, stock, delivery or
+  medical claims that are not confirmed. Adding analytics or an ads pixel requires a privacy-policy
+  update and a consent banner first.
+
+## Addresses (kept identical in the future WordPress site)
+/  ·  /lunettes-de-vue/  ·  /lunettes-de-soleil/  ·  /lunettes-enfant/  ·  /lentilles-de-contact/  ·
+/examen-de-vue/  ·  /notre-boutique/  ·  /faq/  ·  /mentions-legales/  ·  /politique-de-confidentialite/
+Old addresses `/mentions-legales.html` and `/politique-de-confidentialite.html` forward to the new ones.
+
+## Domain
+voir.ma (registrar Nindo Host) → GitHub Pages. DNS records: see the project docs (docs/url-map.md).

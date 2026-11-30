@@ -1,20 +1,20 @@
 {
-  "name": "UVISION, centre optique",
-  "short_name": "UVISION",
+  "name": "voir.ma by UVISION",
+  "short_name": "voir.ma",
   "lang": "fr-MA",
-  "start_url": "/uvision/",
-  "scope": "/uvision/",
+  "start_url": "./",
+  "scope": "./",
   "display": "browser",
   "background_color": "#FFFFFF",
   "theme_color": "#CC0000",
   "icons": [
     {
-      "src": "/uvision/assets/img/icon-512.png",
+      "src": "assets/img/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/uvision/assets/img/apple-touch-icon.png",
+      "src": "assets/img/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }

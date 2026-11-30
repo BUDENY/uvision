@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Build the UVISION landing site (index, legal pages, 404, sitemap, robots, manifest).
+"""Build voir.ma — the UVISION site (static, multi-page).
 
-Edit the FACTS and texts below, then run:  python3 build.py
+Edit FACTS and the page texts below, then run:  python3 build.py
 Only verified facts belong here (Google Business Profile + owner confirmations).
+
+URLs deliberately match the WordPress site (wp-content/themes/uvision), so moving
+to WordPress later keeps every address: /lunettes-de-vue/, /faq/, /mentions-legales/…
+All internal links and assets are relative, so the site works at any address.
 """
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -13,10 +18,12 @@ from urllib.parse import quote
 import interactive as ix
 
 ROOT = Path(__file__).parent
-SITE = "https://budeny.github.io/uvision/"
-BASE_PATH = "/uvision/"
+SITE = os.environ.get("SITE_URL", "https://voir.ma/")  # canonical address
+ABS = os.environ.get("ABS_PATH", "/")  # absolute path prefix, used by 404.html only
 TODAY = date.today().isoformat()
 NB = " "
+BRAND = "voir.ma"
+BRAND_LONG = "voir.ma by UVISION"
 
 FACTS = {
     "name": "Centre Optique Uvision",
@@ -60,6 +67,8 @@ ICONS = {
     "calendar": "<rect x='3.5' y='5' width='17' height='15.5' rx='1.5'/><path d='M3.5 10h17M8 3v4M16 3v4'/>",
     "star": "<path d='m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/>",
     "instagram": "<rect x='3.5' y='3.5' width='17' height='17' rx='4.5'/><circle cx='12' cy='12' r='3.75'/><path d='M17 7h.01'/>",
+    "check": "<path d='m5 12.5 4.5 4.5L19 7.5'/>",
+    "arrow": "<path d='M5 12h14M13 6l6 6-6 6'/>",
 }
 
 
@@ -82,43 +91,96 @@ def wa(message):
 
 TEL = f"tel:{FACTS['phone_e164']}"
 ADDRESS = f"{FACTS['street']}, {FACTS['city']} {FACTS['postcode']}"
+INSTAGRAM = FACTS["social"][0]
 
-# ---------------------------------------------------------------- page content
+# ---------------------------------------------------------------- site map
+# slug => (menu label, page title, meta description)
+PAGES = {
+    "": ("Accueil", "Opticien à Meknès — voir.ma by UVISION : lunettes de vue et contrôle de la vue gratuit",
+         "voir.ma by UVISION, centre optique à Meknès : lunettes de vue et de soleil, montures enfants, lentilles et contrôle de la vue gratuit. Écrivez-nous sur WhatsApp."),
+    "lunettes-de-vue/": ("Lunettes de vue", "Lunettes de vue à Meknès — voir.ma by UVISION",
+                         "Lunettes de vue à Meknès : venez avec votre ordonnance, UVISION vous aide à choisir monture et verres selon votre usage et votre budget."),
+    "lunettes-de-soleil/": ("Lunettes de soleil", "Lunettes de soleil à Meknès — voir.ma by UVISION",
+                            "Lunettes de soleil à essayer au magasin UVISION à Meknès, avec un conseil selon votre usage : quotidien, conduite, vacances."),
+    "lunettes-enfant/": ("Enfants", "Lunettes pour enfants à Meknès — voir.ma by UVISION",
+                         "Lunettes pour enfants à Meknès : des montures à la taille de votre enfant, essayées et ajustées au magasin UVISION."),
+    "lentilles-de-contact/": ("Lentilles", "Lentilles de contact à Meknès — voir.ma by UVISION",
+                              "Lentilles de contact chez UVISION à Meknès : apportez votre ordonnance et demandez la disponibilité de votre référence."),
+    "examen-de-vue/": ("Contrôle de la vue", "Examen de vue à Meknès : contrôle gratuit — voir.ma by UVISION",
+                       "Contrôle de la vue gratuit au magasin UVISION à Meknès : pour qui, comment ça se passe, et ce qu’il ne remplace pas."),
+    "notre-boutique/": ("Le magasin", "Opticien à Meknès : la boutique UVISION, adresse et horaires",
+                        "La boutique UVISION à Meknès : adresse, horaires, itinéraire, photos du magasin, WhatsApp et téléphone."),
+    "faq/": ("Questions", "Questions fréquentes — voir.ma by UVISION, opticien à Meknès",
+             "Réponses aux questions fréquentes sur UVISION à Meknès : ordonnance, contrôle de la vue gratuit, rendez-vous, modèles disponibles."),
+    "mentions-legales/": ("Mentions légales", "Mentions légales — voir.ma by UVISION",
+                          "Mentions légales de voir.ma, site de UVISION, centre optique à Meknès : éditeur, hébergement, activité, contenus."),
+    "politique-de-confidentialite/": ("Politique de confidentialité", "Politique de confidentialité — voir.ma by UVISION",
+                                      "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire."),
+}
+NAV = ["lunettes-de-vue/", "lunettes-de-soleil/", "lunettes-enfant/", "examen-de-vue/", "notre-boutique/", "faq/"]
+# Old addresses (first version of this site) that must keep working.
+MOVED = {"mentions-legales.html": "mentions-legales/", "politique-de-confidentialite.html": "politique-de-confidentialite/"}
+
 SERVICES = [
-    ("glasses", "Lunettes de vue", "Lunettes de vue à Meknès : montures et verres adaptés à votre ordonnance, à votre usage et à votre budget."),
-    ("sun", "Lunettes de soleil", "Des modèles à essayer au magasin, choisis selon votre usage : ville, conduite, vacances."),
-    ("child", "Lunettes pour enfants", "Des montures à la taille de votre enfant, choisies et ajustées ensemble."),
-    ("lens", "Lentilles de contact", "Sur ordonnance. Écrivez-nous pour connaître la disponibilité de votre référence."),
-    ("eye", "Contrôle de la vue gratuit", "Au magasin, pour vérifier votre correction. Il ne remplace pas une consultation chez l’ophtalmologue."),
-    ("tool", "Ajustement et réparation", "Une monture qui glisse ou qui serre ? Nous la réglons. Réparation selon l’état de la monture."),
+    ("glasses", "Lunettes de vue", "lunettes-de-vue/", "Montures et verres adaptés à votre ordonnance, à votre usage et à votre budget."),
+    ("sun", "Lunettes de soleil", "lunettes-de-soleil/", "Des modèles à essayer au magasin, choisis selon votre usage : ville, conduite, vacances."),
+    ("child", "Lunettes pour enfants", "lunettes-enfant/", "Des montures à la taille de votre enfant, choisies et ajustées ensemble."),
+    ("lens", "Lentilles de contact", "lentilles-de-contact/", "Sur ordonnance. Écrivez-nous pour connaître la disponibilité de votre référence."),
+    ("eye", "Contrôle de la vue gratuit", "examen-de-vue/", "Au magasin, pour vérifier votre correction. Il ne remplace pas une consultation chez l’ophtalmologue."),
+    ("tool", "Ajustement et réparation", "notre-boutique/", "Une monture qui glisse ou qui serre ? Nous la réglons. Réparation selon l’état de la monture."),
 ]
 
 FAQ = [
-    ("Où trouver un opticien à Meknès ?", f"UVISION, centre optique, se trouve au {ADDRESS}. Le magasin est ouvert du lundi au samedi ; l’itinéraire Google Maps est dans la partie « Le magasin »."),
+    ("Où trouver un opticien à Meknès ?", f"UVISION, centre optique, se trouve au {ADDRESS}. Le magasin est ouvert du lundi au samedi ; l’adresse, les horaires et l’itinéraire sont sur la page « Le magasin »."),
     ("Faut-il une ordonnance pour des lunettes de vue ?", "Pour des lunettes de vue ou des lentilles, apportez votre ordonnance au magasin. Pas d’ordonnance récente ? Le contrôle de la vue au magasin est gratuit ; pour un examen médical des yeux, consultez un ophtalmologue."),
-    ("Le contrôle de la vue est-il payant ?", "Non, il est gratuit et sans obligation d’achat."),
+    ("Le contrôle de la vue est-il payant ?", "Non, il est gratuit et sans obligation d’achat. Il est réalisé par un opticien et ne remplace pas une consultation chez l’ophtalmologue."),
     ("Faut-il prendre rendez-vous ?", "Vous pouvez passer pendant les horaires d’ouverture. Pour être sûr d’être reçu rapidement, écrivez-nous avant sur WhatsApp."),
     ("Comment connaître les modèles disponibles ?", "Les modèles en magasin changent régulièrement : écrivez-nous sur WhatsApp, regardez notre compte Instagram ou passez nous voir."),
+    ("Proposez-vous des lunettes pour enfants ?", "Oui. Venez avec votre enfant et son ordonnance : la monture doit être essayée pour vérifier la taille, l’appui sur le nez et la tenue."),
+    ("Que faire si ma monture glisse ou me serre ?", "Passez au magasin : nous la réglons. Pour une réparation, nous devons d’abord voir la monture ; selon son état, nous vous disons ce qui est possible."),
+    ("Peut-on payer en ligne ?", "Non. Ce site sert à vous informer et à nous contacter ; le choix et la commande se font au magasin ou par WhatsApp, après confirmation du prix et du délai."),
 ]
 
 
-def picture(stem, widths, sizes, alt, eager=False, w=0, h=0):
-    webp = ", ".join(f"assets/img/{stem}-{x}.webp {x}w" for x in widths)
-    jpg = ", ".join(f"assets/img/{stem}-{x}.jpg {x}w" for x in widths)
+# ---------------------------------------------------------------- helpers
+def depth(slug):
+    return slug.count("/")
+
+
+def rel(slug):
+    """Relative prefix from a page to the site root."""
+    return "../" * depth(slug)
+
+
+def link(slug, here):
+    """Relative link from page `here` to page `slug`."""
+    target = rel(here) + slug
+    return target or "./"
+
+
+def picture(stem, widths, sizes, alt, here, eager=False, w=0, h=0):
+    r = rel(here)
+    webp = ", ".join(f"{r}assets/img/{stem}-{x}.webp {x}w" for x in widths)
+    jpg = ", ".join(f"{r}assets/img/{stem}-{x}.jpg {x}w" for x in widths)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (
         f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
-        f'<img src="assets/img/{stem}-{widths[-1]}.jpg" srcset="{jpg}" sizes="{sizes}" width="{w}" height="{h}" {load} decoding="async" alt="{alt}"></picture>'
+        f'<img src="{r}assets/img/{stem}-{widths[-1]}.jpg" srcset="{jpg}" sizes="{sizes}" width="{w}" height="{h}" {load} decoding="async" alt="{alt}"></picture>'
     )
 
 
-def social_links(cls="social"):
-    items = "".join(
-        f'<li><a href="{url}" rel="noopener me">{icon(ic)}<span>{label} <span class="note-inline">{handle}</span></span></a></li>'
-        for label, url, handle, ic in FACTS["social"]
+def brand(here):
+    r = rel(here)
+    return (
+        f'<a class="brand" href="{link("", here)}" aria-label="voir.ma by UVISION, centre optique — accueil">'
+        f'<span class="brand__name" aria-hidden="true">voir<span class="brand__tld">.ma</span></span>'
+        f'<span class="brand__by" aria-hidden="true">by <img src="{r}assets/img/logo-uvision.png" width="720" height="270" alt=""></span></a>'
     )
-    google = f'<li><a href="{FACTS["maps"]}" rel="noopener">{icon("star")}<span>Google <span class="note-inline">avis et itinéraire</span></span></a></li>'
-    return f'<ul class="{cls}">{items}{google}</ul>'
+
+
+def eye_chart(lines=("V", "O I", "R . M", "A B Y", "U V I S", "I O N")):
+    rows = "".join(f"<span>{line}</span>" for line in lines)
+    return f'<div class="chart" aria-hidden="true">{rows}</div>'
 
 
 def hours_rows():
@@ -129,17 +191,50 @@ def hours_rows():
     return "".join(rows)
 
 
-def structured_data():
-    same_as = [url for _l, url, _h, _i in FACTS["social"]] + [FACTS["maps"]]
+def social_links(cls="footer-social"):
+    items = "".join(
+        f'<li><a href="{url}" rel="noopener me">{icon(ic)}<span>{label} <span class="note-inline">{handle}</span></span></a></li>'
+        for label, url, handle, ic in FACTS["social"]
+    )
+    google = f'<li><a href="{FACTS["maps"]}" rel="noopener">{icon("star")}<span>Google <span class="note-inline">avis et itinéraire</span></span></a></li>'
+    return f'<ul class="{cls}">{items}{google}</ul>'
+
+
+def checklist(items):
+    return '<ul class="checklist">' + "".join(f"<li>{icon('check')}<span>{fr(i)}</span></li>" for i in items) + "</ul>"
+
+
+def cta_band(title, text, message, here):
+    return f"""
+<section class="cta" aria-label="Nous contacter"><div class="wrap"><div class="cta__card">
+<h2>{fr(title)}</h2>
+<p>{fr(text)}</p>
+<div class="btns">
+<a class="btn btn--wa" href="{wa(message)}" rel="noopener">{icon('chat')}Écrire sur WhatsApp</a>
+<a class="btn btn--light" href="{TEL}">{icon('phone')}Appeler le {FACTS['phone_display'].replace(' ', NB)}</a>
+</div>
+<p class="note">{fr("Un message n’est pas un rendez-vous confirmé : nous vous répondons pendant les horaires d’ouverture.")}</p>
+</div></div></section>"""
+
+
+def related(here, slugs):
+    cards = "".join(
+        f'<li><a href="{link(s, here)}"><span>{PAGES[s][0]}</span>{icon("arrow")}</a></li>' for s in slugs
+    )
+    return f'<nav class="related wrap" aria-label="Voir aussi"><h2>Voir aussi</h2><ul>{cards}</ul></nav>'
+
+
+# ---------------------------------------------------------------- structured data
+def business():
     spec = []
     for _fr, en, ranges in FACTS["hours"]:
         for opens, closes in ranges:
             spec.append({"@type": "OpeningHoursSpecification", "dayOfWeek": en, "opens": opens, "closes": closes})
-    business = {
+    return {
         "@type": "Optician",
         "@id": SITE + "#magasin",
         "name": FACTS["name"],
-        "alternateName": FACTS["brand"],
+        "alternateName": [BRAND, BRAND_LONG, FACTS["brand"]],
         "description": "Opticien indépendant à Meknès : lunettes de vue, lunettes de soleil, montures enfants, lentilles de contact, contrôle de la vue gratuit, ajustement et réparation de montures.",
         "url": SITE,
         "logo": SITE + "assets/img/icon-512.png",
@@ -150,117 +245,185 @@ def structured_data():
         "hasMap": FACTS["maps"],
         "areaServed": {"@type": "City", "name": "Meknès"},
         "openingHoursSpecification": spec,
-        "sameAs": same_as,
+        "sameAs": [url for _l, url, _h, _i in FACTS["social"]] + [FACTS["maps"]],
         "knowsLanguage": ["fr", "ar"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Services de l’opticien",
-            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": name, "description": text}} for _i, name, text in SERVICES],
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": t, "url": SITE + s}} for _i, n, s, t in SERVICES],
         },
     }
-    website = {"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": "UVISION, centre optique", "inLanguage": "fr-MA", "publisher": {"@id": SITE + "#magasin"}}
-    webpage = {"@type": "WebPage", "@id": SITE + "#page", "url": SITE, "name": TITLE, "description": DESCRIPTION, "inLanguage": "fr-MA", "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#magasin"}, "primaryImageOfPage": SITE + "assets/img/magasin-interieur-1024.jpg", "dateModified": TODAY}
-    faq = {"@type": "FAQPage", "@id": SITE + "#questions", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
-    return json.dumps({"@context": "https://schema.org", "@graph": [business, website, webpage, faq]}, ensure_ascii=False)
 
 
-TITLE = "Opticien à Meknès — UVISION, centre optique : lunettes de vue et contrôle gratuit"
-DESCRIPTION = "UVISION, centre optique à Meknès : lunettes de vue et de soleil, montures enfants, lentilles et contrôle de la vue gratuit. Écrivez-nous sur WhatsApp."
+def graph(slug, extra=None):
+    title, desc = PAGES[slug][1], PAGES[slug][2]
+    nodes = [
+        {"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": BRAND_LONG, "alternateName": BRAND, "inLanguage": "fr-MA", "publisher": {"@id": SITE + "#magasin"}},
+        {"@type": "WebPage", "@id": SITE + slug + "#page", "url": SITE + slug, "name": title, "description": desc, "inLanguage": "fr-MA",
+         "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#magasin"}, "dateModified": TODAY},
+    ]
+    if slug == "":
+        nodes.insert(0, business())
+        nodes[-1]["primaryImageOfPage"] = SITE + "assets/img/magasin-interieur-1024.jpg"
+    else:
+        nodes.append({"@type": "BreadcrumbList", "@id": SITE + slug + "#ariane", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": PAGES[slug][0], "item": SITE + slug},
+        ]})
+        nodes[1]["breadcrumb"] = {"@id": SITE + slug + "#ariane"}
+    nodes += extra or []
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
 
 
-def head(title, description, path, robots="index, follow, max-image-preview:large", extra=""):
-    canonical = f'<link rel="canonical" href="{SITE}{path}">' if path is not None else ""
+def faq_graph(slug, items):
+    return {"@type": "FAQPage", "@id": SITE + slug + "#questions", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def service_graph(slug, name, text):
+    return {"@type": "Service", "@id": SITE + slug + "#service", "name": name, "description": text, "url": SITE + slug,
+            "provider": {"@id": SITE + "#magasin"}, "areaServed": {"@type": "City", "name": "Meknès"}}
+
+
+# ---------------------------------------------------------------- page shell
+def head(slug, robots="index, follow, max-image-preview:large", extra="", title=None, desc=None, canonical=True):
+    r = rel(slug)
+    title = title or PAGES[slug][1]
+    desc = desc or PAGES[slug][2]
+    can = f'<link rel="canonical" href="{SITE}{slug}">' if canonical else ""
     return f"""<!doctype html>
 <html lang="fr-MA" data-wa="{FACTS['whatsapp']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{description}">
+<meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
-{canonical}
+{can}
 <meta name="theme-color" content="#CC0000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_MA">
-<meta property="og:site_name" content="UVISION, centre optique">
+<meta property="og:site_name" content="{BRAND_LONG}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{description}">
-<meta property="og:url" content="{SITE}{path or ''}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}{slug}">
 <meta property="og:image" content="{SITE}assets/img/partage-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La façade du magasin UVISION à Meknès, avec son enseigne rouge">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{BASE_PATH}assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{BASE_PATH}assets/img/apple-touch-icon.png">
-<link rel="manifest" href="{BASE_PATH}site.webmanifest">
-<link rel="preload" href="{BASE_PATH}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{BASE_PATH}assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-{extra}<link rel="stylesheet" href="{BASE_PATH}assets/styles.css">
-<script src="{BASE_PATH}assets/app.js" defer></script>
+<link rel="icon" href="{r}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="manifest" href="{r}site.webmanifest">
+<link rel="preload" href="{r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{extra}<link rel="stylesheet" href="{r}assets/styles.css">
+<script src="{r}assets/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 """
 
 
-FOOTER = f"""<footer class="footer"><div class="wrap">
-<div>
-<h2>UVISION, centre optique</h2>
-<p>{ADDRESS}<br><a href="{TEL}">{FACTS['phone_display']}</a></p>
-<p>{fr("UVISION est un magasin d’optique. Le contrôle de la vue proposé au magasin ne remplace pas une consultation médicale chez l’ophtalmologue.")}</p>
+def chrome_top(slug):
+    nav = "".join(
+        f'<a href="{link(s, slug)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == slug else ""}>{PAGES[s][0]}</a>' for s in NAV
+    )
+    return f"""<aside class="strip" aria-label="Infos pratiques"><div class="wrap">
+<a href="{link('examen-de-vue/', slug)}">Contrôle de la vue gratuit au magasin</a>
+<span class="strip__links"><a href="{TEL}">{FACTS['phone_display']}</a><a href="{INSTAGRAM[1]}" rel="noopener">Instagram</a></span>
+</div></aside>
+<header class="header"><div class="wrap">
+{brand(slug)}
+<nav class="nav" aria-label="Navigation principale">{nav}</nav>
+<a class="btn btn--wa btn--small" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
 </div>
-<div><h2>Suivez-nous</h2>{social_links("footer-social")}</div>
-<div><h2>Informations</h2><ul>
-<li><a href="{BASE_PATH}">Accueil</a></li>
-<li><a href="{BASE_PATH}mentions-legales.html">Mentions légales</a></li>
-<li><a href="{BASE_PATH}politique-de-confidentialite.html">Politique de confidentialité</a></li>
-</ul></div>
-<p class="note copyright">© {date.today().year} UVISION, Meknès.</p>
-</div></footer>
+<nav class="nav-mobile" aria-label="Rubriques"><div class="wrap">{nav}</div></nav>
+</header>
 """
 
 
-def build_index():
-    tiles = "".join(f"<li>{badge(i)}<h3>{t}</h3><p>{fr(p)}</p></li>" for i, t, p in SERVICES)
-    faq = "".join(f"<details><summary>{fr(q)}</summary><p>{fr(a)}</p></details>" for q, a in FAQ)
+def chrome_bottom(slug, phonebar=True):
+    pages = "".join(f'<li><a href="{link(s, slug)}">{PAGES[s][0]}</a></li>' for s in NAV)
+    bar = f"""<nav class="phonebar" aria-label="Contact rapide">
+<a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
+<a class="btn btn--line" href="{TEL}">Appeler</a>
+</nav>""" if phonebar else ""
+    return f"""<footer class="footer"><div class="wrap">
+<div>
+<p class="footer__brand">voir<span>.ma</span> <small>by UVISION</small></p>
+<p>{FACTS['name']}<br>{ADDRESS}<br><a href="{TEL}">{FACTS['phone_display']}</a></p>
+<p>{fr("UVISION est un magasin d’optique. Le contrôle de la vue proposé au magasin ne remplace pas une consultation médicale chez l’ophtalmologue.")}</p>
+</div>
+<div><h2>Rubriques</h2><ul>{pages}</ul></div>
+<div><h2>Suivez-nous</h2>{social_links()}</div>
+<div><h2>Informations</h2><ul>
+<li><a href="{link('mentions-legales/', slug)}">Mentions légales</a></li>
+<li><a href="{link('politique-de-confidentialite/', slug)}">Politique de confidentialité</a></li>
+</ul></div>
+<p class="note copyright">© {date.today().year} voir.ma by UVISION, Meknès.</p>
+</div></footer>
+<dialog class="zoom-dialog" data-zoom-dialog aria-label="Photo du magasin"><form method="dialog"><button class="btn btn--small zoom-dialog__close" type="submit">Fermer</button></form><div data-zoom-slot></div></dialog>
+{bar}
+</body>
+</html>
+"""
+
+
+def crumbs(slug):
+    return f'<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="{link("", slug)}">Accueil</a></li><li aria-current="page">{PAGES[slug][0]}</li></ol></nav>'
+
+
+def page_hero(slug, pill, h1, lead, message, art):
+    return f"""
+<section class="hero hero--page" aria-labelledby="titre"><div class="wrap"><div class="hero__card">
+<div>
+{crumbs(slug)}
+<span class="pill">{pill}</span>
+<h1 id="titre">{fr(h1)}</h1>
+<p class="lead">{fr(lead)}</p>
+<div class="btns">
+<a class="btn btn--wa" href="{wa(message)}" rel="noopener">{icon('chat')}Écrire sur WhatsApp</a>
+<a class="btn btn--line" href="{TEL}">{icon('phone')}Appeler</a>
+</div>
+</div>
+<div class="hero__art">{art}</div>
+</div></div></section>"""
+
+
+def write(slug, html):
+    target = ROOT / (slug + "index.html" if slug.endswith("/") or slug == "" else slug)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+
+
+# ---------------------------------------------------------------- home
+def build_home():
+    s = ""
+    tiles = "".join(
+        f'<li><a class="tile" href="{link(href, s)}">{badge(i)}<h3>{t}</h3><p>{fr(p)}</p><span class="tile__more">En savoir plus {icon("arrow")}</span></a></li>'
+        for i, t, href, p in SERVICES
+    )
+    faq_teaser = "".join(f"<details><summary>{fr(q)}</summary><p>{fr(a)}</p></details>" for q, a in FAQ[:3])
     preload = (
         '<link rel="preload" as="image" type="image/webp" '
         'imagesrcset="assets/img/magasin-interieur-640.webp 640w, assets/img/magasin-interieur-1024.webp 1024w" '
-        'imagesizes="(min-width: 60rem) 34rem, 100vw" fetchpriority="high">\n'
-        f'<script type="application/ld+json">{structured_data()}</script>\n'
+        'imagesizes="(min-width: 60rem) 34rem, 100vw" fetchpriority="high">\n' + graph(s) + "\n"
     )
-    html = head(TITLE, DESCRIPTION, "", extra=preload) + f"""
-<aside class="strip" aria-label="Infos pratiques"><div class="wrap">
-<a href="#services">Contrôle de la vue gratuit au magasin</a>
-<span class="strip__links"><a href="{TEL}">{FACTS['phone_display']}</a><a href="{FACTS['social'][0][1]}" rel="noopener">Instagram</a></span>
-</div></aside>
-
-<header class="header"><div class="wrap">
-<a class="logo" href="{BASE_PATH}"><img src="assets/img/logo-uvision.png" width="720" height="270" alt="UVISION, centre optique — accueil"></a>
-<nav class="nav" aria-label="Navigation principale">
-<a href="#services">Services</a>
-<a href="#formes">Montures</a>
-<a href="#verres">Verres</a>
-<a href="#magasin">Le magasin</a>
-<a href="#questions">Questions</a>
-</nav>
-<a class="btn btn--wa btn--small" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
-</div></header>
-
+    html = head(s, extra=preload) + chrome_top(s) + f"""
 <main id="contenu">
 <section class="hero" aria-labelledby="titre"><div class="wrap"><div class="hero__card">
 <div>
-<span class="pill">Opticien à Meknès</span>
-<h1 id="titre">Des lunettes choisies avec vous, à Meknès</h1>
-<p class="lead">{fr("UVISION est un centre optique indépendant à Meknès. Nous prenons le temps d’expliquer : vous choisissez vos lunettes de vue ou de soleil avec un conseil clair, selon votre usage, votre confort et votre budget.")}</p>
+<span class="pill">Bien voir, c’est mieux vivre</span>
+<h1 id="titre">Votre opticien à Meknès, des lunettes choisies avec vous</h1>
+<p class="lead">{fr("voir.ma est le site de UVISION, centre optique indépendant à Meknès. Nous prenons le temps d’expliquer : vous choisissez vos lunettes de vue ou de soleil avec un conseil clair, selon votre usage, votre confort et votre budget.")}</p>
 <div class="btns">
 <a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil pour choisir mes lunettes.')}" rel="noopener">{icon('chat')}Écrire sur WhatsApp</a>
 <a class="btn btn--line" href="{TEL}">{icon('phone')}Appeler le {FACTS['phone_display'].replace(' ', NB)}</a>
 </div>
 <p class="note">{fr("Un message n’est pas un rendez-vous confirmé : nous vous répondons pendant les horaires d’ouverture.")}</p>
 </div>
-<div class="hero__photo">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 34rem, 100vw", "L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage noir et blanc", eager=True, w=1024, h=575)}{ix.hero_glasses()}</div>
+<div class="hero__photo"><a class="zoom" href="assets/img/magasin-interieur-1024.jpg" data-zoom data-alt="L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 34rem, 100vw", "L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage noir et blanc", s, eager=True, w=1024, h=575)}</a>{ix.hero_glasses()}</div>
 </div></div></section>
 
 <section class="facts" aria-label="En bref"><div class="wrap"><ul>
@@ -272,12 +435,13 @@ def build_index():
 
 <section id="services" aria-labelledby="services-titre"><div class="wrap">
 <span class="pill">Services</span>
-<h2 id="services-titre">Votre opticien à Meknès : lunettes, lentilles et contrôle de la vue</h2>
-<p class="lead">{fr("Un opticien de quartier, avec du choix et des explications simples : lunettes de vue, lunettes de soleil, lunettes pour enfants et lentilles de contact.")}</p>
+<h2 id="services-titre">Lunettes, lentilles et contrôle de la vue à Meknès</h2>
+<p class="lead">{fr("Un opticien de quartier, avec du choix et des explications simples.")}</p>
 <ul class="tiles">{tiles}</ul>
 </div></section>
 
 {ix.finder_section(wa)}
+
 <section id="comment" aria-labelledby="comment-titre"><div class="wrap"><div class="steps__card">
 <h2 id="comment-titre">Vos lunettes en trois étapes</h2>
 <ol>
@@ -287,11 +451,9 @@ def build_index():
 </ol>
 </div></div></section>
 
-{ix.lenses_section()}
 <section id="magasin" aria-labelledby="magasin-titre"><div class="wrap store">
 <div class="gallery">
-<a class="zoom" href="assets/img/magasin-facade-1080.jpg" data-zoom data-alt="La façade du magasin UVISION à Meknès, avec son enseigne rouge">{picture("magasin-facade", [640, 1080], "(min-width: 60rem) 34rem, 100vw", "La façade du magasin UVISION à Meknès, avec son enseigne rouge (agrandir)", w=1080, h=840)}</a>
-<a class="zoom zoom--small" href="assets/img/magasin-interieur-1024.jpg" data-zoom data-alt="L’intérieur du magasin UVISION : murs de montures, comptoir et carrelage">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 16rem, 50vw", "L’intérieur du magasin UVISION (agrandir)", w=1024, h=575)}</a>
+<a class="zoom" href="assets/img/magasin-facade-1080.jpg" data-zoom data-alt="La façade du magasin UVISION à Meknès, avec son enseigne rouge">{picture("magasin-facade", [640, 1080], "(min-width: 60rem) 34rem, 100vw", "La façade du magasin UVISION à Meknès, avec son enseigne rouge (agrandir)", s, w=1080, h=840)}</a>
 </div>
 <div>
 <span class="pill">Le magasin</span>
@@ -299,81 +461,236 @@ def build_index():
 <address><ul class="contact-list">
 <li>{icon('pin')}<span>{ADDRESS}</span></li>
 <li>{icon('phone')}<a href="{TEL}">{FACTS['phone_display']}</a></li>
-<li>{icon('chat')}<a href="{wa('Bonjour UVISION, je souhaite passer au magasin.')}" rel="noopener">WhatsApp : {FACTS['phone_display']}</a></li>
-<li>{icon('instagram')}<a href="{FACTS['social'][0][1]}" rel="noopener">Instagram : {FACTS['social'][0][2]}</a></li>
+<li>{icon('instagram')}<a href="{INSTAGRAM[1]}" rel="noopener">Instagram : {INSTAGRAM[2]}</a></li>
 </ul></address>
-<table class="hours"><caption>Horaires d’ouverture</caption><tbody>{hours_rows()}</tbody></table>
-<p class="note">{fr("Les horaires peuvent changer pendant le Ramadan et les jours fériés : écrivez-nous avant de vous déplacer.")}</p>
-<div class="btns"><a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('pin')}Voir l’itinéraire</a></div>
+<p class="note">{fr("Ouvert du lundi au vendredi de 10:00 à 14:00 et de 16:30 à 22:00, le samedi de 10:00 à 14:00. Fermé le dimanche.")}</p>
+<div class="btns"><a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('pin')}Voir l’itinéraire</a><a class="btn btn--line" href="{link('notre-boutique/', s)}">Tous les horaires</a></div>
 </div>
 </div></section>
 
 {ix.builder_section(FACTS['whatsapp'])}
+
 <section aria-labelledby="avis-titre"><div class="wrap"><div class="reviews__card">
 <div><span class="pill">Avis</span><h2 id="avis-titre">Ce que disent nos clients</h2>
 <p class="lead">{fr("Les avis de nos clients sont publics sur notre fiche Google. Nos montures et nos conseils sont aussi sur Instagram.")}</p></div>
 <div class="btns btns--stack">
 <a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('star')}Lire les avis sur Google</a>
-<a class="btn btn--line" href="{FACTS['social'][0][1]}" rel="noopener">{icon('instagram')}Voir notre Instagram</a>
+<a class="btn btn--line" href="{INSTAGRAM[1]}" rel="noopener">{icon('instagram')}Voir notre Instagram</a>
 </div>
 </div></div></section>
 
 <section id="questions" class="faq" aria-labelledby="questions-titre"><div class="wrap">
 <span class="pill">Questions</span>
-<h2 id="questions-titre">Questions fréquentes sur votre opticien à Meknès</h2>
-{faq}
+<h2 id="questions-titre">Questions fréquentes</h2>
+{faq_teaser}
+<p><a class="more" href="{link('faq/', s)}">Toutes les questions {icon('arrow')}</a></p>
 </div></section>
 </main>
-
-{FOOTER}
-<dialog class="zoom-dialog" data-zoom-dialog aria-label="Photo du magasin"><form method="dialog"><button class="btn btn--small zoom-dialog__close" type="submit">Fermer</button></form><div data-zoom-slot></div></dialog>
-<nav class="phonebar" aria-label="Contact rapide">
-<a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
-<a class="btn btn--line" href="{TEL}">Appeler</a>
-</nav>
-</body>
-</html>
-"""
-    (ROOT / "index.html").write_text(html)
+""" + chrome_bottom(s)
+    write(s, html)
 
 
-def build_simple(slug, title, description, h1, crumb, body, robots="index, follow"):
-    crumbs = ""
-    ld = ""
-    if crumb:
-        crumbs = f'<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="{BASE_PATH}">Accueil</a></li><li aria-current="page">{crumb}</li></ol></nav>'
-        ld = '<script type="application/ld+json">' + json.dumps({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
-                {"@type": "ListItem", "position": 2, "name": crumb, "item": SITE + slug},
-            ],
-        }, ensure_ascii=False) + "</script>\n"
-    html = head(f"{title} — UVISION, centre optique à Meknès", description, slug if crumb else None, robots=robots, extra=ld) + f"""
-<header class="header"><div class="wrap">
-<a class="logo" href="{BASE_PATH}"><img src="{BASE_PATH}assets/img/logo-uvision.png" width="720" height="270" alt="UVISION, centre optique — accueil"></a>
-<a class="btn btn--line btn--small" href="{BASE_PATH}">Retour à l’accueil</a>
-</div></header>
-<main id="contenu" class="wrap legal">
-{crumbs}
-<h1>{h1}</h1>
-{fr(body)}
+# ---------------------------------------------------------------- service pages
+def build_service(slug, pill, h1, lead, message, art, body_sections, cta, related_slugs, service_name):
+    sections = "".join(body_sections)
+    html = head(slug, extra=graph(slug, [service_graph(slug, service_name, PAGES[slug][2])]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, pill, h1, lead, message, art)}
+{sections}
+{cta_band(*cta, slug)}
+{related(slug, related_slugs)}
 </main>
-{FOOTER}
-</body>
-</html>
-"""
-    (ROOT / (slug or "404.html")).write_text(html)
+""" + chrome_bottom(slug)
+    write(slug, html)
 
 
+def section(title, inner, cls=""):
+    return f'<section class="block {cls}"><div class="wrap"><h2>{fr(title)}</h2>{inner}</div></section>'
+
+
+def steps(items):
+    lis = "".join(f"<li><h3>{fr(t)}</h3><p>{fr(p)}</p></li>" for t, p in items)
+    return f'<div class="steps__card"><ol>{lis}</ol></div>'
+
+
+def art_frames(shapes, colour="rouge"):
+    frames = "".join(ix.frame_svg(s, "frame draw") for s in shapes)
+    return f'<div class="art" data-colour="{colour}">{eye_chart()}<div class="art__frames">{frames}</div></div>'
+
+
+def build_services():
+    build_service(
+        "lunettes-de-vue/", "Lunettes de vue", "Lunettes de vue à Meknès",
+        "Vous avez une ordonnance et vous cherchez des lunettes de vue ? Chez UVISION, nous regardons avec vous ce dont vous avez besoin, puis nous vous aidons à choisir la monture et les verres.",
+        "Bonjour UVISION, j’ai une ordonnance et je cherche des lunettes de vue.",
+        art_frames(["rectangulaire", "ronde"], "noir"),
+        [
+            section("Comment ça se passe", steps([
+                ("Venez avec votre ordonnance", "Si vous avez d’anciennes lunettes, apportez-les aussi."),
+                ("Parlez-nous de vos journées", "Écran, conduite, lecture, travail manuel : l’usage oriente le choix des verres."),
+                ("Essayez plusieurs montures", "Nous vérifions avec vous le confort, la taille et la tenue sur le visage."),
+                ("Recevez une explication claire", "Options de verres, prix et délai vous sont donnés avant toute commande."),
+            ]), "block--steps"),
+            ix.lenses_section(),
+            section("Bon à savoir", checklist([
+                "Les modèles disponibles changent : écrivez-nous pour savoir ce qui est en magasin en ce moment.",
+                "Les prix dépendent de la monture et des verres. Nous vous donnons un prix précis au magasin, selon votre ordonnance.",
+                "Le contrôle de la vue au magasin est gratuit. Il ne remplace pas une consultation chez l’ophtalmologue.",
+            ])),
+        ],
+        ("Une question sur vos lunettes de vue ?", "Envoyez-nous un message : dites-nous ce que vous cherchez, nous vous répondons simplement.", "Bonjour UVISION, j’ai une question sur les lunettes de vue."),
+        ["examen-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Lunettes de vue",
+    )
+    build_service(
+        "lunettes-de-soleil/", "Lunettes de soleil", "Lunettes de soleil à Meknès",
+        "Vous cherchez des lunettes de soleil à Meknès ? Dites-nous quand vous les portez : nous vous montrons des modèles adaptés et vous les essayez au magasin.",
+        "Bonjour UVISION, je cherche des lunettes de soleil.",
+        art_frames(["aviateur", "papillon"], "dore"),
+        [
+            section("Choisir selon votre usage", checklist([
+                "Au quotidien : une monture légère et confortable, que vous gardez longtemps sur le nez.",
+                "Pour conduire : parlez-nous de vos trajets, nous regardons ensemble la teinte qui vous convient.",
+                "Pour les vacances et le plein air : une monture qui tient bien et couvre correctement les yeux.",
+            ])),
+            section("Ce que nous vérifions avec vous", checklist([
+                "La protection indiquée par le fabricant pour chaque modèle : nous vous la montrons.",
+                "La taille et la tenue de la monture sur votre visage.",
+                "Le style : une paire que vous aurez plaisir à porter.",
+            ]), "block--mist"),
+        ],
+        ("Vous cherchez un modèle précis ?", "Écrivez-nous ce que vous aimez : forme, couleur, budget. Nous vous disons ce que nous pouvons vous proposer.", "Bonjour UVISION, je cherche des lunettes de soleil."),
+        ["lunettes-de-vue/", "notre-boutique/", "faq/"], "Lunettes de soleil",
+    )
+    build_service(
+        "lunettes-enfant/", "Enfants", "Lunettes pour enfants à Meknès",
+        "Votre enfant a besoin de lunettes ? Venez ensemble au magasin, à Meknès. Nous choisissons une monture à sa taille, dans laquelle il se sent bien.",
+        "Bonjour UVISION, je cherche des lunettes pour mon enfant.",
+        art_frames(["ronde", "ovale"], "rouge"),
+        [
+            section("Préparer votre visite", steps([
+                ("Apportez l’ordonnance", "L’ordonnance de votre enfant sert à préparer les verres."),
+                ("Venez avec lui", "La monture doit être essayée : taille, appui sur le nez, tenue derrière les oreilles."),
+                ("Laissez-le donner son avis", "Un enfant porte plus volontiers des lunettes qu’il a choisies."),
+            ]), "block--steps"),
+            section("Après l’achat", f"<p class=\"lead\">{fr('Les lunettes d’un enfant bougent et se dérèglent. Repassez au magasin : nous regardons la monture et nous l’ajustons quand c’est possible.')}</p><p class=\"note\">{fr('Pour un examen médical des yeux de votre enfant, consultez un ophtalmologue.')}</p>", "block--mist"),
+        ],
+        ("Une question pour votre enfant ?", "Dites-nous son âge et ce que vous cherchez. Nous vous répondons simplement.", "Bonjour UVISION, je cherche des lunettes pour mon enfant."),
+        ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"], "Lunettes pour enfants",
+    )
+    build_service(
+        "lentilles-de-contact/", "Lentilles", "Lentilles de contact à Meknès",
+        "UVISION propose des lentilles de contact à Meknès. Dites-nous ce que vous portez déjà ou ce que vous cherchez : nous vous indiquons ce qui est disponible.",
+        "Bonjour UVISION, je cherche des lentilles de contact.",
+        f'<div class="art">{eye_chart(("L", "E N", "T I L", "L E S", "voir"))}<div class="art__lens">{ix.lens_demo()}</div></div>',
+        [
+            section("Pour bien commencer", steps([
+                ("Apportez votre ordonnance", "Les lentilles se choisissent sur prescription."),
+                ("Dites-nous votre rythme", "Tous les jours ou de temps en temps : le type de lentille n’est pas le même."),
+                ("Demandez la disponibilité", "Les références en magasin changent : écrivez-nous avant de vous déplacer."),
+            ]), "block--steps"),
+            section("Bon à savoir", checklist([
+                "Pour l’adaptation et le suivi des lentilles, consultez un ophtalmologue.",
+                "Envoyez-nous la marque et le modèle de vos lentilles actuelles : nous vous disons si nous pouvons vous les proposer.",
+            ])),
+        ],
+        ("Vous cherchez une référence de lentilles ?", "Envoyez-nous la marque et le modèle : nous vous répondons pendant les horaires d’ouverture.", "Bonjour UVISION, je cherche des lentilles de contact."),
+        ["lunettes-de-vue/", "examen-de-vue/", "faq/"], "Lentilles de contact",
+    )
+    build_service(
+        "examen-de-vue/", "Contrôle de la vue gratuit", "Examen de vue à Meknès : contrôle gratuit au magasin",
+        "UVISION propose un contrôle de la vue gratuit au magasin, à Meknès. Il sert à vérifier votre correction avant de choisir vos lunettes, sans obligation d’achat.",
+        "Bonjour UVISION, je souhaite faire contrôler ma vue.",
+        f'<div class="art art--chart">{eye_chart(("E", "F P", "T O Z", "L P E D", "voir.ma"))}</div>',
+        [
+            section("Pour qui ?", checklist([
+                "Vous voyez moins bien de loin ou de près qu’avant.",
+                "Vos lunettes ont plusieurs années.",
+                "Vous conduisez souvent ou vous travaillez sur écran.",
+                "Vous voulez faire vérifier la vue de votre enfant.",
+            ])),
+            section("Comment ça se passe", steps([
+                ("Écrivez-nous ou appelez", "Pour connaître le meilleur moment pour passer."),
+                ("Venez au magasin", "Avec vos lunettes actuelles et votre dernière ordonnance, si vous en avez."),
+                ("Nous vous expliquons le résultat", "Avec des mots simples, sans obligation d’achat."),
+            ]) + f'<p class="note">{fr("Ce contrôle est réalisé par un opticien. Ce n’est pas un examen médical : il ne remplace pas une consultation chez l’ophtalmologue.")}</p>', "block--steps"),
+        ],
+        ("Faire contrôler votre vue", "Écrivez-nous pour savoir quand passer. Une demande n’est pas un rendez-vous confirmé tant que nous n’avons pas répondu.", "Bonjour UVISION, je souhaite faire contrôler ma vue."),
+        ["lunettes-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Contrôle de la vue gratuit",
+    )
+
+
+def build_store():
+    slug = "notre-boutique/"
+    html = head(slug, extra=graph(slug) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+<section class="hero hero--page" aria-labelledby="titre"><div class="wrap"><div class="hero__card">
+<div>
+{crumbs(slug)}
+<span class="pill">Le magasin</span>
+<h1 id="titre">{fr("Votre opticien à Meknès : la boutique UVISION")}</h1>
+<p class="lead">{fr("Le magasin UVISION vous accueille à Meknès. Vous pouvez y essayer les montures, faire contrôler votre vue gratuitement et faire régler vos lunettes.")}</p>
+<address><ul class="contact-list">
+<li>{icon('pin')}<span>{ADDRESS}</span></li>
+<li>{icon('phone')}<a href="{TEL}">{FACTS['phone_display']}</a></li>
+<li>{icon('chat')}<a href="{wa('Bonjour UVISION, je souhaite passer au magasin.')}" rel="noopener">WhatsApp : {FACTS['phone_display']}</a></li>
+<li>{icon('instagram')}<a href="{INSTAGRAM[1]}" rel="noopener">Instagram : {INSTAGRAM[2]}</a></li>
+</ul></address>
+<div class="btns"><a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('pin')}Voir l’itinéraire</a></div>
+</div>
+<div class="gallery">
+<a class="zoom" href="../assets/img/magasin-facade-1080.jpg" data-zoom data-alt="La façade du magasin UVISION à Meknès, avec son enseigne rouge">{picture("magasin-facade", [640, 1080], "(min-width: 60rem) 24rem, 66vw", "La façade du magasin UVISION à Meknès, avec son enseigne rouge (agrandir)", slug, eager=True, w=1080, h=840)}</a>
+<a class="zoom zoom--small" href="../assets/img/magasin-interieur-1024.jpg" data-zoom data-alt="L’intérieur du magasin UVISION : murs de montures, comptoir et carrelage">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 12rem, 33vw", "L’intérieur du magasin UVISION (agrandir)", slug, w=1024, h=575)}</a>
+</div>
+</div></div></section>
+
+<section class="block" aria-labelledby="horaires-titre"><div class="wrap store-hours">
+<div>
+<h2 id="horaires-titre">Horaires d’ouverture</h2>
+<table class="hours"><caption class="visually-hidden">Horaires du magasin UVISION</caption><tbody>{hours_rows()}</tbody></table>
+<p class="note">{fr("Les horaires peuvent changer pendant le Ramadan et les jours fériés : écrivez-nous avant de vous déplacer.")}</p>
+</div>
+<div>
+<h2>Au magasin</h2>
+{checklist(["Contrôle de la vue, gratuit", "Essayage des montures de vue et de soleil", "Ajustement de votre monture", "Réparation, selon l’état de la monture", "Lentilles de contact, sur ordonnance"])}
+</div>
+</div></section>
+
+{ix.builder_section(FACTS['whatsapp'])}
+{related(slug, ["lunettes-de-vue/", "examen-de-vue/", "faq/"])}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+def build_faq():
+    slug = "faq/"
+    items = "".join(f"<details><summary>{fr(q)}</summary><p>{fr(a)}</p></details>" for q, a in FAQ)
+    html = head(slug, extra=graph(slug, [faq_graph(slug, FAQ)]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+<section class="hero hero--page" aria-labelledby="titre"><div class="wrap"><div class="hero__card">
+<div>
+{crumbs(slug)}
+<span class="pill">Questions</span>
+<h1 id="titre">Questions fréquentes</h1>
+<p class="lead">{fr("Les réponses aux questions que l’on nous pose le plus souvent. Votre question n’y est pas ? Écrivez-nous sur WhatsApp.")}</p>
+</div>
+<div class="hero__art">{art_frames(["carree"], "cristal")}</div>
+</div></div></section>
+<section class="faq" aria-label="Questions et réponses"><div class="wrap">{items}</div></section>
+{cta_band("Votre question n’est pas ici ?", "Posez-la directement : nous vous répondons pendant les horaires d’ouverture.", "Bonjour UVISION, j’ai une question.", slug)}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+# ---------------------------------------------------------------- legal + 404 + redirects
 PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
-<p>Cette page explique quelles données sont traitées lorsque vous consultez ce site d’information de UVISION, centre optique à Meknès.</p>
+<p>Cette page explique quelles données sont traitées lorsque vous consultez voir.ma, le site de UVISION, centre optique à Meknès.</p>
 <h2>Qui sommes-nous ?</h2>
 <p>{FACTS['name']} (UVISION), {ADDRESS}, Maroc. Téléphone et WhatsApp : <a href="{TEL}">{FACTS['phone_display']}</a>.</p>
 <h2>Ce que ce site collecte</h2>
 <ul>
-<li>Ce site ne contient <strong>aucun formulaire</strong> et ne vous demande aucune information.</li>
+<li>Ce site ne contient <strong>aucun formulaire</strong> et ne vous demande aucune information. Les outils « Quelle monture pour mon visage ? » et « Préparez votre message » fonctionnent uniquement dans votre navigateur : rien n’est envoyé ni enregistré.</li>
 <li>Il ne dépose <strong>aucun cookie</strong>.</li>
 <li>Il n’utilise <strong>aucun outil de mesure d’audience</strong> ni aucun pixel ou balise publicitaire (Google, Meta, TikTok ou autre).</li>
 <li>Il ne collecte aucune donnée de santé. Votre ordonnance, si vous en avez une, s’apporte au magasin.</li>
@@ -391,46 +708,95 @@ PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 
 LEGAL = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Éditeur du site</h2>
-<p>{FACTS['name']} (UVISION), opticien<br>{ADDRESS}, Maroc<br>Téléphone et WhatsApp : <a href="{TEL}">{FACTS['phone_display']}</a><br>Instagram : <a href="{FACTS['social'][0][1]}" rel="noopener">{FACTS['social'][0][2]}</a></p>
+<p>voir.ma est le site de {FACTS['name']} (UVISION), opticien<br>{ADDRESS}, Maroc<br>Téléphone et WhatsApp : <a href="{TEL}">{FACTS['phone_display']}</a><br>Instagram : <a href="{INSTAGRAM[1]}" rel="noopener">{INSTAGRAM[2]}</a></p>
 <h2>Hébergement</h2>
 <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Activité</h2>
 <p>UVISION est un magasin d’optique : vente de lunettes de vue, de lunettes de soleil et de lentilles de contact, conseil, ajustement et réparation de montures. Le contrôle de la vue proposé au magasin est réalisé par un opticien ; il ne remplace pas une consultation médicale chez l’ophtalmologue.</p>
 <h2>Contenus</h2>
-<p>Le logo UVISION et les photos du magasin appartiennent à UVISION. Les polices Fraunces et Manrope sont utilisées sous licence SIL Open Font License 1.1.</p>
+<p>Le logo UVISION et les photos du magasin appartiennent à UVISION. Les illustrations de montures sont propres au site. Les polices Fraunces et Manrope sont utilisées sous licence SIL Open Font License 1.1.</p>
 <h2>Données personnelles</h2>
-<p>Voir la <a href="{BASE_PATH}politique-de-confidentialite.html">politique de confidentialité</a>.</p>"""
+<p>Voir la <a href="../politique-de-confidentialite/">politique de confidentialité</a>.</p>"""
 
-NOT_FOUND = f"""<p>Cette page n’existe pas ou a été déplacée.</p>
-<div class="btns"><a class="btn" href="{BASE_PATH}">Retour à l’accueil</a><a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">Écrire sur WhatsApp</a></div>"""
+
+def build_prose(slug, h1, body):
+    html = head(slug, robots="index, follow", extra=graph(slug) + "\n") + chrome_top(slug) + f"""
+<main id="contenu" class="wrap legal">
+{crumbs(slug)}
+<h1>{h1}</h1>
+{fr(body)}
+</main>
+""" + chrome_bottom(slug, phonebar=False)
+    write(slug, html)
+
+
+def build_404():
+    # Served for unknown addresses at any depth: absolute paths.
+    html = head("", robots="noindex", canonical=False, title="Page introuvable — voir.ma by UVISION", desc="Page introuvable sur voir.ma.")
+    html = html.replace('href="assets/', f'href="{ABS}assets/').replace('src="assets/', f'src="{ABS}assets/').replace('href="site.webmanifest"', f'href="{ABS}site.webmanifest"')
+    nav = "".join(f'<li><a href="{ABS}{s}">{PAGES[s][0]}</a></li>' for s in NAV)
+    html += f"""<header class="header"><div class="wrap">
+<a class="brand" href="{ABS}" aria-label="voir.ma by UVISION — accueil"><span class="brand__name" aria-hidden="true">voir<span class="brand__tld">.ma</span></span><span class="brand__by" aria-hidden="true">by <img src="{ABS}assets/img/logo-uvision.png" width="720" height="270" alt=""></span></a>
+<a class="btn btn--line btn--small" href="{ABS}">Retour à l’accueil</a>
+</div></header>
+<main id="contenu" class="wrap legal">
+{eye_chart(("4", "0 4", "P A S", "V U E"))}
+<h1>Page introuvable</h1>
+<p>{fr("Cette page n’existe pas ou a été déplacée. Voici les rubriques du site :")}</p>
+<ul class="list-links">{nav}</ul>
+<div class="btns"><a class="btn" href="{ABS}">Retour à l’accueil</a><a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">Écrire sur WhatsApp</a></div>
+</main>
+</body>
+</html>
+"""
+    (ROOT / "404.html").write_text(html)
+
+
+def build_redirects():
+    for old, new in MOVED.items():
+        html = f"""<!doctype html>
+<html lang="fr-MA"><head><meta charset="utf-8"><title>Page déplacée — voir.ma</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{SITE}{new}">
+<meta http-equiv="refresh" content="0; url={new}">
+</head><body><p>Cette page a déménagé : <a href="{new}">{PAGES[new][0]}</a>.</p></body></html>
+"""
+        (ROOT / old).write_text(html)
 
 
 def build_meta_files():
-    pages = [("", "1.0", ["magasin-interieur-1024.jpg", "magasin-facade-1080.jpg"]), ("mentions-legales.html", "0.3", []), ("politique-de-confidentialite.html", "0.3", [])]
+    images = {"": ["magasin-interieur-1024.jpg", "magasin-facade-1080.jpg"], "notre-boutique/": ["magasin-facade-1080.jpg", "magasin-interieur-1024.jpg"]}
+    prio = {"": "1.0", "mentions-legales/": "0.2", "politique-de-confidentialite/": "0.2"}
     urls = []
-    for path, prio, images in pages:
-        imgs = "".join(f"<image:image><image:loc>{SITE}assets/img/{i}</image:loc></image:image>" for i in images)
-        urls.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{TODAY}</lastmod><priority>{prio}</priority>{imgs}</url>")
+    for slug in PAGES:
+        imgs = "".join(f"<image:image><image:loc>{SITE}assets/img/{i}</image:loc></image:image>" for i in images.get(slug, []))
+        urls.append(f"  <url><loc>{SITE}{slug}</loc><lastmod>{TODAY}</lastmod><priority>{prio.get(slug, '0.8')}</priority>{imgs}</url>")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     (ROOT / "site.webmanifest").write_text(json.dumps({
-        "name": "UVISION, centre optique",
-        "short_name": "UVISION",
-        "lang": "fr-MA",
-        "start_url": BASE_PATH,
-        "scope": BASE_PATH,
-        "display": "browser",
-        "background_color": "#FFFFFF",
-        "theme_color": "#CC0000",
-        "icons": [{"src": BASE_PATH + "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": BASE_PATH + "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
+        "name": BRAND_LONG, "short_name": "voir.ma", "lang": "fr-MA", "start_url": "./", "scope": "./",
+        "display": "browser", "background_color": "#FFFFFF", "theme_color": "#CC0000",
+        "icons": [{"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
     }, ensure_ascii=False, indent=2) + "\n")
     (ROOT / ".nojekyll").write_text("")
+    # Custom domain: only for the final address (writing it switches GitHub Pages to that domain).
+    host = SITE.split("/")[2]
+    cname = ROOT / "CNAME"
+    if host.endswith("github.io"):
+        if cname.exists():
+            cname.unlink()
+    else:
+        cname.write_text(host + "\n")
 
 
 if __name__ == "__main__":
-    build_index()
-    build_simple("politique-de-confidentialite.html", "Politique de confidentialité", "Quelles données sont traitées sur le site de UVISION, centre optique à Meknès : aucun formulaire, aucun cookie, aucun traceur publicitaire.", "Politique de confidentialité", "Politique de confidentialité", PRIVACY)
-    build_simple("mentions-legales.html", "Mentions légales", "Mentions légales du site de UVISION, centre optique à Meknès : éditeur, hébergement, activité, contenus.", "Mentions légales", "Mentions légales", LEGAL)
-    build_simple("", "Page introuvable", "Page introuvable sur le site de UVISION, centre optique à Meknès.", "Page introuvable", None, NOT_FOUND, robots="noindex")
+    build_home()
+    build_services()
+    build_store()
+    build_faq()
+    build_prose("mentions-legales/", "Mentions légales", LEGAL)
+    build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)
+    build_404()
+    build_redirects()
     build_meta_files()
-    print("built:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
+    print("built:", len(PAGES), "pages,", len(MOVED), "redirects, site:", SITE)

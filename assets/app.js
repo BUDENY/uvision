@@ -102,6 +102,20 @@
 		update();
 	}
 
+	/* Frames draw themselves in when they scroll into view (decorative; skipped under reduced motion). */
+	const drawables = $$( '.draw' );
+	const calm = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+	if ( drawables.length && ! calm.matches && 'IntersectionObserver' in window ) {
+		root.classList.add( 'can-draw' );
+		const io = new IntersectionObserver( ( entries ) => entries.forEach( ( e ) => {
+			if ( e.isIntersecting ) {
+				e.target.classList.add( 'is-drawn' );
+				io.unobserve( e.target );
+			}
+		} ), { rootMargin: '0px 0px -10% 0px' } );
+		drawables.forEach( ( el ) => io.observe( el ) );
+	}
+
 	/* Store photos: open full size in a dialog. */
 	const dialog = $( '[data-zoom-dialog]' );
 	if ( dialog && typeof dialog.showModal === 'function' ) {

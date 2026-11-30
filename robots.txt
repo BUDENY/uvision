@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://budeny.github.io/uvision/sitemap.xml
+Sitemap: https://voir.ma/sitemap.xml
