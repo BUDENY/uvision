@@ -1913,3 +1913,24 @@ address {
 		justify-content: center;
 	}
 }
+
+/* Focus and anchors never hide under the sticky header or the phone bar (WCAG 2.4.11) */
+@media (max-width: 55.99rem) {
+	.header .wrap {
+		min-height: 3.5rem;
+	}
+
+	html {
+		scroll-padding-top: 7.5rem;
+	}
+}
+
+@media (max-width: 47.99rem) {
+	html {
+		scroll-padding-bottom: 5.5rem;
+	}
+}
+
+.btn--wa {
+	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
