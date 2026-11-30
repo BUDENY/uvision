@@ -343,11 +343,11 @@ def chrome_top(slug):
 <span class="strip__links"><a href="{TEL}">{FACTS['phone_display']}</a><a href="{INSTAGRAM[1]}" rel="noopener">Instagram</a></span>
 </div></aside>
 <header class="header"><div class="wrap">
+<span class="header__side" aria-hidden="true"></span>
 {brand(slug, intro=(slug == ''))}
-<nav class="nav" aria-label="Navigation principale">{nav}</nav>
 <a class="btn btn--wa btn--small" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
 </div>
-<nav class="nav-mobile" aria-label="Rubriques"><div class="wrap">{nav}</div></nav>
+<nav class="nav-mobile" aria-label="Navigation principale"><div class="wrap">{nav}</div></nav>
 </header>
 """
 
@@ -745,6 +745,7 @@ def build_404():
     html = html.replace('href="assets/', f'href="{ABS}assets/').replace('src="assets/', f'src="{ABS}assets/').replace('href="site.webmanifest"', f'href="{ABS}site.webmanifest"')
     nav = "".join(f'<li><a href="{ABS}{s}">{PAGES[s][0]}</a></li>' for s in NAV)
     html += f"""<header class="header"><div class="wrap">
+<span class="header__side" aria-hidden="true"></span>
 {brand("", prefix=ABS)}
 <a class="btn btn--line btn--small" href="{ABS}">Retour à l’accueil</a>
 </div></header>
