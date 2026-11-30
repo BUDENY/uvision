@@ -169,12 +169,20 @@ def picture(stem, widths, sizes, alt, here, eager=False, w=0, h=0):
     )
 
 
-def brand(here):
-    r = rel(here)
+def voir_svg(cls="brand__voir"):
+    """voir.ma line logo, inlined so it can draw itself in. Source: assets/img/voir-logo.svg."""
+    src = (ROOT / "assets/img/voir-logo.svg").read_text()
+    inner = src[src.index(">") + 1 : src.rindex("</svg>")].replace("\n", "")
+    return f'<svg class="{cls}" viewBox="0 0 472 120" width="472" height="120" aria-hidden="true" focusable="false">{inner}</svg>'
+
+
+def brand(here, prefix=None, intro=False):
+    r = rel(here) if prefix is None else prefix
+    home = link("", here) if prefix is None else prefix
+    cls = "brand brand--intro" if intro else "brand"
     return (
-        f'<a class="brand" href="{link("", here)}" aria-label="voir.ma by UVISION, centre optique — accueil">'
-        f'<span class="brand__name" aria-hidden="true">voir<span class="brand__tld">.ma</span></span>'
-        f'<span class="brand__by" aria-hidden="true">by <img src="{r}assets/img/logo-uvision.png" width="720" height="270" alt=""></span></a>'
+        f'<a class="{cls}" href="{home}" aria-label="voir.ma by UVISION, centre optique — accueil">{voir_svg()}'
+        f'<span class="brand__by" aria-hidden="true">by <img src="{r}assets/img/uvision-mark.svg" width="6741" height="1620" alt=""></span></a>'
     )
 
 
@@ -237,7 +245,7 @@ def business():
         "alternateName": [BRAND, BRAND_LONG, FACTS["brand"]],
         "description": "Opticien indépendant à Meknès : lunettes de vue, lunettes de soleil, montures enfants, lentilles de contact, contrôle de la vue gratuit, ajustement et réparation de montures.",
         "url": SITE,
-        "logo": SITE + "assets/img/icon-512.png",
+        "logo": SITE + "assets/img/uvision-logo-1200.png",
         "image": [SITE + "assets/img/magasin-facade-1080.jpg", SITE + "assets/img/magasin-interieur-1024.jpg"],
         "telephone": FACTS["phone_e164"],
         "address": {"@type": "PostalAddress", "streetAddress": FACTS["street"], "addressLocality": FACTS["city"], "addressRegion": FACTS["region"], "postalCode": FACTS["postcode"], "addressCountry": FACTS["country"]},
@@ -312,6 +320,7 @@ def head(slug, robots="index, follow, max-image-preview:large", extra="", title=
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La façade du magasin UVISION à Meknès, avec son enseigne rouge">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{r}assets/img/voir-icon.svg" type="image/svg+xml">
 <link rel="icon" href="{r}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{r}site.webmanifest">
@@ -334,7 +343,7 @@ def chrome_top(slug):
 <span class="strip__links"><a href="{TEL}">{FACTS['phone_display']}</a><a href="{INSTAGRAM[1]}" rel="noopener">Instagram</a></span>
 </div></aside>
 <header class="header"><div class="wrap">
-{brand(slug)}
+{brand(slug, intro=(slug == ''))}
 <nav class="nav" aria-label="Navigation principale">{nav}</nav>
 <a class="btn btn--wa btn--small" href="{wa('Bonjour UVISION, je souhaite un conseil.')}" rel="noopener">WhatsApp</a>
 </div>
@@ -351,7 +360,7 @@ def chrome_bottom(slug, phonebar=True):
 </nav>""" if phonebar else ""
     return f"""<footer class="footer"><div class="wrap">
 <div>
-<p class="footer__brand">voir<span>.ma</span> <small>by UVISION</small></p>
+<p class="footer__brand"><img src="{rel(slug)}assets/img/voir-logo-white.svg" width="472" height="120" alt="voir.ma"><span>by <img src="{rel(slug)}assets/img/uvision-mark-white.svg" width="6741" height="1620" alt="UVISION"></span></p>
 <p>{FACTS['name']}<br>{ADDRESS}<br><a href="{TEL}">{FACTS['phone_display']}</a></p>
 <p>{fr("UVISION est un magasin d’optique. Le contrôle de la vue proposé au magasin ne remplace pas une consultation médicale chez l’ophtalmologue.")}</p>
 </div>
@@ -736,7 +745,7 @@ def build_404():
     html = html.replace('href="assets/', f'href="{ABS}assets/').replace('src="assets/', f'src="{ABS}assets/').replace('href="site.webmanifest"', f'href="{ABS}site.webmanifest"')
     nav = "".join(f'<li><a href="{ABS}{s}">{PAGES[s][0]}</a></li>' for s in NAV)
     html += f"""<header class="header"><div class="wrap">
-<a class="brand" href="{ABS}" aria-label="voir.ma by UVISION — accueil"><span class="brand__name" aria-hidden="true">voir<span class="brand__tld">.ma</span></span><span class="brand__by" aria-hidden="true">by <img src="{ABS}assets/img/logo-uvision.png" width="720" height="270" alt=""></span></a>
+{brand("", prefix=ABS)}
 <a class="btn btn--line btn--small" href="{ABS}">Retour à l’accueil</a>
 </div></header>
 <main id="contenu" class="wrap legal">
