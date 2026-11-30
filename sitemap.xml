@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://voir.ma/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority><image:image><image:loc>https://voir.ma/assets/img/magasin-interieur-1024.jpg</image:loc></image:image><image:image><image:loc>https://voir.ma/assets/img/magasin-facade-1080.jpg</image:loc></image:image></url>
-  <url><loc>https://voir.ma/lunettes-de-vue/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/lunettes-de-soleil/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/lunettes-enfant/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/lentilles-de-contact/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/examen-de-vue/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/notre-boutique/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority><image:image><image:loc>https://voir.ma/assets/img/magasin-facade-1080.jpg</image:loc></image:image><image:image><image:loc>https://voir.ma/assets/img/magasin-interieur-1024.jpg</image:loc></image:image></url>
-  <url><loc>https://voir.ma/faq/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://voir.ma/mentions-legales/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
-  <url><loc>https://voir.ma/politique-de-confidentialite/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
+  <url><loc>https://budeny.github.io/uvision/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority><image:image><image:loc>https://budeny.github.io/uvision/assets/img/magasin-interieur-1024.jpg</image:loc></image:image><image:image><image:loc>https://budeny.github.io/uvision/assets/img/magasin-facade-1080.jpg</image:loc></image:image></url>
+  <url><loc>https://budeny.github.io/uvision/lunettes-de-vue/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/lunettes-de-soleil/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/lunettes-enfant/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/lentilles-de-contact/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/examen-de-vue/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/notre-boutique/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority><image:image><image:loc>https://budeny.github.io/uvision/assets/img/magasin-facade-1080.jpg</image:loc></image:image><image:image><image:loc>https://budeny.github.io/uvision/assets/img/magasin-interieur-1024.jpg</image:loc></image:image></url>
+  <url><loc>https://budeny.github.io/uvision/faq/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://budeny.github.io/uvision/mentions-legales/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
+  <url><loc>https://budeny.github.io/uvision/politique-de-confidentialite/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
 </urlset>
