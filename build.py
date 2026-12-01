@@ -43,12 +43,19 @@ FACTS = {
     "social": [
         ("Instagram", "https://www.instagram.com/centre.optique.uvision/", "@centre.optique.uvision", "instagram"),
     ],
+    # Owner-supplied profiles: schema sameAs only (no icon in the footer yet).
+    "same_as": [
+        "https://www.facebook.com/profile.php?id=61560535783985",
+        "https://www.tiktok.com/@uvisionlunette",
+        "https://www.threads.com/@centre.optique.uvision",
+        "https://www.pinterest.com/CentreOptiqueUvision/",
+    ],
     "hours": [
-        ("Lundi", "Monday", [("10:00", "14:00"), ("16:30", "22:00")]),
-        ("Mardi", "Tuesday", [("10:00", "14:00"), ("16:30", "22:00")]),
-        ("Mercredi", "Wednesday", [("10:00", "14:00"), ("16:30", "22:00")]),
-        ("Jeudi", "Thursday", [("10:00", "14:00"), ("16:30", "22:00")]),
-        ("Vendredi", "Friday", [("10:00", "14:00"), ("16:30", "22:00")]),
+        ("Lundi", "Monday", [("10:00", "13:30"), ("15:30", "20:30")]),
+        ("Mardi", "Tuesday", [("10:00", "13:30"), ("15:30", "20:30")]),
+        ("Mercredi", "Wednesday", [("10:00", "13:30"), ("15:30", "20:30")]),
+        ("Jeudi", "Thursday", [("10:00", "13:30"), ("15:30", "20:30")]),
+        ("Vendredi", "Friday", [("10:00", "13:30"), ("15:30", "20:30")]),
         ("Samedi", "Saturday", [("10:00", "14:00")]),
         ("Dimanche", "Sunday", []),
     ],
@@ -253,7 +260,7 @@ def business():
         "hasMap": FACTS["maps"],
         "areaServed": {"@type": "City", "name": "Meknès"},
         "openingHoursSpecification": spec,
-        "sameAs": [url for _l, url, _h, _i in FACTS["social"]] + [FACTS["maps"]],
+        "sameAs": [url for _l, url, _h, _i in FACTS["social"]] + FACTS["same_as"] + [FACTS["maps"]],
         "knowsLanguage": ["fr", "ar"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -472,7 +479,7 @@ def build_home():
 <li>{icon('phone')}<a href="{TEL}">{FACTS['phone_display']}</a></li>
 <li>{icon('instagram')}<a href="{INSTAGRAM[1]}" rel="noopener">Instagram : {INSTAGRAM[2]}</a></li>
 </ul></address>
-<p class="note">{fr("Ouvert du lundi au vendredi de 10:00 à 14:00 et de 16:30 à 22:00, le samedi de 10:00 à 14:00. Fermé le dimanche.")}</p>
+<p class="note">{fr("Ouvert du lundi au vendredi de 10:00 à 13:30 et de 15:30 à 20:30, le samedi de 10:00 à 14:00. Fermé le dimanche.")}</p>
 <div class="btns"><a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('pin')}Voir l’itinéraire</a><a class="btn btn--line" href="{link('notre-boutique/', s)}">Tous les horaires</a></div>
 </div>
 </div></section>
