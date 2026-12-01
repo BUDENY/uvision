@@ -129,18 +129,18 @@ NAV = ["lunettes-de-vue/", "lunettes-de-soleil/", "lunettes-enfant/", "examen-de
 MOVED = {"mentions-legales.html": "mentions-legales/", "politique-de-confidentialite.html": "politique-de-confidentialite/"}
 
 SERVICES = [
-    ("glasses", "Lunettes de vue", "lunettes-de-vue/", "Montures et verres adaptés à votre ordonnance, à votre usage et à votre budget."),
+    ("glasses", "Lunettes de vue", "lunettes-de-vue/", "Verres unifocaux ou progressifs, traitement anti-lumière bleue pour les écrans, montures de marque dont Cartier."),
     ("sun", "Lunettes de soleil", "lunettes-de-soleil/", "Des modèles à essayer au magasin, choisis selon votre usage : ville, conduite, vacances."),
     ("child", "Lunettes pour enfants", "lunettes-enfant/", "Des montures à la taille de votre enfant, choisies et ajustées ensemble."),
-    ("lens", "Lentilles de contact", "lentilles-de-contact/", "Sur ordonnance. Écrivez-nous pour connaître la disponibilité de votre référence."),
-    ("eye", "Contrôle de la vue gratuit", "examen-de-vue/", "Au magasin, pour vérifier votre correction. Il ne remplace pas une consultation chez l’ophtalmologue."),
+    ("lens", "Lentilles de contact", "lentilles-de-contact/", "Vente et adaptation sur ordonnance. Écrivez-nous pour savoir si votre référence est disponible."),
+    ("eye", "Contrôle de la vue gratuit", "examen-de-vue/", "Par notre optométriste, au magasin, pour vérifier votre correction. Il ne remplace pas une consultation chez l’ophtalmologue."),
     ("tool", "Ajustement et réparation", "notre-boutique/", "Une monture qui glisse ou qui serre ? Nous la réglons. Réparation selon l’état de la monture."),
 ]
 
 FAQ = [
     ("Où trouver un opticien à Meknès ?", f"UVISION, centre optique, se trouve au {ADDRESS}. Le magasin est ouvert du lundi au samedi ; l’adresse, les horaires et l’itinéraire sont sur la page « Le magasin »."),
     ("Faut-il une ordonnance pour des lunettes de vue ?", "Pour des lunettes de vue ou des lentilles, apportez votre ordonnance au magasin. Pas d’ordonnance récente ? Le contrôle de la vue au magasin est gratuit ; pour un examen médical des yeux, consultez un ophtalmologue."),
-    ("Le contrôle de la vue est-il payant ?", "Non, il est gratuit et sans obligation d’achat. Il est réalisé par un opticien et ne remplace pas une consultation chez l’ophtalmologue."),
+    ("Le contrôle de la vue est-il payant ?", "Non, il est gratuit et sans obligation d’achat. Il est réalisé par notre optométriste et ne remplace pas une consultation chez l’ophtalmologue."),
     ("Faut-il prendre rendez-vous ?", "Vous pouvez passer pendant les horaires d’ouverture. Pour être sûr d’être reçu rapidement, écrivez-nous avant sur WhatsApp."),
     ("Comment connaître les modèles disponibles ?", "Les modèles en magasin changent régulièrement : écrivez-nous sur WhatsApp, regardez notre compte Instagram ou passez nous voir."),
     ("Proposez-vous des lunettes pour enfants ?", "Oui. Venez avec votre enfant et son ordonnance : la monture doit être essayée pour vérifier la taille, l’appui sur le nez et la tenue."),
@@ -432,12 +432,13 @@ def build_home():
 <div>
 <span class="pill">Bien voir, c’est mieux vivre</span>
 <h1 id="titre">Votre opticien à Meknès, des lunettes choisies avec vous</h1>
-<p class="lead">{fr("voir.ma est le site de UVISION, centre optique indépendant à Meknès. Nous prenons le temps d’expliquer : vous choisissez vos lunettes de vue ou de soleil avec un conseil clair, selon votre usage, votre confort et votre budget.")}</p>
+<p class="lead">{fr("UVISION est un centre optique indépendant à Lot Ennaim II, Meknès. Notre optométriste contrôle votre vue gratuitement, puis nous choisissons avec vous vos lunettes de vue ou de soleil, selon votre usage, votre confort et votre budget.")}</p>
 <div class="btns">
 <a class="btn btn--wa" href="{wa('Bonjour UVISION, je souhaite un conseil pour choisir mes lunettes.')}" rel="noopener">{icon('chat')}Écrire sur WhatsApp</a>
 <a class="btn btn--line" href="{TEL}">{icon('phone')}Appeler le {FACTS['phone_display'].replace(' ', NB)}</a>
 </div>
 <p class="note">{fr("Un message n’est pas un rendez-vous confirmé : nous vous répondons pendant les horaires d’ouverture.")}</p>
+<p class="note" lang="ar" dir="rtl">كتب لينا فالواتساب ولا دوز للمحل، فحص النظر بالمجان.</p>
 </div>
 <div class="hero__photo"><a class="zoom" href="assets/img/magasin-interieur-1024.jpg" data-zoom data-alt="L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage">{picture("magasin-interieur", [640, 1024], "(min-width: 60rem) 34rem, 100vw", "L’intérieur du magasin UVISION à Meknès : murs de montures, comptoir et carrelage noir et blanc", s, eager=True, w=1024, h=575)}</a>{ix.hero_glasses()}</div>
 </div></div></section>
@@ -488,7 +489,7 @@ def build_home():
 
 <section aria-labelledby="avis-titre"><div class="wrap"><div class="reviews__card">
 <div><span class="pill">Avis</span><h2 id="avis-titre">Ce que disent nos clients</h2>
-<p class="lead">{fr("Les avis de nos clients sont publics sur notre fiche Google. Nos montures et nos conseils sont aussi sur Instagram.")}</p></div>
+<p class="lead">{fr("Nos clients nous notent 5,0 sur 5 sur Google. Lisez leurs avis, puis regardez nos montures sur Instagram.")}</p></div>
 <div class="btns btns--stack">
 <a class="btn" href="{FACTS['maps']}" rel="noopener">{icon('star')}Lire les avis sur Google</a>
 <a class="btn btn--line" href="{INSTAGRAM[1]}" rel="noopener">{icon('instagram')}Voir notre Instagram</a>
@@ -628,7 +629,7 @@ def build_services():
                 ("Écrivez-nous ou appelez", "Pour connaître le meilleur moment pour passer."),
                 ("Venez au magasin", "Avec vos lunettes actuelles et votre dernière ordonnance, si vous en avez."),
                 ("Nous vous expliquons le résultat", "Avec des mots simples, sans obligation d’achat."),
-            ]) + f'<p class="note">{fr("Ce contrôle est réalisé par un opticien. Ce n’est pas un examen médical : il ne remplace pas une consultation chez l’ophtalmologue.")}</p>', "block--steps"),
+            ]) + f'<p class="note">{fr("Ce contrôle est réalisé par notre optométriste. Ce n’est pas un examen médical : il ne remplace pas une consultation chez l’ophtalmologue.")}</p>', "block--steps"),
         ],
         ("Faire contrôler votre vue", "Écrivez-nous pour savoir quand passer. Une demande n’est pas un rendez-vous confirmé tant que nous n’avons pas répondu.", "Bonjour UVISION, je souhaite faire contrôler ma vue."),
         ["lunettes-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Contrôle de la vue gratuit",
@@ -728,7 +729,7 @@ LEGAL = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Hébergement</h2>
 <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Activité</h2>
-<p>UVISION est un magasin d’optique : vente de lunettes de vue, de lunettes de soleil et de lentilles de contact, conseil, ajustement et réparation de montures. Le contrôle de la vue proposé au magasin est réalisé par un opticien ; il ne remplace pas une consultation médicale chez l’ophtalmologue.</p>
+<p>UVISION est un magasin d’optique : vente de lunettes de vue, de lunettes de soleil et de lentilles de contact, conseil, ajustement et réparation de montures. Le contrôle de la vue proposé au magasin est réalisé par notre optométriste ; il ne remplace pas une consultation médicale chez l’ophtalmologue.</p>
 <h2>Contenus</h2>
 <p>Le logo UVISION et les photos du magasin appartiennent à UVISION. Les illustrations de montures sont propres au site. Les polices Fraunces et Manrope sont utilisées sous licence SIL Open Font License 1.1.</p>
 <h2>Données personnelles</h2>
