@@ -141,6 +141,7 @@ FAQ = [
     ("Où trouver un opticien à Meknès ?", f"UVISION, centre optique, se trouve au {ADDRESS}. Le magasin est ouvert du lundi au samedi ; l’adresse, les horaires et l’itinéraire sont sur la page « Le magasin »."),
     ("Faut-il une ordonnance pour des lunettes de vue ?", "Pour des lunettes de vue ou des lentilles, apportez votre ordonnance au magasin. Pas d’ordonnance récente ? Le contrôle de la vue au magasin est gratuit ; pour un examen médical des yeux, consultez un ophtalmologue."),
     ("Le contrôle de la vue est-il payant ?", "Non, il est gratuit et sans obligation d’achat. Il est réalisé par notre optométriste et ne remplace pas une consultation chez l’ophtalmologue."),
+    ("Mes lunettes sont-elles remboursées par l’AMO ou ma mutuelle ?", "Oui, selon votre couverture. Nous préparons au magasin les documents de votre dossier de remboursement (devis, facture, feuille de soins), quel que soit votre organisme : par exemple CNSS (AMO, AMO Tadamoun), CNOPS et ses mutuelles (MGPAP, OMFAM, Mutuelle de la Police, Mutuelle des Douanes), CMIM, ou une assurance santé complémentaire (Wafa Assurance, AXA, RMA, Sanlam, AtlantaSanad, Allianz…). Le montant remboursé dépend de votre organisme : apportez votre ordonnance et votre carte."),
     ("Faut-il prendre rendez-vous ?", "Vous pouvez passer pendant les horaires d’ouverture. Pour être sûr d’être reçu rapidement, écrivez-nous avant sur WhatsApp."),
     ("Comment connaître les modèles disponibles ?", "Les modèles en magasin changent régulièrement : écrivez-nous sur WhatsApp, regardez notre compte Instagram ou passez nous voir."),
     ("Proposez-vous des lunettes pour enfants ?", "Oui. Venez avec votre enfant et son ordonnance : la monture doit être essayée pour vérifier la taille, l’appui sur le nez et la tenue."),
@@ -445,7 +446,7 @@ def build_home():
 
 <section class="facts" aria-label="En bref"><div class="wrap"><ul>
 <li>{badge('eye')}<span><strong>Contrôle de la vue gratuit</strong> au magasin</span></li>
-<li>{badge('chat')}<span><strong>Un conseil clair,</strong> sans pression</span></li>
+<li>{badge('chat')}<span><strong>Dossier AMO et mutuelle</strong> préparé au magasin</span></li>
 <li>{badge('tool')}<span><strong>Ajustement</strong> de votre monture sur place</span></li>
 <li>{badge('calendar')}<span><strong>Ouvert du lundi au samedi</strong> à Meknès</span></li>
 </ul></div></section>
