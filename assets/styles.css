@@ -1,18 +1,22 @@
 /* UVISION — static landing page. Colours from the logo: red #CC0000, slate grey #425156. */
+/* Readex Pro (SIL OFL 1.1), self-hosted, one family for French and Arabic.
+   unicode-range: French pages never download the Arabic file. */
 @font-face {
-	font-family: "Manrope";
+	font-family: "Readex Pro";
 	font-style: normal;
-	font-weight: 200 800;
+	font-weight: 300 700;
 	font-display: swap;
-	src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+	src: url("fonts/readex-pro-latin-wght.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-	font-family: "Fraunces";
+	font-family: "Readex Pro";
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 300 700;
 	font-display: swap;
-	src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+	src: url("fonts/readex-pro-arabic-wght.woff2") format("woff2");
+	unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 
 :root {
@@ -31,8 +35,10 @@
 	--wrap: 72rem;
 	--gutter: clamp(1rem, 4vw, 2rem);
 	--gradient: linear-gradient(135deg, #f2f4f5 0%, #ffffff 48%, #fbe6e6 100%);
-	--sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--serif: "Fraunces", ui-serif, Georgia, serif;
+	--sans: "Readex Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+	--serif: var(--sans);
+	--open: #12805c;
+	--closed: #a30000;
 }
 
 *,
@@ -2033,3 +2039,340 @@ html {
 .consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:50;max-width:40rem;margin:0 auto;padding:1rem 1.25rem;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.15);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.95rem}
 .consent p{margin:0 0 .75rem}
 .consent .btns{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* Language switch (header, left column; right column in Arabic) */
+.header__side {
+	justify-self: start;
+}
+
+.lang {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0 0.85rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	color: var(--ink);
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lang:hover,
+.lang:focus-visible {
+	border-color: var(--red);
+	color: var(--red);
+}
+
+/* Arabic pages: right-to-left, Arabic-capable fonts, no letter-spacing (it breaks Arabic joining) */
+[dir="rtl"] body {
+	line-height: 1.8;
+}
+
+[dir="rtl"] :where(h1, h2, h3, p, li, a, span, summary, dt, dd, button, label, legend, th, td, q) {
+	letter-spacing: 0;
+}
+
+[dir="rtl"] .strip,
+[dir="rtl"] .pill {
+	text-transform: none;
+}
+
+[dir="rtl"] .skip {
+	right: 0.75rem;
+	left: auto;
+}
+
+[dir="rtl"] .hours caption,
+[dir="rtl"] .hours th {
+	text-align: right;
+}
+
+[dir="rtl"] .hours td {
+	text-align: left;
+}
+
+[dir="rtl"] .faq summary {
+	padding: 0.75rem 0 0.75rem 2.5rem;
+}
+
+[dir="rtl"] .faq summary::after {
+	right: auto;
+	left: 0.5rem;
+}
+
+[dir="rtl"] .hero__glasses {
+	right: auto;
+	left: -0.75rem;
+}
+
+[dir="rtl"] .shape.is-match::after {
+	content: "مناسبة";
+	right: auto;
+	left: 0.6rem;
+}
+
+[dir="rtl"] .i--arrow {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .tile:hover .tile__more .i,
+[dir="rtl"] .more:hover .i {
+	transform: scaleX(-1) translateX(3px);
+}
+
+[dir="rtl"] .list-links {
+	padding-right: 1.2rem;
+	padding-left: 0;
+}
+
+/* ==========================================================================
+   Phone-first conversion layer (see DESIGN.md)
+   ========================================================================== */
+h1,
+h2 {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+h1 {
+	font-size: clamp(2rem, 1.45rem + 2.6vw, 3.4rem);
+	line-height: 1.15;
+}
+
+h2 {
+	font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.3rem);
+	line-height: 1.2;
+}
+
+h3 {
+	font-weight: 600;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+	line-height: 1.4;
+}
+
+[dir="rtl"] body {
+	line-height: 1.85;
+}
+
+.btn:active {
+	transform: scale(0.97);
+}
+
+.btn {
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.btn[aria-disabled="true"],
+.btn:disabled {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+/* Open-now status + Google rating, next to the buttons */
+.trust {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0.25rem 0 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	color: var(--closed);
+}
+
+.status[data-state="open"],
+.status[data-state="soon"] {
+	color: var(--open);
+}
+
+.status::before {
+	content: "";
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.rating {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 2.75rem;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.rating .i {
+	fill: #f5a623;
+	stroke: #f5a623;
+}
+
+.rating:hover {
+	color: var(--red);
+}
+
+/* Fact sheet (also the block AI assistants quote) */
+.factsheet {
+	display: grid;
+	gap: 0;
+	margin: 1.5rem 0 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.factsheet > div {
+	display: grid;
+	gap: 0.15rem 1.5rem;
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.factsheet dt {
+	color: var(--notes);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.factsheet dd {
+	margin: 0;
+}
+
+@media (min-width: 48rem) {
+	.factsheet > div {
+		grid-template-columns: 14rem 1fr;
+	}
+}
+
+/* Phones: big, thumb-friendly actions */
+@media (max-width: 47.99rem) {
+	.hero {
+		padding-block: 0.75rem 0;
+	}
+
+	.hero__card {
+		gap: 1.5rem;
+		padding: 1.4rem 1.1rem 1.6rem;
+	}
+
+	.lead {
+		font-size: 1.0625rem;
+	}
+
+	.trust .status {
+		display: none;
+	}
+
+	.btns--hero {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.6rem;
+		margin-top: 1rem;
+	}
+
+	.btns--hero .btn {
+		width: 100%;
+		min-height: 3.25rem;
+		font-size: 1rem;
+	}
+
+	.tiles {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.75rem;
+	}
+
+	.tiles li {
+		padding: 1rem;
+	}
+
+	.tiles h3 {
+		font-size: 1rem;
+	}
+
+	.tiles p {
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.tiles .badge {
+		margin-bottom: 0.6rem;
+	}
+
+	section {
+		padding-block: 2.5rem;
+	}
+
+	.phonebar {
+		grid-template-columns: 2fr 1fr 1fr;
+		gap: 0.4rem;
+		padding: 0.45rem 0.6rem calc(0.55rem + env(safe-area-inset-bottom));
+		box-shadow: 0 -6px 20px rgb(30 38 41 / 0.08);
+	}
+
+	.phonebar .btn {
+		min-height: 3.25rem;
+		padding-inline: 0.5rem;
+		font-size: 0.9375rem;
+	}
+
+	.phonebar .btn--line {
+		flex-direction: column;
+		gap: 0.1rem;
+		font-size: 0.75rem;
+		line-height: 1.1;
+	}
+
+	.phonebar .btn--line .i {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	.phonebar__status {
+		grid-column: 1 / -1;
+		margin: 0;
+		color: var(--closed);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.phonebar__status[data-state="open"],
+	.phonebar__status[data-state="soon"] {
+		color: var(--open);
+	}
+
+	.footer {
+		padding-bottom: 9rem;
+	}
+
+	html {
+		scroll-padding-bottom: 7.5rem;
+	}
+
+	/* The consent banner sits above the action bar, never over it */
+	.consent {
+		bottom: calc(7.25rem + env(safe-area-inset-bottom));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.status[data-state="open"]::before {
+		animation: open-pulse 2s ease-in-out infinite;
+	}
+}
+
+@keyframes open-pulse {
+	50% {
+		opacity: 0.45;
+		transform: scale(0.8);
+	}
+}
