@@ -2028,3 +2028,8 @@ address {
 html {
 	scroll-padding-top: 9rem;
 }
+
+/* consent banner (track.js) */
+.consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:50;max-width:40rem;margin:0 auto;padding:1rem 1.25rem;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.15);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.95rem}
+.consent p{margin:0 0 .75rem}
+.consent .btns{display:flex;gap:.5rem;flex-wrap:wrap}

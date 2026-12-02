@@ -205,7 +205,7 @@ def builder_section(whatsapp_number):
 <label class="field"><span>Je pense passer au magasin</span><select name="quand" data-when>{when}</select></label>
 <p class="builder__preview" aria-live="polite"><span class="note">Aperçu du message :</span><br><q data-preview>Bonjour UVISION, je cherche des lunettes de vue.</q></p>
 <a class="btn btn--wa" data-builder-cta href="{default}" rel="noopener">Ouvrir dans WhatsApp</a>
-<p class="note">Rien n’est enregistré sur ce site : le message part seulement si vous l’envoyez dans WhatsApp.</p>
+<p class="note">Le texte de votre message n’est pas enregistré sur ce site : il part seulement si vous l’envoyez dans WhatsApp.</p>
 </div>
 </div></div></section>
 """

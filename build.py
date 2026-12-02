@@ -21,6 +21,8 @@ ROOT = Path(__file__).parent
 SITE = os.environ.get("SITE_URL", "https://voir.ma/")  # canonical address
 ABS = os.environ.get("ABS_PATH", "/")  # absolute path prefix, used by 404.html only
 TODAY = date.today().isoformat()
+# GA4 measurement ID (G-XXXXXXX). Empty = no tracking script, and the privacy page says so.
+GA_ID = ""
 NB = " "
 BRAND = "voir.ma"
 BRAND_LONG = "voir.ma by UVISION"
@@ -92,6 +94,10 @@ def fr(text):
     return re.sub(r" ([?!:;»])", NB + r"\1", text)
 
 
+def track_tag(r):
+    return f'<script src="{r}assets/track.js" data-ga="{GA_ID}" defer></script>' if GA_ID else ""
+
+
 def wa(message):
     return f"https://wa.me/{FACTS['whatsapp']}?text={quote(message)}"
 
@@ -122,7 +128,7 @@ PAGES = {
     "mentions-legales/": ("Mentions légales", "Mentions légales — voir.ma by UVISION",
                           "Mentions légales de voir.ma, site de UVISION, centre optique à Meknès : éditeur, hébergement, activité, contenus."),
     "politique-de-confidentialite/": ("Politique de confidentialité", "Politique de confidentialité — voir.ma by UVISION",
-                                      "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire."),
+                                      ("Quelles données sont traitées sur voir.ma : aucun formulaire, mesure d’audience Google Analytics seulement avec votre accord." if GA_ID else "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire.")),
 }
 NAV = ["lunettes-de-vue/", "lunettes-de-soleil/", "lunettes-enfant/", "examen-de-vue/", "notre-boutique/", "faq/"]
 # Old addresses (first version of this site) that must keep working.
@@ -336,6 +342,7 @@ def head(slug, robots="index, follow, max-image-preview:large", extra="", title=
 <link rel="preload" href="{r}assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {extra}<link rel="stylesheet" href="{r}assets/styles.css">
 <script src="{r}assets/app.js" defer></script>
+{track_tag(r)}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -702,6 +709,11 @@ def build_faq():
 
 
 # ---------------------------------------------------------------- legal + 404 + redirects
+PRIVACY_TRACKING = ("""<li><strong>Mesure d’audience, seulement si vous l’acceptez :</strong> si vous cliquez sur « Accepter » dans le bandeau, le site charge Google Analytics 4 (Google Ireland Ltd / Google LLC). Il mesure les pages vues et les clics sur WhatsApp, Appeler, Itinéraire et nos réseaux sociaux, pour savoir quelles pages et quelles annonces amènent des clients. Google dépose des cookies (_ga) conservés jusqu’à 14 mois au maximum. Le texte de vos messages, votre numéro et vos données de santé ne sont jamais envoyés. L’adresse IP est anonymisée.</li>
+<li>Si vous cliquez sur « Refuser », aucun script Google n’est chargé et aucun cookie n’est déposé. Votre choix est gardé dans votre navigateur ; vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de page.</li>
+<li>Ces mesures peuvent être reliées à notre compte Google Ads pour savoir combien de contacts viennent de nos annonces.</li>""" if GA_ID else """<li>Il ne dépose <strong>aucun cookie</strong>.</li>
+<li>Il n’utilise <strong>aucun outil de mesure d’audience</strong> ni aucun pixel ou balise publicitaire (Google, Meta, TikTok ou autre).</li>""")
+
 PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <p>Cette page explique quelles données sont traitées lorsque vous consultez voir.ma, le site de UVISION, centre optique à Meknès.</p>
 <h2>Qui sommes-nous ?</h2>
@@ -709,8 +721,7 @@ PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Ce que ce site collecte</h2>
 <ul>
 <li>Ce site ne contient <strong>aucun formulaire</strong> et ne vous demande aucune information. Les outils « Quelle monture pour mon visage ? » et « Préparez votre message » fonctionnent uniquement dans votre navigateur : rien n’est envoyé ni enregistré.</li>
-<li>Il ne dépose <strong>aucun cookie</strong>.</li>
-<li>Il n’utilise <strong>aucun outil de mesure d’audience</strong> ni aucun pixel ou balise publicitaire (Google, Meta, TikTok ou autre).</li>
+{PRIVACY_TRACKING}
 <li>Il ne collecte aucune donnée de santé. Votre ordonnance, si vous en avez une, s’apporte au magasin.</li>
 </ul>
 <h2>Hébergement</h2>
@@ -718,7 +729,7 @@ PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Liens vers d’autres services</h2>
 <p>Les boutons « WhatsApp », « Appeler », « Instagram » et « Itinéraire » ouvrent des services externes (WhatsApp, votre application de téléphone, Instagram, Google Maps). Si vous nous écrivez sur WhatsApp ou Instagram, votre message est traité par ce service selon ses propres règles, et nous l’utilisons uniquement pour vous répondre.</p>
 <h2>Publicité</h2>
-<p>Nous pouvons faire connaître notre magasin par des annonces sur Google, Facebook, Instagram ou TikTok. Si vous arrivez ici en cliquant sur une annonce, la plateforme concernée traite les données liées à ce clic selon sa propre politique de confidentialité. Ce site n’ajoute aucun traceur de ces plateformes.</p>
+<p>Nous pouvons faire connaître notre magasin par des annonces sur Google, Facebook, Instagram ou TikTok. Si vous arrivez ici en cliquant sur une annonce, la plateforme concernée traite les données liées à ce clic selon sa propre politique de confidentialité. {"" if GA_ID else "Ce site n’ajoute aucun traceur de ces plateformes."}</p>
 <h2>Vos droits</h2>
 <p>Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel, vous pouvez demander l’accès à vos données, leur rectification ou vous opposer à leur traitement. Contactez-nous par téléphone, sur WhatsApp ou au magasin. Vous pouvez aussi vous adresser à la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel).</p>
 <h2>Modifications</h2>

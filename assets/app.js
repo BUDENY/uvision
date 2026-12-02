@@ -1,4 +1,4 @@
-/* UVISION landing page: progressive enhancement only. No data is stored or sent. */
+/* UVISION landing page: progressive enhancement only. Stores and sends nothing (measurement, if enabled, lives in track.js). */
 ( () => {
 	'use strict';
 	const $ = ( s, r = document ) => r.querySelector( s );
