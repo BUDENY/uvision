@@ -29,7 +29,7 @@ GA_ID = os.environ.get("GA_ID", "")
 # if you import GA4 key events into Google Ads instead (recommended), leave it empty.
 AW_ID = os.environ.get("AW_ID", "AW-464211451")  # UVISION Google Ads account (public in page source anyway)
 # Optional Ads conversion labels per event, e.g. {"whatsapp_click": "AbCdEf123"}. Use EITHER these OR the GA4 import, never both.
-AW_LABELS = json.loads(os.environ.get("AW_LABELS", "{}"))
+AW_LABELS = json.loads(os.environ.get("AW_LABELS", '{"whatsapp_click": "LwZBCJeTxcQdEPubrd0B"}'))  # Google Ads action "Whatsapp Lead"
 NB = " "  # non-breaking: keeps ? : ; » on the same line as the word before (French typography)
 BRAND = "voir.ma"
 BRAND_LONG = "voir.ma by UVISION"
