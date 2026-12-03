@@ -1,0 +1,43 @@
+name: IndexNow
+# After each GitHub Pages build, wait until voir.ma serves the new sitemap,
+# then submit the pages whose lastmod.json entry changed in that push.
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every page
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for voir.ma to serve this commit's sitemap
+        run: |
+          for i in $(seq 1 40); do
+            curl -fsS https://voir.ma/sitemap.xml | cmp -s - sitemap.xml && exit 0
+            sleep 15
+          done
+          echo "voir.ma did not serve this sitemap within 10 minutes"; exit 1
+      - name: Submit to IndexNow
+        env:
+          ALL: ${{ inputs.all }}
+          BUILT: ${{ github.event.build.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$ALL" = "true" ]; then python3 .github/indexnow.py --all; exit; fi
+          # Compare the built commit with the previous successful Pages build (covers multi-commit pushes)
+          NEW=${BUILT:-HEAD}
+          OLD=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds" --jq "[.[] | select(.status==\"built\" and .commit!=\"$NEW\")][0].commit // empty")
+          python3 .github/indexnow.py "${OLD:-$NEW^}" "$NEW"

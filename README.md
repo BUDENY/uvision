@@ -19,3 +19,9 @@ Old addresses `/mentions-legales.html` and `/politique-de-confidentialite.html` 
 
 ## Domain
 voir.ma (registrar Nindo Host) → GitHub Pages. DNS records: see the project docs (docs/url-map.md).
+
+## Search engines
+After each Pages build, `.github/workflows/indexnow.yml` waits until voir.ma serves the new sitemap, then
+sends the pages whose `lastmod.json` entry changed to IndexNow (Bing, Yandex…; key file
+`65891b2678b1de5cb8c4b6204f6e4400.txt`, keep it). Manual: Actions → IndexNow → Run workflow (or
+`python3 .github/indexnow.py --all`).
