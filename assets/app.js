@@ -178,6 +178,18 @@
 		drawables.forEach( ( el ) => io.observe( el ) );
 	}
 
+	/* Store map: Google loads only after a click (privacy page promises no third-party cookies before that). */
+	$$( '[data-map]' ).forEach( ( box ) => $( '[data-map-load]', box ).addEventListener( 'click', ( e ) => {
+		e.preventDefault();
+		const frame = document.createElement( 'iframe' );
+		frame.src = box.dataset.map;
+		frame.title = box.dataset.title;
+		frame.allowFullscreen = true;
+		box.classList.add( 'map--on' );
+		box.replaceChildren( frame );
+		frame.focus();
+	} ) );
+
 	/* Store photos: open full size in a dialog. */
 	const dialog = $( '[data-zoom-dialog]' );
 	if ( dialog && typeof dialog.showModal === 'function' ) {

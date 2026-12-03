@@ -1080,6 +1080,8 @@ STORE_TEXT = {
         "zoom": " (agrandir)", "h_h2": "Horaires d’ouverture", "h_cap": "Horaires du magasin UVISION",
         "h_note": "Les horaires peuvent changer pendant le Ramadan et les jours fériés : écrivez-nous avant de vous déplacer.",
         "at": "Au magasin",
+        "m_h2": "Plan d’accès", "m_btn": "Afficher la carte Google", "m_title": "Carte Google Maps du magasin UVISION à Meknès",
+        "m_note": "La carte est chargée depuis Google seulement si vous cliquez : Google peut alors déposer ses cookies.",
         "list": ["Contrôle de la vue, gratuit", "Essayage des montures de vue et de soleil", "Ajustement de votre monture",
                  "Réparation, selon l’état de la monture", "Lentilles de contact, sur ordonnance", "Dossier AMO et mutuelle : devis, facture, feuille de soins"],
     },
@@ -1091,6 +1093,8 @@ STORE_TEXT = {
         "zoom": " (تكبير)", "h_h2": "أوقات العمل", "h_cap": "أوقات عمل محل UVISION",
         "h_note": "قد تتغير الأوقات في رمضان وأيام العطل، فراسلونا قبل أن تتنقلوا.",
         "at": "في المحل",
+        "m_h2": "الخريطة", "m_btn": "عرض خريطة Google", "m_title": "خريطة Google لمحل UVISION في مكناس",
+        "m_note": "لا تُحمَّل الخريطة من Google إلا إذا ضغطتم، وقد يضع Google حينها ملفات تعريف الارتباط (cookies).",
         "list": ["فحص النظر، بالمجان", "تجربة الإطارات الطبية والشمسية", "ضبط إطاركم",
                  "الإصلاح، حسب حالة الإطار", "العدسات اللاصقة، بالوصفة الطبية", "ملف AMO والتعاضدية: عرض الثمن، الفاتورة، ورقة العلاج"],
     },
@@ -1135,6 +1139,14 @@ def build_store(lang):
 <div>
 <h2>{t['at']}</h2>
 {checklist(t['list'])}
+</div>
+</div></section>
+
+<section class="block" aria-labelledby="carte-titre"><div class="wrap">
+<h2 id="carte-titre">{t['m_h2']}</h2>
+<div class="map" data-map="https://maps.google.com/maps?q={FACTS['lat']},{FACTS['lng']}&amp;z=17&amp;hl={lang}&amp;output=embed" data-title="{t['m_title']}">
+<a class="btn btn--line" href="{FACTS['maps']}" rel="noopener" data-map-load>{icon('pin')}{t['m_btn']}</a>
+<p class="note">{fr(t['m_note'])}</p>
 </div>
 </div></section>
 
@@ -1265,7 +1277,7 @@ PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Hébergement</h2>
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub enregistre des informations techniques sur les visites, dont l’adresse IP, pour assurer la sécurité et le bon fonctionnement du service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>
 <h2>Liens vers d’autres services</h2>
-<p>Les boutons « WhatsApp », « Appeler », « Instagram » et « Itinéraire » ouvrent des services externes (WhatsApp, votre application de téléphone, Instagram, Google Maps). Si vous nous écrivez sur WhatsApp ou Instagram, votre message est traité par ce service selon ses propres règles, et nous l’utilisons uniquement pour vous répondre.</p>
+<p>Les boutons « WhatsApp », « Appeler », « Instagram » et « Itinéraire » ouvrent des services externes (WhatsApp, votre application de téléphone, Instagram, Google Maps). Sur la page « Le magasin », la carte Google n’est chargée que si vous cliquez sur « Afficher la carte Google » ; Google peut alors déposer ses propres cookies. Si vous nous écrivez sur WhatsApp ou Instagram, votre message est traité par ce service selon ses propres règles, et nous l’utilisons uniquement pour vous répondre.</p>
 <h2>Publicité</h2>
 <p>Nous pouvons faire connaître notre magasin par des annonces sur Google, Facebook, Instagram ou TikTok. Si vous arrivez ici en cliquant sur une annonce, la plateforme concernée traite les données liées à ce clic selon sa propre politique de confidentialité. {"" if GA_ID else "Ce site n’ajoute aucun traceur de ces plateformes."}</p>
 <h2>Vos droits</h2>
