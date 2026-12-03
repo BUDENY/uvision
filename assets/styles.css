@@ -447,6 +447,42 @@ section {
 	font-size: 0.9375rem;
 }
 
+.tiles--faces .frame {
+	width: 7rem;
+	height: auto;
+	margin-bottom: 0.5rem;
+}
+
+.tiles--faces h3 {
+	margin: 0 0 0.5rem;
+}
+
+.tiles--faces p + p {
+	margin-top: 0.75rem;
+}
+
+@media (max-width: 39.99rem) {
+	.tiles.tiles--faces {
+		grid-template-columns: 1fr;
+	}
+}
+
+.tiles--posts h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.tiles.tiles--faces li {
+	padding: 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+}
+
+.guide-link {
+	margin-top: -1rem;
+	font-weight: 700;
+}
+
 /* Steps (dark card) */
 .steps__card {
 	padding: clamp(1.5rem, 4vw, 3.5rem);

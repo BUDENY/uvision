@@ -1,4 +1,5 @@
-/* voir.ma audience measurement: GA4 (+ optional Google Ads tag), Consent Mode v2, loaded ONLY after "Accepter".
+/* voir.ma measurement: GA4 and/or the Google Ads tag, Consent Mode v2, loaded ONLY after "Accepter".
+   Works with either ID alone: Ads-only counts contact clicks as conversions (needs a label in AW_LABELS).
    Sends clicks and interface choices only: never message text, phone numbers or any form content.
    IDs come from build.py (GA_ID, AW_ID, AW_LABELS) through data-* attributes on this script tag.
 
@@ -15,13 +16,13 @@
 	try { LABELS = JSON.parse( ( me && me.dataset.awLabels ) || '{}' ); } catch ( _ ) {}
 	const KEY = 'voirma-consent';
 	const LANG = document.documentElement.lang.startsWith( 'ar' ) ? 'ar' : 'fr';
-	if ( ! ID ) return;
+	if ( ! ID && ! AW ) return;
 
 	const TXT = LANG === 'ar' ? {
-		text: 'نودّ قياس الزيارات والنقرات (واتساب، الاتصال، الطريق) بواسطة Google Analytics، ومعرفة الإعلانات التي أوصلتكم إلينا، لتحسين الموقع. محتوى رسائلكم لا يُرسل أبداً.',
+		text: 'نودّ قياس النقرات (واتساب، الاتصال، الطريق) بأدوات Google، ومعرفة الإعلانات التي أوصلتكم إلينا. محتوى رسائلكم لا يُرسل أبداً.',
 		more: 'اعرفوا المزيد', yes: 'قبول', no: 'رفض', label: 'قياس الزيارات', manage: 'إدارة ملفات الارتباط',
 	} : {
-		text: 'Nous aimerions mesurer les visites et les clics (WhatsApp, appel, itinéraire) avec Google Analytics, et savoir quelles annonces vous amènent, pour améliorer le site. Le contenu de vos messages n’est jamais envoyé.',
+		text: 'Nous aimerions compter les clics (WhatsApp, appel, itinéraire) avec les outils de Google, pour savoir quelles annonces vous amènent. Le contenu de vos messages n’est jamais envoyé.',
 		more: 'En savoir plus', yes: 'Accepter', no: 'Refuser', label: 'Mesure d’audience', manage: 'Gérer les cookies',
 	};
 
@@ -35,18 +36,18 @@
 		gtag( 'consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' } );
 		gtag( 'js', new Date() );
 		gtag( 'set', { page_language: LANG } );
-		gtag( 'config', ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false } );
+		if ( ID ) gtag( 'config', ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false } );
 		if ( AW ) gtag( 'config', AW, { allow_ad_personalization_signals: false } );
 		const s = document.createElement( 'script' );
 		s.async = true;
-		s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent( ID );
+		s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent( ID || AW );
 		document.head.appendChild( s );
 	};
 
 	const send = ( name, params ) => {
 		if ( ! on ) return;
-		gtag( 'event', name, Object.assign( { page_language: LANG, transport_type: 'beacon' }, params ) );
-		if ( AW && LABELS[ name ] ) gtag( 'event', 'conversion', { send_to: AW + '/' + LABELS[ name ] } );
+		if ( ID ) gtag( 'event', name, Object.assign( { page_language: LANG, transport_type: 'beacon' }, params ) );
+		if ( AW && LABELS[ name ] ) gtag( 'event', 'conversion', { send_to: AW + '/' + LABELS[ name ], transport_type: 'beacon' } );
 	};
 	const where = ( el ) => {
 		const sec = el.closest( 'section[id], section[aria-labelledby], header, footer, nav, .phonebar' );

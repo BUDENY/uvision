@@ -27,10 +27,10 @@ TODAY = date.today().isoformat()
 GA_ID = os.environ.get("GA_ID", "")
 # Optional Google Ads tag (AW-XXXXXXXXX). Only needed for Ads conversion tags sent straight from the site;
 # if you import GA4 key events into Google Ads instead (recommended), leave it empty.
-AW_ID = os.environ.get("AW_ID", "")
+AW_ID = os.environ.get("AW_ID", "AW-464211451")  # UVISION Google Ads account (public in page source anyway)
 # Optional Ads conversion labels per event, e.g. {"whatsapp_click": "AbCdEf123"}. Use EITHER these OR the GA4 import, never both.
 AW_LABELS = json.loads(os.environ.get("AW_LABELS", "{}"))
-NB = " "
+NB = " "  # non-breaking: keeps ? : ; » on the same line as the word before (French typography)
 BRAND = "voir.ma"
 BRAND_LONG = "voir.ma by UVISION"
 CUR = "fr"  # language of the page being built (set by each builder)
@@ -114,7 +114,7 @@ def ltr(text):
 
 
 def track_tag(r):
-    if not GA_ID:
+    if not (GA_ID or AW_ID):
         return ""
     labels = json.dumps(AW_LABELS).replace('"', "&quot;")
     return f'<script src="{r}assets/track.js" data-ga="{GA_ID}" data-aw="{AW_ID}" data-aw-labels="{labels}" defer></script>'
@@ -186,6 +186,9 @@ def twin(slug):
 
 # ---------------------------------------------------------------- site map
 # slug => (menu label, page title, meta description)
+BLOG = "blog/"
+GUIDE = BLOG + "choisir-lunettes-forme-visage/"
+POSTS = [GUIDE]  # newest first; each post is a page in PAGES
 PAGES = {
     "": ("Accueil", "Opticien à Meknès, contrôle de la vue gratuit | UVISION",
          "Centre optique UVISION à Lot Ennaim II, Meknès : contrôle de la vue gratuit, lunettes de vue et de soleil, lentilles. Prix avant commande, dossier AMO préparé."),
@@ -208,7 +211,11 @@ PAGES = {
     "mentions-legales/": ("Mentions légales", "Mentions légales | voir.ma by UVISION",
                           "Mentions légales de voir.ma, site de UVISION, centre optique à Meknès : éditeur, hébergement, activité, contenus."),
     "politique-de-confidentialite/": ("Politique de confidentialité", "Politique de confidentialité | voir.ma by UVISION",
-                                      ("Quelles données sont traitées sur voir.ma : aucun formulaire, mesure d’audience Google Analytics seulement avec votre accord." if GA_ID else "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire.")),
+                                      ("Quelles données sont traitées sur voir.ma : aucun formulaire, mesure des clics par Google seulement avec votre accord." if GA_ID or AW_ID else "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire.")),
+    BLOG: ("Blog", "Blog lunettes : les conseils de votre opticien à Meknès | UVISION",
+           "Les conseils de l’opticien UVISION à Meknès pour bien choisir vos lunettes : forme du visage, montures, verres, essayage."),
+    GUIDE: ("Lunettes et forme du visage", "Lunettes selon la forme du visage : comment choisir | UVISION",
+            "Visage rond, carré, ovale, en cœur ou long : les montures à essayer, comment trouver votre forme en une minute, et quoi vérifier à l’essayage."),
     # Arabic pages
     "ar/": ("الرئيسية", "أوبتيك في مكناس: نظارات وفحص النظر بالمجان | UVISION",
             "أوبتيك UVISION في تجزئة النعيم 2 بمكناس: فحص النظر بالمجان، نظارات طبية وشمسية، عدسات لاصقة. الثمن قبل الطلب، وملف AMO والتعاضدية نحضّره لكم."),
@@ -230,7 +237,7 @@ PAGES = {
                 "أجوبة عن الأسئلة الشائعة حول UVISION في مكناس: الوصفة الطبية، فحص النظر بالمجان، التعويض من AMO والتعاضدية، الموعد."),
 }
 NAV_FR = ["lunettes-de-vue/", "lunettes-de-soleil/", "lunettes-enfant/", "lentilles-de-contact/", "examen-de-vue/", "notre-boutique/", "faq/"]
-NAV = {"fr": NAV_FR, "ar": ["ar/" + s for s in NAV_FR]}
+NAV = {"fr": NAV_FR + [BLOG], "ar": ["ar/" + s for s in NAV_FR]}
 HOME = {"fr": "", "ar": "ar/"}
 # Old addresses (first version of this site) that must keep working.
 MOVED = {"mentions-legales.html": "mentions-legales/", "politique-de-confidentialite.html": "politique-de-confidentialite/"}
@@ -448,10 +455,9 @@ def graph(slug, extra=None):
         nodes[-1]["primaryImageOfPage"] = SITE + "assets/img/magasin-interieur-1024.jpg"
     elif slug != "ar/":
         home = HOME[lang]
+        trail = [(UI[lang]["home"], home)] + ([(PAGES[parent(slug)][0], parent(slug))] if parent(slug) else []) + [(PAGES[slug][0], slug)]
         nodes.append({"@type": "BreadcrumbList", "@id": SITE + slug + "#ariane", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": UI[lang]["home"], "item": SITE + home},
-            {"@type": "ListItem", "position": 2, "name": PAGES[slug][0], "item": SITE + slug},
-        ]})
+            {"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail, 1)]})
         nodes[1]["breadcrumb"] = {"@id": SITE + slug + "#ariane"}
     nodes += extra or []
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
@@ -591,9 +597,16 @@ def chrome_bottom(slug, phonebar=True):
 """
 
 
+def parent(slug):
+    up = slug.rstrip("/").rpartition("/")[0] + "/"
+    return up if up in PAGES and up not in HOME.values() else None
+
+
 def crumbs(slug):
     u = UI[lang_of(slug)]
-    return f'<nav class="crumbs" aria-label="{u["crumbs"]}"><ol><li><a href="{link(HOME[lang_of(slug)], slug)}">{u["home"]}</a></li><li aria-current="page">{PAGES[slug][0]}</li></ol></nav>'
+    up = parent(slug)
+    mid = f'<li><a href="{link(up, slug)}">{PAGES[up][0]}</a></li>' if up else ""
+    return f'<nav class="crumbs" aria-label="{u["crumbs"]}"><ol><li><a href="{link(HOME[lang_of(slug)], slug)}">{u["home"]}</a></li>{mid}<li aria-current="page">{PAGES[slug][0]}</li></ol></nav>'
 
 
 def page_hero(slug, pill, h1, lead, message, art):
@@ -727,7 +740,7 @@ def build_home(lang):
 <ul class="tiles">{tiles}</ul>
 </div></section>
 
-{ix.finder_section(wa, lang)}
+{ix.finder_section(wa, lang)}{f'<p class="wrap guide-link"><a href="{GUIDE}">Le guide complet : comment trouver la forme de votre visage et quoi vérifier à l’essayage</a></p>' if lang == "fr" else ""}
 
 <section id="comment" aria-labelledby="comment-titre"><div class="wrap"><div class="steps__card">
 <h2 id="comment-titre">{t['steps_h2']}</h2>
@@ -835,7 +848,7 @@ def build_services_fr():
             ])),
         ],
         ("Une question sur vos lunettes de vue ?", "Envoyez-nous un message : dites-nous ce que vous cherchez, nous vous répondons simplement.", "Bonjour UVISION, j’ai une question sur les lunettes de vue."),
-        ["examen-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Lunettes de vue",
+        [GUIDE, "examen-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Lunettes de vue",
     )
     build_service(
         "lunettes-de-soleil/", "Lunettes de soleil", "Lunettes de soleil à Meknès",
@@ -855,7 +868,7 @@ def build_services_fr():
             ]), "block--mist"),
         ],
         ("Vous cherchez un modèle précis ?", "Écrivez-nous ce que vous aimez : forme, couleur, budget. Nous vous disons ce que nous pouvons vous proposer.", "Bonjour UVISION, je cherche des lunettes de soleil."),
-        ["lunettes-de-vue/", "notre-boutique/", "faq/"], "Lunettes de soleil",
+        ["lunettes-de-vue/", GUIDE, "notre-boutique/"], "Lunettes de soleil",
     )
     build_service(
         "lunettes-enfant/", "Enfants", "Lunettes pour enfants à Meknès",
@@ -1159,6 +1172,105 @@ def build_store(lang):
     write(slug, html)
 
 
+# ---------------------------------------------------------------- guide: frames by face shape (French)
+GUIDE_FACES = [  # key from ix.FACES (same advice as the frame finder), how to recognise it, why these frames
+    ("ovale", "Front et mâchoire de largeur proche, pommettes un peu plus larges, visage un peu plus long que large.",
+     "Presque tout vous va. Le vrai critère est la taille : une monture aussi large que votre visage, qui ne dépasse pas des tempes."),
+    ("rond", "Joues pleines, peu d’angles : le visage est presque aussi large que long.",
+     "Les angles dessinent le visage et l’allongent. Une petite monture ronde reprendrait la courbe des joues."),
+    ("carre", "Mâchoire marquée et front large : les trois largeurs sont proches.",
+     "Les courbes adoucissent la mâchoire. Préférez une monture fine à une monture épaisse et carrée."),
+    ("coeur", "Front large, pommettes hautes, menton fin.",
+     "Une monture légère, un peu plus large en bas, équilibre le haut du visage. Évitez les montures chargées sur le dessus."),
+    ("long", "Visage nettement plus long que large, souvent avec un front haut.",
+     "Une monture assez haute, avec un pont bien visible, raccourcit le visage. Une monture très étroite l’allongerait encore."),
+]
+GUIDE_FAQ = [
+    ("Comment savoir si mon visage est rond ou ovale ?",
+     "Comparez la longueur et la largeur. Un visage rond est presque aussi large que long, avec des joues pleines. Un visage ovale est un peu plus long que large, et la mâchoire est un peu plus étroite que les pommettes. Si vous hésitez entre les deux, essayez les montures des deux listes."),
+    ("Peut-on choisir ses lunettes à distance ?",
+     "Pour faire une première sélection, oui : dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît. La taille, l’appui sur le nez et la tenue se vérifient à l’essayage, au magasin."),
+    ("Faut-il suivre ces conseils à la lettre ?",
+     "Ce sont des repères pour savoir par où commencer. Si une autre forme vous plaît et tient bien, prenez-la : c’est vous qui la porterez tous les jours."),
+]
+
+
+POST_H1 = {GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?"}
+
+
+def build_blog():
+    slug = BLOG
+    set_lang("fr")
+    cards = "".join(
+        f'<li><a class="tile" href="{link(p, slug)}"><h2>{fr(POST_H1[p])}</h2><p>{fr(PAGES[p][2])}</p><span class="tile__more">Lire l’article {icon("arrow")}</span></a></li>' for p in POSTS
+    )
+    blog = {"@type": "Blog", "@id": SITE + slug + "#blog", "name": "Blog " + BRAND_LONG, "inLanguage": "fr-MA",
+            "publisher": {"@id": SITE + "#magasin"}, "blogPost": [{"@id": SITE + p + "#article"} for p in POSTS]}
+    html = head(slug, extra=graph(slug, [blog]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, "Blog", "Les conseils de votre opticien", "Des guides courts pour choisir vos lunettes avant de passer au magasin, écrits par l’équipe UVISION à Meknès.", "Bonjour UVISION, j’ai une question sur mes lunettes.", art_frames(["ronde", "aviateur"], "rouge"))}
+<section class="block"><div class="wrap"><ul class="tiles tiles--posts">{cards}</ul></div></section>
+{related(slug, ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"])}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+def build_guide():
+    slug = GUIDE
+    set_lang("fr")
+    h1 = POST_H1[slug]
+    msg = "Bonjour UVISION, je cherche une monture adaptée à mon visage."
+    faces = {k: (n, sh) for k, n, sh, _t in ix.FACES["fr"]}
+    names = ix.SHAPES["fr"]
+    cards = "".join(
+        f'<li>{ix.frame_svg(faces[k][1][0], "frame")}<h3>Visage {faces[k][0].lower()}</h3><p>{fr(how)}</p>'
+        f'<p><strong>À essayer{NB}: {", ".join(names[x].lower() for x in faces[k][1])}.</strong> {fr(why)}</p></li>'
+        for k, how, why in GUIDE_FACES
+    )
+    a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
+    article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": "fr-MA",
+               "datePublished": "2026-12-03", "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
+               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+    body = [
+        section("Trouvez la forme de votre visage en une minute", steps([
+            ("Dégagez votre visage", "Attachez vos cheveux, dégagez le front et retirez vos lunettes."),
+            ("Prenez une photo de face", "Téléphone à hauteur des yeux, bras tendu, sans sourire. Un miroir marche aussi."),
+            ("Comparez trois largeurs", "Le front, les pommettes, la mâchoire : laquelle est la plus large, laquelle est la plus étroite ?"),
+            ("Comparez longueur et largeur", "Mesurez du haut du front au menton, puis d’une pommette à l’autre."),
+        ]), "block--steps"),
+        section("Les montures à essayer pour chaque visage",
+                f'<p class="lead">{fr("Repérez votre forme, puis notez deux ou trois montures à essayer en premier. Ce sont des repères de style : votre goût passe avant.")}</p>'
+                f'<ul class="tiles tiles--faces">{cards}</ul>'),
+        ix.finder_section(wa, "fr"),
+        section("À l’essayage, vérifiez ces cinq points", checklist([
+            "La largeur : la monture s’arrête à la hauteur des tempes. Plus large, elle est trop grande ; si elle appuie sur les tempes, elle serre.",
+            "Les yeux : ils se placent à peu près au centre des verres.",
+            "Le nez : la monture ne glisse pas quand vous baissez la tête et ne laisse pas de marque rouge. Les plaquettes se règlent : nous les ajustons au magasin.",
+            "Les sourcils : le haut de la monture suit à peu près leur ligne.",
+            "Le foulard : si vous le portez, venez avec celui de tous les jours. Les branches passent dessus ou dessous, et la tenue change.",
+        ]), "block--mist"),
+        section("Votre ordonnance compte aussi", "".join(f"<p>{fr(x)}</p>" for x in [
+            "Avec une forte myopie, le verre est plus épais sur les bords. Une monture plus petite le cache mieux qu’une grande monture fine. Montrez-nous votre ordonnance à l’essayage : nous vous disons quelles montures conviennent.",
+            f"En verres progressifs, la monture doit être assez haute pour loger la vision de loin, l’intermédiaire et le près. Les types de verres sont expliqués sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}.",
+            f"Votre ordonnance date de plusieurs années, ou vous voyez moins bien qu’avant ? Commencez par un {a('examen-de-vue/', 'contrôle de la vue gratuit')} au magasin.",
+            f"Pour un enfant, la taille compte avant la forme : voyez nos conseils pour les {a('lunettes-enfant/', 'lunettes enfant')}. Les mêmes repères valent pour les {a('lunettes-de-soleil/', 'lunettes de soleil')}.",
+            f"Vous êtes couvert par l’AMO, la CNOPS ou une mutuelle ? Nous préparons {a('remboursement-amo-mutuelle/', 'votre dossier de remboursement')}.",
+        ])),
+    ]
+    faq = f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">Questions fréquentes</h2>{faq_html(GUIDE_FAQ, slug)}</div></section>'
+    html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, "Guide", h1, "Vous avez votre ordonnance en main, ou vos lunettes actuelles ne vous plaisent plus. En cinq minutes, vous saurez quelles montures essayer en premier au magasin.", msg, art_frames(["papillon", "carree"], "ecaille"))}
+{"".join(body)}
+{faq}
+{cta_band("Essayez ces formes au magasin", "Dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît : nous vous disons quels modèles essayer. Le magasin est à Lot Ennaim II, Meknès.", msg, slug)}
+{related(slug, ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"])}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
 FAQ_TEXT = {
     "fr": ("Questions", "Questions fréquentes", "Les réponses aux questions que l’on nous pose le plus souvent. Votre question n’y est pas ? Écrivez-nous sur WhatsApp.",
            "Questions et réponses", ("Votre question n’est pas ici ?", "Posez-la directement : nous vous répondons pendant les horaires d’ouverture.", "Bonjour UVISION, j’ai une question.")),
@@ -1204,7 +1316,7 @@ def fact_sheet(lang):
 def build_llms():
     """llms.txt: a plain summary for AI assistants (ChatGPT, Perplexity, Claude…), from the same verified facts."""
     hours = "; ".join(f"{d}: " + (", ".join(f"{a}-{b}" for a, b in rg) if rg else "fermé") for d, _a, _e, rg in FACTS["hours"])
-    fr_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in [""] + NAV_FR)
+    fr_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in [""] + NAV["fr"] + POSTS)
     ar_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in ["ar/"] + NAV["ar"])
     faq = "\n\n".join(f"### {q}\n{a.replace(' {remb}', '')}" for q, a in FAQ["fr"])
     text = f"""# {FACTS['name']} (UVISION) — voir.ma
@@ -1258,7 +1370,8 @@ def build_faq(lang):
 
 
 # ---------------------------------------------------------------- legal + 404 + redirects
-PRIVACY_TRACKING = ("""<li><strong>Mesure d’audience, seulement si vous l’acceptez :</strong> si vous cliquez sur « Accepter » dans le bandeau, le site charge Google Analytics 4 (Google Ireland Ltd / Google LLC). Il mesure les pages vues, les clics sur WhatsApp, Appeler, Itinéraire et nos réseaux sociaux, le changement de langue, et les choix faits dans les outils du site (forme de visage, type de verre, question ouverte dans la FAQ), pour savoir quelles pages et quelles annonces amènent des clients. Aucune publicité personnalisée (remarketing) n’est activée. Google dépose des cookies (_ga) conservés jusqu’à 14 mois au maximum. Le texte de vos messages, votre numéro et vos données de santé ne sont jamais envoyés. L’adresse IP est anonymisée.</li>
+PRIVACY_TRACKING = ("""<li><strong>Mesure des annonces, seulement si vous l’acceptez :</strong> si vous cliquez sur « Accepter » dans le bandeau, le site charge la balise Google Ads (Google Ireland Ltd / Google LLC). Elle compte les clics sur WhatsApp, Appeler et Itinéraire, pour savoir combien de contacts viennent de nos annonces Google. Aucune publicité personnalisée (remarketing) n’est activée. Google dépose un cookie (_gcl_au) conservé jusqu’à 90 jours. Le texte de vos messages, votre numéro et vos données de santé ne sont jamais envoyés.</li>
+<li>Si vous cliquez sur « Refuser », aucun script Google n’est chargé et aucun cookie n’est déposé. Votre choix est gardé dans votre navigateur ; vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de page.</li>""" if AW_ID and not GA_ID else """<li><strong>Mesure d’audience, seulement si vous l’acceptez :</strong> si vous cliquez sur « Accepter » dans le bandeau, le site charge Google Analytics 4 (Google Ireland Ltd / Google LLC). Il mesure les pages vues, les clics sur WhatsApp, Appeler, Itinéraire et nos réseaux sociaux, le changement de langue, et les choix faits dans les outils du site (forme de visage, type de verre, question ouverte dans la FAQ), pour savoir quelles pages et quelles annonces amènent des clients. Aucune publicité personnalisée (remarketing) n’est activée. Google dépose des cookies (_ga) conservés jusqu’à 14 mois au maximum. Le texte de vos messages, votre numéro et vos données de santé ne sont jamais envoyés. L’adresse IP est anonymisée.</li>
 <li>Si vous cliquez sur « Refuser », aucun script Google n’est chargé et aucun cookie n’est déposé. Votre choix est gardé dans votre navigateur ; vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de page.</li>
 <li>Ces mesures peuvent être reliées à notre compte Google Ads pour savoir combien de contacts viennent de nos annonces.</li>""" if GA_ID else """<li>Il ne dépose <strong>aucun cookie</strong>.</li>
 <li>Il n’utilise <strong>aucun outil de mesure d’audience</strong> ni aucun pixel ou balise publicitaire (Google, Meta, TikTok ou autre).</li>""")
@@ -1279,7 +1392,7 @@ PRIVACY = f"""<p class="note">Dernière mise à jour : {TODAY}</p>
 <h2>Liens vers d’autres services</h2>
 <p>Les boutons « WhatsApp », « Appeler », « Instagram » et « Itinéraire » ouvrent des services externes (WhatsApp, votre application de téléphone, Instagram, Google Maps). Sur la page « Le magasin », la carte Google n’est chargée que si vous cliquez sur « Afficher la carte Google » ; Google peut alors déposer ses propres cookies. Si vous nous écrivez sur WhatsApp ou Instagram, votre message est traité par ce service selon ses propres règles, et nous l’utilisons uniquement pour vous répondre.</p>
 <h2>Publicité</h2>
-<p>Nous pouvons faire connaître notre magasin par des annonces sur Google, Facebook, Instagram ou TikTok. Si vous arrivez ici en cliquant sur une annonce, la plateforme concernée traite les données liées à ce clic selon sa propre politique de confidentialité. {"" if GA_ID else "Ce site n’ajoute aucun traceur de ces plateformes."}</p>
+<p>Nous pouvons faire connaître notre magasin par des annonces sur Google, Facebook, Instagram ou TikTok. Si vous arrivez ici en cliquant sur une annonce, la plateforme concernée traite les données liées à ce clic selon sa propre politique de confidentialité. {"" if GA_ID or AW_ID else "Ce site n’ajoute aucun traceur de ces plateformes."}</p>
 <h2>Vos droits</h2>
 <p>Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel, vous pouvez demander l’accès à vos données, leur rectification ou vous opposer à leur traitement. Contactez-nous par téléphone, sur WhatsApp ou au magasin. Vous pouvez aussi vous adresser à la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel).</p>
 <h2>Modifications</h2>
@@ -1313,7 +1426,7 @@ def build_404():
     # Served for unknown addresses at any depth: absolute paths.
     html = head("", robots="noindex", canonical=False, title="Page introuvable | voir.ma by UVISION", desc="Page introuvable sur voir.ma.")
     html = html.replace('href="assets/', f'href="{ABS}assets/').replace('src="assets/', f'src="{ABS}assets/').replace('href="site.webmanifest"', f'href="{ABS}site.webmanifest"')
-    nav = "".join(f'<li><a href="{ABS}{s}">{PAGES[s][0]}</a></li>' for s in NAV_FR)
+    nav = "".join(f'<li><a href="{ABS}{s}">{PAGES[s][0]}</a></li>' for s in NAV["fr"])
     html += f"""<header class="header"><div class="wrap">
 <span class="header__side"><a class="lang" href="{ABS}ar/" hreflang="ar-MA" lang="ar">العربية</a></span>
 {brand("", prefix=ABS)}
@@ -1405,6 +1518,8 @@ if __name__ == "__main__":
     build_services_fr()
     build_services_ar()
     build_remboursement()
+    build_blog()
+    build_guide()
     set_lang("fr")
     build_prose("mentions-legales/", "Mentions légales", LEGAL)
     build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)

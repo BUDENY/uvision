@@ -1,82 +1,94 @@
 {
  "": [
-  "b24c3fa1d56e1fe6",
-  "2026-12-02"
+  "4f052f85e6be1aba",
+  "2026-12-03"
  ],
  "ar/": [
-  "2440f194d532eed7",
-  "2026-12-02"
+  "6249dce5ef59bc01",
+  "2026-12-03"
  ],
  "ar/examen-de-vue/": [
-  "c840ecd2a98c591b",
-  "2026-12-02"
+  "b99f047bf30be49b",
+  "2026-12-03"
  ],
  "ar/faq/": [
-  "0ca74b2c9a3e93f9",
-  "2026-12-02"
+  "c87e45e22b767ab3",
+  "2026-12-03"
  ],
  "ar/lentilles-de-contact/": [
-  "ae4358f6adca7190",
-  "2026-12-02"
+  "ed1020a3656bd8fa",
+  "2026-12-03"
  ],
  "ar/lunettes-de-soleil/": [
-  "0fe818f5928385e9",
-  "2026-12-02"
+  "e486510bbb2b0d0e",
+  "2026-12-03"
  ],
  "ar/lunettes-de-vue/": [
-  "d59b27b8989caaf5",
-  "2026-12-02"
+  "850a0cda2d4a2836",
+  "2026-12-03"
  ],
  "ar/lunettes-enfant/": [
-  "7bdb661270f7fe44",
-  "2026-12-02"
+  "a858bba49c1b289a",
+  "2026-12-03"
  ],
  "ar/notre-boutique/": [
-  "e85d19a4e87dcf54",
+  "a4d1e1aaaecd601b",
   "2026-12-03"
  ],
  "ar/remboursement-amo-mutuelle/": [
-  "6e6ce59d515e9a02",
-  "2026-12-02"
+  "3d7f23c45f96a00f",
+  "2026-12-03"
+ ],
+ "blog/": [
+  "84cb16c113dc3900",
+  "2026-12-03"
+ ],
+ "blog/choisir-lunettes-forme-visage/": [
+  "b734395b055abbd9",
+  "2026-12-03"
+ ],
+ "choisir-lunettes-forme-visage/": [
+  "ad65e2227f7408b4",
+  "2026-12-03"
  ],
  "examen-de-vue/": [
-  "d164da9140cd627c",
-  "2026-12-02"
+  "7c33d6ae629863a2",
+  "2026-12-03"
  ],
  "faq/": [
-  "a0b3641096190718",
-  "2026-12-02"
+  "a18beb482198f3aa",
+  "2026-12-03"
  ],
  "lentilles-de-contact/": [
-  "0a6a9103d7e9ee8a",
-  "2026-12-02"
+  "70535ab412a5af18",
+  "2026-12-03"
  ],
  "lunettes-de-soleil/": [
-  "096aec78ce2bc3f5",
-  "2026-12-02"
+  "5441c32a77d3331a",
+  "2026-12-03"
  ],
  "lunettes-de-vue/": [
-  "7e7b256cc86f2864",
-  "2026-12-02"
+  "1036e2a027b59774",
+  "2026-12-03"
  ],
  "lunettes-enfant/": [
-  "a07c042eae8ae253",
-  "2026-12-02"
+  "605de07479fd489e",
+  "2026-12-03"
  ],
  "mentions-legales/": [
-  "6e7e2a5508a964b1",
-  "2026-12-02"
+  "bc86bd13546f25a0",
+  "2026-12-03"
  ],
  "notre-boutique/": [
-  "f0faedb8f4c828c4",
+  "a34d7c964a8cb5f3",
   "2026-12-03"
  ],
  "politique-de-confidentialite/": [
-  "522c5b654e5779e4",
+  "e77863600df1f359",
   "2026-12-03"
  ],
  "remboursement-amo-mutuelle/": [
-  "fb5b393ef680f26b",
-  "2026-12-02"
+  "edd1fa6e20b39646",
+  "2026-12-03"
  ]
 }
