@@ -1,4 +1,6 @@
-/* voir.ma measurement: GA4 and/or the Google Ads tag, Consent Mode v2, loaded ONLY after "Accepter".
+/* voir.ma measurement: GA4 and/or the Google Ads tag with Consent Mode v2 (advanced).
+   The tag loads for everyone with all consent DENIED: no cookies, only cookieless pings, so Google Ads can
+   model conversions from visitors who refuse or ignore the banner. "Accepter" switches cookies on.
    Works with either ID alone: Ads-only counts contact clicks as conversions (needs a label in AW_LABELS).
    Sends clicks and interface choices only: never message text, phone numbers or any form content.
    IDs come from build.py (GA_ID, AW_ID, AW_LABELS) through data-* attributes on this script tag.
@@ -19,21 +21,24 @@
 	if ( ! ID && ! AW ) return;
 
 	const TXT = LANG === 'ar' ? {
-		text: 'نودّ قياس النقرات (واتساب، الاتصال، الطريق) بأدوات Google، ومعرفة الإعلانات التي أوصلتكم إلينا. محتوى رسائلكم لا يُرسل أبداً.',
+		text: 'نعدّ النقرات على واتساب والاتصال والطريق بدون ملفات ارتباط. هل تقبلون أن يضع Google ملف ارتباط لمعرفة الإعلان الذي أوصلكم إلينا؟ محتوى رسائلكم لا يُرسل أبداً.',
 		more: 'اعرفوا المزيد', yes: 'قبول', no: 'رفض', label: 'قياس الزيارات', manage: 'إدارة ملفات الارتباط',
 	} : {
-		text: 'Nous aimerions compter les clics (WhatsApp, appel, itinéraire) avec les outils de Google, pour savoir quelles annonces vous amènent. Le contenu de vos messages n’est jamais envoyé.',
+		text: 'Nous comptons les clics sur WhatsApp, Appeler et Itinéraire sans cookie. Acceptez-vous que Google dépose un cookie pour savoir quelle annonce vous a amené ? Le contenu de vos messages n’est jamais envoyé.',
 		more: 'En savoir plus', yes: 'Accepter', no: 'Refuser', label: 'Mesure d’audience', manage: 'Gérer les cookies',
 	};
 
 	let on = false;
-	const load = () => {
+	const GRANTED = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' };
+	const grant = () => gtag( 'consent', 'update', GRANTED );
+	const load = ( accepted ) => {
 		if ( on ) return;
 		on = true;
 		window.dataLayer = window.dataLayer || [];
 		window.gtag = function () { dataLayer.push( arguments ); };
-		// Consent Mode v2: the visitor accepted measurement and ad attribution; no ad personalisation (remarketing).
-		gtag( 'consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' } );
+		// Consent Mode v2 (advanced): everything denied until "Accepter"; remarketing stays off even then.
+		gtag( 'consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' } );
+		if ( accepted ) grant();
 		gtag( 'js', new Date() );
 		gtag( 'set', { page_language: LANG } );
 		if ( ID ) gtag( 'config', ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false } );
@@ -104,15 +109,15 @@
 			if ( ! c ) return;
 			try { localStorage.setItem( KEY, c ); } catch ( _ ) {}
 			b.remove();
-			if ( c === 'granted' ) load();
+			if ( c === 'granted' ) grant();
 		} );
 		document.body.appendChild( b );
 	};
 
 	let saved = null;
 	try { saved = localStorage.getItem( KEY ); } catch ( _ ) {}
-	if ( saved === 'granted' ) load();
-	else if ( saved !== 'denied' ) document.addEventListener( 'DOMContentLoaded', banner );
+	load( saved === 'granted' );
+	if ( saved !== 'granted' && saved !== 'denied' ) document.addEventListener( 'DOMContentLoaded', banner );
 
 	// "Gérer les cookies" in the footer reopens the choice.
 	document.addEventListener( 'DOMContentLoaded', () => {
@@ -124,7 +129,7 @@
 		li.firstChild.addEventListener( 'click', ( e ) => {
 			e.preventDefault();
 			try { localStorage.removeItem( KEY ); } catch ( _ ) {}
-			if ( on ) location.reload(); else if ( ! document.querySelector( '.consent' ) ) banner();
+			location.reload();
 		} );
 	} );
 } )();
