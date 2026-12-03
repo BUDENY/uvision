@@ -385,6 +385,14 @@ section {
 	color: var(--ink);
 }
 
+.facts li a {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 0.3em;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
 .badge {
 	display: grid;
 	flex: none;
@@ -2286,12 +2294,12 @@ h3 {
 	}
 
 	.tiles {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr)); /* 1fr alone can't shrink below the longest word: page overflowed at 360px */
 		gap: 0.75rem;
 	}
 
-	.tiles li {
-		padding: 1rem;
+	.tiles .tile {
+		padding: 1rem 0.85rem;
 	}
 
 	.tiles h3 {
