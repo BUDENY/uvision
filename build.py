@@ -217,6 +217,10 @@ PAGES = {
     GUIDE: ("Lunettes et forme du visage", "Lunettes selon la forme du visage : comment choisir | UVISION",
             "Visage rond, carré, ovale, en cœur ou long : les montures à essayer, comment trouver votre forme en une minute, et quoi vérifier à l’essayage."),
     # Arabic pages
+    "ar/blog/": ("المدونة", "مدونة النظارات: نصائح أوبتيك UVISION في مكناس | voir.ma",
+                 "نصائح أوبتيك UVISION في مكناس لاختيار نظاراتكم جيداً: شكل الوجه، الإطارات، الزجاج، والتجربة في المحل."),
+    "ar/" + GUIDE: ("النظارات وشكل الوجه", "نظارات طبية حسب شكل الوجه: كيف تختارون الإطار | UVISION",
+                    "وجه مستدير أو مربع أو بيضاوي أو على شكل قلب أو طويل: الإطارات التي تجربونها، كيف تعرفون شكل وجهكم في دقيقة، وما تتحققون منه عند التجربة."),
     "ar/": ("الرئيسية", "أوبتيك في مكناس: نظارات وفحص النظر بالمجان | UVISION",
             "أوبتيك UVISION في تجزئة النعيم 2 بمكناس: فحص النظر بالمجان، نظارات طبية وشمسية، عدسات لاصقة. الثمن قبل الطلب، وملف AMO والتعاضدية نحضّره لكم."),
     "ar/lunettes-de-vue/": ("النظارات الطبية", "نظارات طبية في مكناس | voir.ma by UVISION",
@@ -237,7 +241,7 @@ PAGES = {
                 "أجوبة عن الأسئلة الشائعة حول UVISION في مكناس: الوصفة الطبية، فحص النظر بالمجان، التعويض من AMO والتعاضدية، الموعد."),
 }
 NAV_FR = ["lunettes-de-vue/", "lunettes-de-soleil/", "lunettes-enfant/", "lentilles-de-contact/", "examen-de-vue/", "notre-boutique/", "faq/"]
-NAV = {"fr": NAV_FR + [BLOG], "ar": ["ar/" + s for s in NAV_FR]}
+NAV = {"fr": NAV_FR + [BLOG], "ar": ["ar/" + s for s in NAV_FR + [BLOG]]}
 HOME = {"fr": "", "ar": "ar/"}
 # Old addresses (first version of this site) that must keep working.
 MOVED = {"mentions-legales.html": "mentions-legales/", "politique-de-confidentialite.html": "politique-de-confidentialite/"}
@@ -740,7 +744,7 @@ def build_home(lang):
 <ul class="tiles">{tiles}</ul>
 </div></section>
 
-{ix.finder_section(wa, lang)}{f'<p class="wrap guide-link"><a href="{GUIDE}">Le guide complet : comment trouver la forme de votre visage et quoi vérifier à l’essayage</a></p>' if lang == "fr" else ""}
+{ix.finder_section(wa, lang)}<p class="wrap guide-link"><a href="{link(HOME[lang] + GUIDE, HOME[lang])}">{"Le guide complet : comment trouver la forme de votre visage et quoi vérifier à l’essayage" if lang == "fr" else "الدليل الكامل: كيف تعرفون شكل وجهكم وما تتحققون منه عند التجربة"}</a></p>
 
 <section id="comment" aria-labelledby="comment-titre"><div class="wrap"><div class="steps__card">
 <h2 id="comment-titre">{t['steps_h2']}</h2>
@@ -950,7 +954,7 @@ def build_services_ar():
             ])),
         ],
         ("لديكم سؤال عن النظارات الطبية؟", "أرسلوا لنا رسالة وقولوا لنا ماذا تبحثون عنه، ونجيبكم بكل بساطة.", "السلام عليكم UVISION، عندي سؤال على نضاضر الشوف."),
-        ["ar/examen-de-vue/", "ar/lunettes-enfant/", "ar/notre-boutique/"], "Lunettes de vue",
+        ["ar/" + GUIDE, "ar/examen-de-vue/", "ar/lunettes-enfant/", "ar/notre-boutique/"], "Lunettes de vue",
     )
     build_service(
         "ar/lunettes-de-soleil/", "النظارات الشمسية", "نظارات شمسية في مكناس",
@@ -970,7 +974,7 @@ def build_services_ar():
             ]), "block--mist"),
         ],
         ("تبحثون عن موديل معيّن؟", "اكتبوا لنا ما يعجبكم: الشكل، اللون، الميزانية. ونقول لكم ما يمكننا اقتراحه.", "السلام عليكم UVISION، كنقلب على نضاضر ديال الشمس."),
-        ["ar/lunettes-de-vue/", "ar/notre-boutique/", "ar/faq/"], "Lunettes de soleil",
+        ["ar/lunettes-de-vue/", "ar/" + GUIDE, "ar/notre-boutique/"], "Lunettes de soleil",
     )
     build_service(
         "ar/lunettes-enfant/", "الأطفال", "نظارات للأطفال في مكناس",
@@ -1172,100 +1176,184 @@ def build_store(lang):
     write(slug, html)
 
 
-# ---------------------------------------------------------------- guide: frames by face shape (French)
-GUIDE_FACES = [  # key from ix.FACES (same advice as the frame finder), how to recognise it, why these frames
-    ("ovale", "Front et mâchoire de largeur proche, pommettes un peu plus larges, visage un peu plus long que large.",
-     "Presque tout vous va. Le vrai critère est la taille : une monture aussi large que votre visage, qui ne dépasse pas des tempes."),
-    ("rond", "Joues pleines, peu d’angles : le visage est presque aussi large que long.",
-     "Les angles dessinent le visage et l’allongent. Une petite monture ronde reprendrait la courbe des joues."),
-    ("carre", "Mâchoire marquée et front large : les trois largeurs sont proches.",
-     "Les courbes adoucissent la mâchoire. Préférez une monture fine à une monture épaisse et carrée."),
-    ("coeur", "Front large, pommettes hautes, menton fin.",
-     "Une monture légère, un peu plus large en bas, équilibre le haut du visage. Évitez les montures chargées sur le dessus."),
-    ("long", "Visage nettement plus long que large, souvent avec un front haut.",
-     "Une monture assez haute, avec un pont bien visible, raccourcit le visage. Une monture très étroite l’allongerait encore."),
-]
-GUIDE_FAQ = [
-    ("Comment savoir si mon visage est rond ou ovale ?",
-     "Comparez la longueur et la largeur. Un visage rond est presque aussi large que long, avec des joues pleines. Un visage ovale est un peu plus long que large, et la mâchoire est un peu plus étroite que les pommettes. Si vous hésitez entre les deux, essayez les montures des deux listes."),
-    ("Peut-on choisir ses lunettes à distance ?",
-     "Pour faire une première sélection, oui : dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît. La taille, l’appui sur le nez et la tenue se vérifient à l’essayage, au magasin."),
-    ("Faut-il suivre ces conseils à la lettre ?",
-     "Ce sont des repères pour savoir par où commencer. Si une autre forme vous plaît et tient bien, prenez-la : c’est vous qui la porterez tous les jours."),
-]
-
-
-POST_H1 = {GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?"}
-
-
-def build_blog():
-    slug = BLOG
-    set_lang("fr")
-    cards = "".join(
-        f'<li><a class="tile" href="{link(p, slug)}"><h2>{fr(POST_H1[p])}</h2><p>{fr(PAGES[p][2])}</p><span class="tile__more">Lire l’article {icon("arrow")}</span></a></li>' for p in POSTS
-    )
-    blog = {"@type": "Blog", "@id": SITE + slug + "#blog", "name": "Blog " + BRAND_LONG, "inLanguage": "fr-MA",
-            "publisher": {"@id": SITE + "#magasin"}, "blogPost": [{"@id": SITE + p + "#article"} for p in POSTS]}
-    html = head(slug, extra=graph(slug, [blog]) + "\n") + chrome_top(slug) + f"""
-<main id="contenu">
-{page_hero(slug, "Blog", "Les conseils de votre opticien", "Des guides courts pour choisir vos lunettes avant de passer au magasin, écrits par l’équipe UVISION à Meknès.", "Bonjour UVISION, j’ai une question sur mes lunettes.", art_frames(["ronde", "aviateur"], "rouge"))}
-<section class="block"><div class="wrap"><ul class="tiles tiles--posts">{cards}</ul></div></section>
-{related(slug, ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"])}
-</main>
-""" + chrome_bottom(slug)
-    write(slug, html)
-
-
-def build_guide():
-    slug = GUIDE
-    set_lang("fr")
-    h1 = POST_H1[slug]
-    msg = "Bonjour UVISION, je cherche une monture adaptée à mon visage."
-    faces = {k: (n, sh) for k, n, sh, _t in ix.FACES["fr"]}
-    names = ix.SHAPES["fr"]
-    cards = "".join(
-        f'<li>{ix.frame_svg(faces[k][1][0], "frame")}<h3>Visage {faces[k][0].lower()}</h3><p>{fr(how)}</p>'
-        f'<p><strong>À essayer{NB}: {", ".join(names[x].lower() for x in faces[k][1])}.</strong> {fr(why)}</p></li>'
-        for k, how, why in GUIDE_FACES
-    )
-    a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
-    article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": "fr-MA",
-               "datePublished": "2026-12-03", "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
-               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
-    body = [
-        section("Trouvez la forme de votre visage en une minute", steps([
+# ---------------------------------------------------------------- guide: frames by face shape (French + Arabic)
+GUIDE_TEXT = {
+    "fr": dict(
+        # key from ix.FACES (same advice as the frame finder), card heading, how to recognise it, why these frames
+        faces=[
+            ("ovale", "Visage ovale", "Front et mâchoire de largeur proche, pommettes un peu plus larges, visage un peu plus long que large.",
+             "Presque tout vous va. Le vrai critère est la taille : une monture aussi large que votre visage, qui ne dépasse pas des tempes."),
+            ("rond", "Visage rond", "Joues pleines, peu d’angles : le visage est presque aussi large que long.",
+             "Les angles dessinent le visage et l’allongent. Une petite monture ronde reprendrait la courbe des joues."),
+            ("carre", "Visage carré", "Mâchoire marquée et front large : les trois largeurs sont proches.",
+             "Les courbes adoucissent la mâchoire. Préférez une monture fine à une monture épaisse et carrée."),
+            ("coeur", "Visage cœur", "Front large, pommettes hautes, menton fin.",
+             "Une monture légère, un peu plus large en bas, équilibre le haut du visage. Évitez les montures chargées sur le dessus."),
+            ("long", "Visage long", "Visage nettement plus long que large, souvent avec un front haut.",
+             "Une monture assez haute, avec un pont bien visible, raccourcit le visage. Une monture très étroite l’allongerait encore."),
+        ],
+        faq=[
+            ("Comment savoir si mon visage est rond ou ovale ?",
+             "Comparez la longueur et la largeur. Un visage rond est presque aussi large que long, avec des joues pleines. Un visage ovale est un peu plus long que large, et la mâchoire est un peu plus étroite que les pommettes. Si vous hésitez entre les deux, essayez les montures des deux listes."),
+            ("Peut-on choisir ses lunettes à distance ?",
+             "Pour faire une première sélection, oui : dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît. La taille, l’appui sur le nez et la tenue se vérifient à l’essayage, au magasin."),
+            ("Faut-il suivre ces conseils à la lettre ?",
+             "Ce sont des repères pour savoir par où commencer. Si une autre forme vous plaît et tient bien, prenez-la : c’est vous qui la porterez tous les jours."),
+        ],
+        try_=f"À essayer{NB}: ", sep=", ", published="2026-12-03",
+        msg="Bonjour UVISION, je cherche une monture adaptée à mon visage.",
+        pill="Guide",
+        lead="Vous avez votre ordonnance en main, ou vos lunettes actuelles ne vous plaisent plus. En cinq minutes, vous saurez quelles montures essayer en premier au magasin.",
+        steps_h2="Trouvez la forme de votre visage en une minute",
+        steps=[
             ("Dégagez votre visage", "Attachez vos cheveux, dégagez le front et retirez vos lunettes."),
             ("Prenez une photo de face", "Téléphone à hauteur des yeux, bras tendu, sans sourire. Un miroir marche aussi."),
             ("Comparez trois largeurs", "Le front, les pommettes, la mâchoire : laquelle est la plus large, laquelle est la plus étroite ?"),
             ("Comparez longueur et largeur", "Mesurez du haut du front au menton, puis d’une pommette à l’autre."),
-        ]), "block--steps"),
-        section("Les montures à essayer pour chaque visage",
-                f'<p class="lead">{fr("Repérez votre forme, puis notez deux ou trois montures à essayer en premier. Ce sont des repères de style : votre goût passe avant.")}</p>'
-                f'<ul class="tiles tiles--faces">{cards}</ul>'),
-        ix.finder_section(wa, "fr"),
-        section("À l’essayage, vérifiez ces cinq points", checklist([
+        ],
+        faces_h2="Les montures à essayer pour chaque visage",
+        faces_lead="Repérez votre forme, puis notez deux ou trois montures à essayer en premier. Ce sont des repères de style : votre goût passe avant.",
+        check_h2="À l’essayage, vérifiez ces cinq points",
+        check=[
             "La largeur : la monture s’arrête à la hauteur des tempes. Plus large, elle est trop grande ; si elle appuie sur les tempes, elle serre.",
             "Les yeux : ils se placent à peu près au centre des verres.",
             "Le nez : la monture ne glisse pas quand vous baissez la tête et ne laisse pas de marque rouge. Les plaquettes se règlent : nous les ajustons au magasin.",
             "Les sourcils : le haut de la monture suit à peu près leur ligne.",
             "Le foulard : si vous le portez, venez avec celui de tous les jours. Les branches passent dessus ou dessous, et la tenue change.",
-        ]), "block--mist"),
-        section("Votre ordonnance compte aussi", "".join(f"<p>{fr(x)}</p>" for x in [
+        ],
+        rx_h2="Votre ordonnance compte aussi",
+        rx=lambda a: [
             "Avec une forte myopie, le verre est plus épais sur les bords. Une monture plus petite le cache mieux qu’une grande monture fine. Montrez-nous votre ordonnance à l’essayage : nous vous disons quelles montures conviennent.",
             f"En verres progressifs, la monture doit être assez haute pour loger la vision de loin, l’intermédiaire et le près. Les types de verres sont expliqués sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}.",
             f"Votre ordonnance date de plusieurs années, ou vous voyez moins bien qu’avant ? Commencez par un {a('examen-de-vue/', 'contrôle de la vue gratuit')} au magasin.",
             f"Pour un enfant, la taille compte avant la forme : voyez nos conseils pour les {a('lunettes-enfant/', 'lunettes enfant')}. Les mêmes repères valent pour les {a('lunettes-de-soleil/', 'lunettes de soleil')}.",
             f"Vous êtes couvert par l’AMO, la CNOPS ou une mutuelle ? Nous préparons {a('remboursement-amo-mutuelle/', 'votre dossier de remboursement')}.",
-        ])),
+        ],
+        faq_h2="Questions fréquentes",
+        cta=("Essayez ces formes au magasin", "Dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît : nous vous disons quels modèles essayer. Le magasin est à Lot Ennaim II, Meknès."),
+    ),
+    "ar": dict(
+        faces=[
+            ("ovale", "الوجه البيضاوي", "الجبهة والفك بعرض متقارب، وعظام الخدين أعرض قليلاً، والوجه أطول قليلاً من عرضه.",
+             "أغلب الأشكال تناسبكم. المعيار الحقيقي هو المقاس: إطار بعرض وجهكم، لا يتجاوز الصدغين."),
+            ("rond", "الوجه المستدير", "خدود ممتلئة وزوايا قليلة: عرض الوجه قريب من طوله.",
+             "الزوايا تحدّد ملامح الوجه وتجعله يبدو أطول. أما الإطار الصغير المستدير فيعيد نفس استدارة الخدين."),
+            ("carre", "الوجه المربع", "فك بارز وجبهة عريضة: العروض الثلاثة متقاربة.",
+             "الخطوط المستديرة تلطّف الفك. اختاروا إطاراً رفيعاً بدل إطار سميك ومربع."),
+            ("coeur", "الوجه على شكل قلب", "جبهة عريضة، عظام خدين مرتفعة، وذقن رفيع.",
+             "إطار خفيف، أعرض قليلاً من الأسفل، يوازن الجزء العلوي من الوجه. تجنّبوا الإطارات الثقيلة من الأعلى."),
+            ("long", "الوجه الطويل", "الوجه أطول بوضوح من عرضه، وغالباً مع جبهة عالية.",
+             "إطار عالٍ نسبياً، مع جسر واضح فوق الأنف، يجعل الوجه يبدو أقصر. أما الإطار الضيق جداً فيزيده طولاً."),
+        ],
+        faq=[
+            ("كيف أعرف إن كان وجهي مستديراً أم بيضاوياً؟",
+             "قارنوا الطول بالعرض. الوجه المستدير عرضه قريب من طوله، والخدود ممتلئة. والوجه البيضاوي أطول قليلاً من عرضه، والفك أضيق قليلاً من عظام الخدين. إذا ترددتم بينهما، جرّبوا إطارات القائمتين."),
+            ("هل يمكن اختيار النظارات عن بُعد؟",
+             "للاختيار الأول، نعم: أخبرونا على واتساب بشكل وجهكم واللون الذي يعجبكم. أما المقاس والارتكاز على الأنف والثبات فنتحقق منها عند التجربة في المحل."),
+            ("هل يجب اتباع هذه النصائح حرفياً؟",
+             "هي إشارات لتعرفوا من أين تبدؤون. إذا أعجبكم شكل آخر وثبت جيداً على وجهكم، فاختاروه: أنتم من سيلبسه كل يوم."),
+        ],
+        try_="جرّبوا: ", sep="، ", published="2026-12-04",
+        msg="السلام عليكم UVISION، بغيت إطار يناسب شكل وجهي.",
+        pill="دليل",
+        lead="وصفتكم الطبية في يدكم، أو نظاراتكم الحالية لم تعد تعجبكم. في خمس دقائق، ستعرفون أي الإطارات تجربونها أولاً في المحل.",
+        steps_h2="اعرفوا شكل وجهكم في دقيقة واحدة",
+        steps=[
+            ("اكشفوا ملامح وجهكم", "أبعدوا الشعر عن الجبهة وانزعوا نظاراتكم."),
+            ("التقطوا صورة من الأمام", "الهاتف في مستوى العينين، الذراع ممدودة، وبدون ابتسامة. المرآة تفي بالغرض أيضاً."),
+            ("قارنوا ثلاثة عروض", "الجبهة، عظام الخدين، الفك: أيها الأعرض وأيها الأضيق؟"),
+            ("قارنوا الطول بالعرض", "قيسوا من أعلى الجبهة إلى الذقن، ثم من عظمة خد إلى الأخرى."),
+        ],
+        faces_h2="الإطارات التي تجربونها حسب كل وجه",
+        faces_lead="حدّدوا شكل وجهكم، ثم اختاروا إطارين أو ثلاثة تجربونها أولاً. هذه مجرد إشارات، وذوقكم يأتي قبلها.",
+        check_h2="عند التجربة، تحققوا من هذه النقاط الخمس",
+        check=[
+            "العرض: ينتهي الإطار عند مستوى الصدغين. إذا تجاوزهما فهو كبير، وإذا ضغط عليهما فهو ضيق.",
+            "العينان: تكونان تقريباً في وسط الزجاج.",
+            "الأنف: لا ينزلق الإطار عندما تخفضون رأسكم، ولا يترك أثراً أحمر. الوسادات تُضبط، ونضبطها لكم في المحل.",
+            "الحاجبان: الجزء العلوي من الإطار يتبع خطهما تقريباً.",
+            "الحجاب: من ترتديه تأتي بالحجاب الذي تلبسه كل يوم، لأن ذراعي الإطار تمرّان فوقه أو تحته، والثبات يتغير.",
+        ],
+        rx_h2="وصفتكم الطبية مهمة أيضاً",
+        rx=lambda a: [
+            "مع قصر نظر قوي، يكون الزجاج أسمك عند الحواف. الإطار الأصغر يخفي ذلك أفضل من إطار كبير ورفيع. أرونا وصفتكم عند التجربة ونقول لكم أي الإطارات تناسبها.",
+            f"في الزجاج التقدّمي، يجب أن يكون الإطار عالياً بما يكفي لرؤية البعيد والمتوسط والقريب. أنواع الزجاج مشروحة في صفحة {a('ar/lunettes-de-vue/', 'النظارات الطبية')}.",
+            f"وصفتكم قديمة، أو لم تعودوا ترون كما في السابق؟ ابدؤوا بـ{a('ar/examen-de-vue/', 'فحص النظر بالمجان')} في المحل.",
+            f"بالنسبة للطفل، المقاس يأتي قبل الشكل: اطّلعوا على نصائحنا في {a('ar/lunettes-enfant/', 'نظارات الأطفال')}. ونفس الإشارات تصلح أيضاً لـ{a('ar/lunettes-de-soleil/', 'النظارات الشمسية')}.",
+            f"لديكم AMO أو CNOPS أو تعاضدية؟ نحضّر لكم {a('ar/remboursement-amo-mutuelle/', 'ملف التعويض')}.",
+        ],
+        faq_h2="أسئلة شائعة",
+        cta=("جرّبوا هذه الأشكال في المحل", "أخبرونا على واتساب بشكل وجهكم واللون الذي يعجبكم، ونقول لكم أي الموديلات تجربونها. المحل في تجزئة النعيم 2، مكناس."),
+    ),
+}
+
+BLOG_TEXT = {
+    "fr": dict(more="Lire l’article", name="Blog ", pill="Blog", h1="Les conseils de votre opticien",
+               lead="Des guides courts pour choisir vos lunettes avant de passer au magasin, écrits par l’équipe UVISION à Meknès.",
+               msg="Bonjour UVISION, j’ai une question sur mes lunettes."),
+    "ar": dict(more="اقرأوا المقال", name="مدونة ", pill="المدونة", h1="نصائح أوبتيك UVISION",
+               lead="أدلة قصيرة لاختيار نظاراتكم قبل المرور إلى المحل، كتبها فريق UVISION في مكناس.",
+               msg="السلام عليكم UVISION، عندي سؤال على النضاضر ديالي."),
+}
+POST_H1 = {GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟"}
+
+
+def posts(lang):
+    return POSTS if lang == "fr" else ["ar/" + p for p in POSTS]
+
+
+def build_blog(lang):
+    slug = HOME[lang] + BLOG
+    set_lang(lang)
+    t = BLOG_TEXT[lang]
+    cards = "".join(
+        f'<li><a class="tile" href="{link(p, slug)}"><h2>{fr(POST_H1[p])}</h2><p>{fr(PAGES[p][2])}</p><span class="tile__more">{t["more"]} {icon("arrow")}</span></a></li>' for p in posts(lang)
+    )
+    blog = {"@type": "Blog", "@id": SITE + slug + "#blog", "name": t["name"] + BRAND_LONG, "inLanguage": UI[lang]["html"],
+            "publisher": {"@id": SITE + "#magasin"}, "blogPost": [{"@id": SITE + p + "#article"} for p in posts(lang)]}
+    html = head(slug, extra=graph(slug, [blog]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, t["pill"], t["h1"], t["lead"], t["msg"], art_frames(["ronde", "aviateur"], "rouge"))}
+<section class="block"><div class="wrap"><ul class="tiles tiles--posts">{cards}</ul></div></section>
+{related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+def build_guide(lang):
+    slug = HOME[lang] + GUIDE
+    set_lang(lang)
+    t = GUIDE_TEXT[lang]
+    h1 = POST_H1[slug]
+    msg = t["msg"]
+    faces = {k: (n, sh) for k, n, sh, _t in ix.FACES[lang]}
+    names = ix.SHAPES[lang]
+    low = (lambda x: x.lower()) if lang == "fr" else (lambda x: x)
+    cards = "".join(
+        f'<li>{ix.frame_svg(faces[k][1][0], "frame")}<h3>{title}</h3><p>{fr(how)}</p>'
+        f'<p><strong>{t["try_"]}{t["sep"].join(low(names[x]) for x in faces[k][1])}.</strong> {fr(why)}</p></li>'
+        for k, title, how, why in t["faces"]
+    )
+    a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
+    article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
+               "datePublished": t["published"], "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
+               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+    body = [
+        section(t["steps_h2"], steps(t["steps"]), "block--steps"),
+        section(t["faces_h2"], f'<p class="lead">{fr(t["faces_lead"])}</p><ul class="tiles tiles--faces">{cards}</ul>'),
+        ix.finder_section(wa, lang),
+        section(t["check_h2"], checklist(t["check"]), "block--mist"),
+        section(t["rx_h2"], "".join(f"<p>{fr(x)}</p>" for x in t["rx"](a))),
     ]
-    faq = f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">Questions fréquentes</h2>{faq_html(GUIDE_FAQ, slug)}</div></section>'
+    faq = f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{t["faq_h2"]}</h2>{faq_html(t["faq"], slug)}</div></section>'
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
-{page_hero(slug, "Guide", h1, "Vous avez votre ordonnance en main, ou vos lunettes actuelles ne vous plaisent plus. En cinq minutes, vous saurez quelles montures essayer en premier au magasin.", msg, art_frames(["papillon", "carree"], "ecaille"))}
+{page_hero(slug, t["pill"], h1, t["lead"], msg, art_frames(["papillon", "carree"], "ecaille"))}
 {"".join(body)}
 {faq}
-{cta_band("Essayez ces formes au magasin", "Dites-nous sur WhatsApp la forme de votre visage et la couleur qui vous plaît : nous vous disons quels modèles essayer. Le magasin est à Lot Ennaim II, Meknès.", msg, slug)}
-{related(slug, ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"])}
+{cta_band(t["cta"][0], t["cta"][1], msg, slug)}
+{related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
 </main>
 """ + chrome_bottom(slug)
     write(slug, html)
@@ -1317,7 +1405,7 @@ def build_llms():
     """llms.txt: a plain summary for AI assistants (ChatGPT, Perplexity, Claude…), from the same verified facts."""
     hours = "; ".join(f"{d}: " + (", ".join(f"{a}-{b}" for a, b in rg) if rg else "fermé") for d, _a, _e, rg in FACTS["hours"])
     fr_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in [""] + NAV["fr"] + POSTS)
-    ar_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in ["ar/"] + NAV["ar"])
+    ar_pages = "\n".join(f"- [{PAGES[s][0]}]({SITE}{s}): {PAGES[s][2]}" for s in ["ar/"] + NAV["ar"] + posts("ar"))
     faq = "\n\n".join(f"### {q}\n{a.replace(' {remb}', '')}" for q, a in FAQ["fr"])
     text = f"""# {FACTS['name']} (UVISION) — voir.ma
 
@@ -1518,8 +1606,9 @@ if __name__ == "__main__":
     build_services_fr()
     build_services_ar()
     build_remboursement()
-    build_blog()
-    build_guide()
+    for lang in ("fr", "ar"):
+        build_blog(lang)
+        build_guide(lang)
     set_lang("fr")
     build_prose("mentions-legales/", "Mentions légales", LEGAL)
     build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)

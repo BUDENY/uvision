@@ -462,7 +462,8 @@ section {
 }
 
 @media (max-width: 39.99rem) {
-	.tiles.tiles--faces {
+	.tiles.tiles--faces,
+	.tiles.tiles--posts {
 		grid-template-columns: 1fr;
 	}
 }
