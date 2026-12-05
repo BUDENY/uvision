@@ -280,6 +280,21 @@ FAQ = {
         ("Quelles marques de montures avez-vous ?", "Des montures de marque, dont Cartier, pour hommes, femmes et enfants. Les modèles changent souvent : demandez-nous sur WhatsApp ce qui est en magasin, ou regardez notre Instagram."),
         ("Ma monture glisse ou me serre : que faire ?", "Passez au magasin, nous la réglons sur place. Pour une réparation, nous regardons d’abord la monture, puis nous vous disons ce qui est possible."),
         ("Peut-on commander en ligne ?", "Non. Le site sert à vous informer et à nous contacter. Le choix et la commande se font au magasin ou sur WhatsApp, une fois le prix et le délai confirmés."),
+        ("Proposez-vous des verres unifocaux et progressifs à Meknès ?", "Oui. Nous proposons des verres unifocaux (une seule correction) et des verres progressifs (loin, intermédiaire et près dans un même verre). Le choix dépend de votre ordonnance et de ce que vous faites au quotidien. Nous vous expliquons les options et leur prix avant la commande."),
+        ("Comment choisir des verres progressifs ?", "Apportez votre ordonnance et dites-nous ce que vous faites : lecture, travail, écran, conduite. Nous vous montrons les options proposées et nous vérifions la monture à l’essayage, car la tenue sur le nez compte pour le confort. Le prix et le délai vous sont confirmés avant toute commande."),
+        ("Puis-je garder ma monture et ne changer que les verres ?", "Oui, nous refaisons les verres pour que vous gardiez votre monture. Apportez-la avec votre ordonnance : nous regardons si elle convient, puis nous vous confirmons le prix et le délai avant la commande."),
+        ("Faites-vous des lunettes de soleil à ma vue (verres solaires correcteurs) ?", "Oui, nous réalisons des lunettes de soleil avec votre correction. Apportez votre ordonnance et dites-nous quand vous les portez. À l’essayage, nous vérifions avec vous que la monture convient, et nous vous confirmons le prix et le délai avant la commande."),
+        ("Comment choisir des lunettes de soleil à Meknès ?", "Dites-nous quand vous les portez : au quotidien, pour conduire, en vacances. Vous les essayez au magasin et nous regardons avec vous la taille, la tenue et le style. Les modèles changent : écrivez-nous sur WhatsApp ce que vous cherchez."),
+        ("Comment vérifier la protection UV de lunettes de soleil ?", "Demandez les caractéristiques de protection du modèle précis qui vous intéresse : nous vous montrons ce que le fabricant indique pour chaque paire. La protection n’est pas la même pour toutes les références."),
+        ("Quelles lunettes de soleil pour conduire ?", "Parlez-nous de vos trajets : nous regardons ensemble la teinte et la monture. Demandez la protection indiquée par le fabricant avant de choisir. Une même paire ne convient pas à toutes les conditions de conduite."),
+        ("Vendez-vous des lentilles de contact à Meknès ?", "Oui, nous vendons et adaptons des lentilles de contact sur ordonnance. Écrivez-nous la marque et le modèle que vous portez : nous vous disons si la référence est disponible, avant que vous vous déplaciez."),
+        ("Faut-il une ordonnance pour des lentilles de contact ?", "Oui, les lentilles se choisissent sur ordonnance. Apportez-la, et dites-nous si vous portez déjà des lentilles. Le suivi médical de vos yeux reste chez l’ophtalmologue."),
+        ("Les verres anti-lumière bleue suppriment-ils la fatigue visuelle ?", "Nous ne le promettons pas. Une revue Cochrane (2023) conclut que ces verres pourraient ne pas réduire la fatigue visuelle liée à l’ordinateur à court terme, par rapport à des verres sans filtre. Nous proposons l’option et nous vous l’expliquons, sans la présenter comme une solution garantie."),
+        ("Avez-vous des lunettes pour travailler sur écran ?", "Nous proposons un traitement anti-lumière bleue parmi les options de verres. Il n’est pas indispensable à tout le monde : dites-nous combien d’heures vous passez devant l’écran, nous vous expliquons les options et leur prix avant de décider."),
+        ("Comment choisir une monture selon la forme du visage ?", "La forme du visage donne des pistes, mais l’essayage décide : confort, tenue et style. Notre guide du blog présente les montures à essayer selon votre visage (rond, carré, ovale, en cœur, long). Venez en essayer plusieurs au magasin."),
+        ("Que faut-il apporter pour une première visite ?", "Votre ordonnance si vous en avez une, votre carte d’assuré pour un dossier AMO ou mutuelle, et vos lunettes actuelles pour nous montrer ce qui vous gêne. Dites-nous aussi ce que vous faites : travail, lecture, écran, conduite."),
+        ("Réparez-vous une monture cassée ?", "Cela dépend de l’état de la monture. Apportez vos lunettes : nous les regardons d’abord, puis nous vous disons ce qui est possible et à quelles conditions, avant d’intervenir."),
+        ("Comment vous contacter avant de venir ?", "Appelez le 06 00 38 06 68 ou écrivez-nous sur WhatsApp, au même numéro. Dites-nous ce que vous cherchez (lunettes de vue, lunettes de soleil, enfants, lentilles) et, pour une référence précise, demandez si elle est disponible avant de vous déplacer."),
     ],
     "ar": [
         ("بكم ثمن النظارات الطبية عند UVISION؟", "الثمن يتعلق بالإطار والزجاج الذي تختارونه حسب وصفتكم الطبية. تعرفونه في المحل قبل أي طلب، ثم تقررون. ولفكرة أولية، اكتبوا لنا على واتساب ما تبحثون عنه."),
@@ -293,6 +308,21 @@ FAQ = {
         ("ما هي علامات الإطارات المتوفرة؟", "إطارات من علامات معروفة، منها Cartier، للرجال والنساء والأطفال. الموديلات تتجدد باستمرار: اسألونا على واتساب عمّا هو موجود في المحل، أو شاهدوا حسابنا على إنستغرام."),
         ("إطاري ينزلق أو يضغط عليّ، ماذا أفعل؟", "مرّوا بالمحل ونضبطه لكم في عين المكان. أما الإصلاح، فننظر أولاً في الإطار، ثم نقول لكم ما الممكن."),
         ("هل يمكن الطلب عبر الإنترنت؟", "لا. هذا الموقع للتعريف بالمحل والتواصل معنا. الاختيار والطلب يتمّان في المحل أو عبر واتساب، بعد تأكيد الثمن والمدة."),
+        ("هل تقترحون زجاجاً أحادي البؤرة وزجاجاً متدرجاً بمكناس؟", "نعم. نقترح زجاجاً أحادي البؤرة (تصحيح واحد) وزجاجاً متدرجاً (للبعيد والمتوسط والقريب في زجاج واحد). يتعلق الاختيار بوصفتكم وبما تفعلونه يومياً. نشرح لكم الخيارات وأثمنتها قبل الطلب."),
+        ("كيف أختار نظارات بزجاج متدرج؟", "أحضروا وصفتكم الطبية وقولوا لنا ما تفعلونه: قراءة، عمل، شاشة، سياقة. نعرض عليكم الخيارات المتاحة ونتحقق من الإطار عند التجربة، لأن ثباته على الأنف يؤثر في الراحة. نؤكد لكم الثمن والمدة قبل أي طلب."),
+        ("هل يمكنني الاحتفاظ بإطاري وتغيير الزجاج فقط؟", "نعم، نعيد صنع الزجاج لتحتفظوا بإطاركم. أحضروه مع وصفتكم الطبية: ننظر هل يناسب، ثم نؤكد لكم الثمن والمدة قبل الطلب."),
+        ("هل تصنعون نظارات شمسية بتصحيح النظر (زجاج شمسي طبي)؟", "نعم، نصنع نظارات شمسية بتصحيحكم. أحضروا وصفتكم الطبية وقولوا لنا متى تستعملونها. نتحقق معكم عند التجربة من أن الإطار يناسب، ونؤكد الثمن والمدة قبل الطلب."),
+        ("كيف أختار نظارات شمسية بمكناس؟", "قولوا لنا متى ترتدونها: يومياً، للسياقة أو في العطلة. تجرّبونها في المحل وننظر معكم في المقاس والثبات والأناقة. الموديلات تتجدد: اكتبوا لنا على واتساب ما تبحثون عنه."),
+        ("كيف أتحقق من الحماية من الأشعة فوق البنفسجية في النظارات الشمسية؟", "اطلبوا خصائص الحماية للموديل الذي يهمكم بالتحديد: نعرض عليكم ما يذكره المصنّع لكل نظارة. الحماية ليست نفسها في كل المراجع."),
+        ("أي نظارات شمسية تناسب السياقة؟", "حدثونا عن تنقلاتكم: ننظر معاً في لون الزجاج والإطار. اطلبوا الحماية التي يذكرها المصنّع قبل الاختيار. نظارة واحدة لا تناسب كل ظروف السياقة."),
+        ("هل تبيعون العدسات اللاصقة بمكناس؟", "نعم، نبيع ونلائم العدسات اللاصقة بوصفة طبية. اكتبوا لنا العلامة والموديل الذي تستعملونه: نقول لكم هل المرجع متوفر قبل أن تتنقلوا."),
+        ("هل أحتاج إلى وصفة طبية للعدسات اللاصقة؟", "نعم، تُختار العدسات اللاصقة بوصفة طبية. أحضروها، وقولوا لنا إن كنتم تستعملون العدسات من قبل. المتابعة الطبية لعيونكم تبقى عند طبيب العيون."),
+        ("هل يزيل زجاج ترشيح الضوء الأزرق إجهاد العين؟", "لا نعد بذلك. خلصت مراجعة Cochrane (2023) إلى أن هذا الزجاج قد لا يقلل إجهاد العين المرتبط بالحاسوب على المدى القصير مقارنة بزجاج دون مرشح. نقترح هذا الخيار ونشرحه دون تقديمه كحل مضمون."),
+        ("هل لديكم نظارات للعمل أمام الشاشة؟", "نقترح معالجة مضادة للضوء الأزرق ضمن خيارات الزجاج. ليست ضرورية للجميع: قولوا لنا كم ساعة تقضونها أمام الشاشة، ونشرح لكم الخيارات وأثمنتها قبل أن تقرروا."),
+        ("كيف أختار إطاراً حسب شكل وجهي؟", "شكل الوجه يعطي أفكاراً، لكن التجربة هي الحاسمة: الراحة والثبات والأناقة. يعرض دليلنا في المدونة الإطارات التي تُجرَّب حسب الوجه (مستدير، مربع، بيضاوي، قلب، طويل). زورونا لتجربة عدة إطارات."),
+        ("ماذا أحضر معي في أول زيارة؟", "وصفتكم الطبية إن وُجدت، وبطاقة التغطية لملف AMO أو التعاضدية، ونظاراتكم الحالية لتُرونا ما يزعجكم. وقولوا لنا ما تفعلونه: عمل، قراءة، شاشة، سياقة."),
+        ("هل تصلحون إطاراً مكسوراً؟", "يتعلق الأمر بحالة الإطار. أحضروا نظاراتكم: ننظر فيها أولاً، ثم نقول لكم ما الممكن وبأي شروط، قبل أي تدخل."),
+        ("كيف أتواصل معكم قبل الحضور؟", 'اتصلوا بالرقم <span dir="ltr">06 00 38 06 68</span> أو راسلونا على واتساب بالرقم نفسه. قولوا لنا ما تبحثون عنه (نظارات طبية، شمسية، للأطفال، عدسات)، ولمرجع محدد اسألوا عن توفره قبل التنقل.'),
     ],
 }
 REMB_LINK = {"fr": "Tout le détail : « Remboursement AMO et mutuelle ».", "ar": "كل التفاصيل في صفحة «التعويض من AMO والتعاضدية»."}
@@ -469,7 +499,7 @@ def graph(slug, extra=None):
 
 def faq_graph(slug, items):
     return {"@type": "FAQPage", "@id": SITE + slug + "#questions", "inLanguage": UI[lang_of(slug)]["html"], "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a.replace(" {remb}", "")}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a.replace(" {remb}", ""))}} for q, a in items]}
 
 
 def faq_html(items, here):
