@@ -188,7 +188,8 @@ def twin(slug):
 # slug => (menu label, page title, meta description)
 BLOG = "blog/"
 GUIDE = BLOG + "choisir-lunettes-forme-visage/"
-POSTS = [GUIDE]  # newest first; each post is a page in PAGES
+SOLEIL = BLOG + "lunettes-de-soleil-conduite/"
+POSTS = [SOLEIL, GUIDE]  # newest first; each post is a page in PAGES
 PAGES = {
     "": ("Accueil", "Opticien à Meknès, contrôle de la vue gratuit | UVISION",
          "Centre optique UVISION à Lot Ennaim II, Meknès : contrôle de la vue gratuit, lunettes de vue et de soleil, lentilles. Prix avant commande, dossier AMO préparé."),
@@ -214,6 +215,8 @@ PAGES = {
                                       ("Quelles données sont traitées sur voir.ma : aucun formulaire, clics comptés par Google sans cookie, cookie publicitaire seulement avec votre accord." if GA_ID or AW_ID else "Quelles données sont traitées sur voir.ma : aucun formulaire, aucun cookie, aucun traceur publicitaire.")),
     BLOG: ("Blog", "Blog lunettes : les conseils de votre opticien à Meknès | UVISION",
            "Les conseils de l’opticien UVISION à Meknès pour bien choisir vos lunettes : forme du visage, montures, verres, essayage."),
+    SOLEIL: ("Lunettes de soleil pour conduire", "Lunettes de soleil pour conduire : comment bien choisir | UVISION",
+             "Catégorie de filtre, teinte, polarisant, photochromique, monture : ce qu’il faut vérifier pour conduire avec des lunettes de soleil, et le soir."),
     GUIDE: ("Lunettes et forme du visage", "Lunettes selon la forme du visage : comment choisir | UVISION",
             "Visage rond, carré, ovale, en cœur ou long : les montures à essayer, comment trouver votre forme en une minute, et quoi vérifier à l’essayage."),
     # Arabic pages
@@ -902,7 +905,7 @@ def build_services_fr():
             ]), "block--mist"),
         ],
         ("Vous cherchez un modèle précis ?", "Écrivez-nous ce que vous aimez : forme, couleur, budget. Nous vous disons ce que nous pouvons vous proposer.", "Bonjour UVISION, je cherche des lunettes de soleil."),
-        ["lunettes-de-vue/", GUIDE, "notre-boutique/"], "Lunettes de soleil",
+        ["lunettes-de-vue/", SOLEIL, GUIDE, "notre-boutique/"], "Lunettes de soleil",
     )
     build_service(
         "lunettes-enfant/", "Enfants", "Lunettes pour enfants à Meknès",
@@ -1325,11 +1328,11 @@ BLOG_TEXT = {
                lead="أدلة قصيرة لاختيار نظاراتكم قبل المرور إلى المحل، كتبها فريق UVISION في مكناس.",
                msg="السلام عليكم UVISION، عندي سؤال على النضاضر ديالي."),
 }
-POST_H1 = {GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟"}
+POST_H1 = {SOLEIL: "Quelles lunettes de soleil choisir pour conduire ?", GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟"}
 
 
 def posts(lang):
-    return POSTS if lang == "fr" else ["ar/" + p for p in POSTS]
+    return POSTS if lang == "fr" else ["ar/" + p for p in POSTS if "ar/" + p in PAGES]  # Arabic only where a translation exists
 
 
 def build_blog(lang):
@@ -1384,6 +1387,81 @@ def build_guide(lang):
 {faq}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+# ---------------------------------------------------------------- article: sunglasses for driving (French)
+SOLEIL_FAQ = [
+    ("Les verres polarisants sont-ils obligatoires pour conduire ?",
+     "Non. Ils réduisent les reflets, mais une bonne paire de catégorie 2 ou 3 sans polarisant convient aussi. Le confort, la teinte et la tenue comptent davantage."),
+    ("Puis-je garder mes lunettes de plage pour la voiture ?",
+     "Regardez la catégorie sur la branche. Si c’est une catégorie 4, gardez-les pour la plage et prenez une autre paire pour conduire."),
+    ("Comment savoir si mes lunettes protègent des UV ?",
+     "La protection UV est indiquée par le fabricant, sur l’étiquette ou à l’intérieur de la branche (UV400 ou 100 % UV). Si rien n’est écrit, apportez-les au magasin : nous regardons avec vous."),
+]
+
+
+def build_soleil():
+    slug = SOLEIL
+    set_lang("fr")
+    h1 = POST_H1[slug]
+    msg = "Bonjour UVISION, je cherche des lunettes de soleil pour conduire."
+    a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
+    p = lambda *xs: "".join(f"<p>{fr(x)}</p>" for x in xs)
+    article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": "fr-MA",
+               "datePublished": "2026-12-08", "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
+               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+    body = [
+        section("Commencez par la catégorie du verre",
+                p("Chaque paire de lunettes de soleil porte une catégorie de filtre, de 0 à 4. Elle est souvent gravée à l’intérieur de la branche, à côté du marquage CE. C’est le premier chiffre à regarder avant de prendre la route.")
+                + checklist([
+                    "Catégories 0 et 1 : verres clairs ou à peine teintés. Agréables par temps couvert, ils protègent peu de l’éblouissement.",
+                    "Catégorie 2 : soleil moyen. Une bonne teinte pour les matins d’hiver et les jours voilés.",
+                    "Catégorie 3 : soleil fort. C’est la catégorie la plus utilisée pour conduire au Maroc une grande partie de l’année.",
+                    "Catégorie 4 : soleil très intense, en montagne ou sur la mer. Ces verres laissent passer si peu de lumière qu’ils portent le pictogramme d’une voiture barrée : ils ne conviennent pas à la conduite.",
+                ])
+                + p("Ce chiffre mesure la lumière filtrée. La protection contre les UV est une autre information, donnée par le fabricant : UV400 ou « 100 % UV ». Au magasin, nous vous montrons les deux pour chaque modèle.")),
+        section("Gris, brun ou vert : la teinte change ce que vous voyez",
+                p("Au volant, vous devez reconnaître sans hésiter le rouge d’un feu et le vert d’un panneau. Trois teintes respectent bien les couleurs.")
+                + checklist([
+                    "Gris : il assombrit sans changer les couleurs. C’est le choix le plus neutre.",
+                    "Brun ou bronze : il renforce les contrastes, utile quand la lumière est plate ou que l’air est chargé de poussière.",
+                    "Vert : entre les deux, assez neutre, avec un peu plus de contraste que le gris.",
+                ])
+                + p("Évitez au volant les verres bleus, roses ou très colorés. Ils rendent bien en photo, mais ils modifient la couleur des feux et des panneaux.",
+                    "Les verres dégradés, plus foncés en haut et plus clairs en bas, sont pratiques en voiture : le haut coupe le soleil, le bas laisse lire le tableau de bord et le GPS."), "block--mist"),
+        section("Polarisant : moins de reflets, à essayer dans votre voiture", p(
+            "Un verre polarisant coupe les reflets : la route mouillée après la pluie, le capot blanc sous le soleil de midi, la vitre arrière brillante de la voiture qui vous précède. Beaucoup de conducteurs qui l’essaient le gardent.",
+            "Il a deux limites. Certains écrans (GPS, téléphone, compteur numérique) paraissent sombres, voire noirs, à travers un verre polarisant selon l’angle. Et sur certains pare-brise, il fait apparaître des taches ou des motifs. Avant de choisir, regardez l’écran de votre téléphone avec les lunettes en le tournant, et si vous le pouvez, asseyez-vous avec elles dans votre voiture.")),
+        section("Les verres qui foncent au soleil foncent peu derrière le pare-brise", p(
+            "Les verres photochromiques se teintent sous les UV et redeviennent clairs à l’intérieur. Or le pare-brise arrête une grande partie des UV : dans la voiture, ces verres foncent beaucoup moins que dans la rue.",
+            f"Ils restent pratiques pour passer du bureau au trottoir sans changer de lunettes, mais pour conduire face au soleil, ils ne remplacent pas une vraie paire de soleil. Les différents verres sont présentés sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}."), "block--mist"),
+        section("La monture compte autant que le verre", checklist([
+            "Des branches fines : une branche large cache ce qui arrive sur le côté au moment de regarder le rétroviseur ou de vous insérer.",
+            "Des verres assez grands pour couvrir les yeux quand le soleil arrive de biais.",
+            "Une monture qui ne bouge pas quand vous tournez la tête pour vérifier l’angle mort.",
+            "Un appui confortable sur le nez et derrière les oreilles : un aller-retour Meknès–Rabat, ce sont plusieurs heures avec les lunettes sur le visage.",
+        ])),
+        section("Le soir et la nuit, pas de verre teinté", p(
+            "Dès que le soleil est couché, retirez vos lunettes de soleil, quelle que soit leur catégorie. Les verres jaunes vendus comme « lunettes de nuit » teintent eux aussi l’image : ils réduisent la lumière qui arrive à vos yeux au moment où vous en avez besoin de toute.",
+            f"Les phares en face vous gênent plus qu’avant, ou vous lisez les panneaux plus tard ? Faites vérifier votre vue : le {a('examen-de-vue/', 'contrôle de la vue')} est gratuit au magasin. Il ne remplace pas une consultation chez l’ophtalmologue, qui reste nécessaire si la gêne persiste."), "block--mist"),
+        section("Vous portez des lunettes de vue pour conduire ?", p(
+            "Une paire de soleil sans correction ne suffit pas si vous avez besoin de votre correction pour voir la route. Plusieurs solutions existent selon votre ordonnance et votre usage. Venez avec votre ordonnance et vos lunettes actuelles : nous regardons avec vous ce qui est possible, et le prix, avant toute commande.",
+            f"Le choix de la forme de monture suit les mêmes repères que pour des lunettes de vue : notre guide {a(GUIDE, 'lunettes et forme du visage')} vous aide à savoir quoi essayer en premier.")),
+        section("Pour vos trajets autour de Meknès", p(
+            "En partant vers Fès le matin, vous roulez vers l’est, face au soleil levant. En rentrant de Rabat en fin d’après-midi, vous roulez vers l’ouest, face au soleil couchant. Ce sont les moments où l’on est le plus ébloui.",
+            "Pour ces trajets, une paire de catégorie 3, grise ou brune, couvre la plupart des besoins. Prenez-la en dégradé si vous suivez souvent un GPS, et en polarisant si les reflets vous fatiguent, après l’avoir essayée devant un écran.")),
+    ]
+    faq = f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">Questions fréquentes</h2>{faq_html(SOLEIL_FAQ, slug)}</div></section>'
+    html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, "Guide", h1, "Le soleil bas sur l’autoroute en fin de journée, le reflet du capot à midi : au volant, une paire mal choisie gêne plus qu’elle n’aide. Voici quoi regarder avant d’acheter, et ce qu’il vaut mieux laisser à la plage.", msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
+{"".join(body)}
+{faq}
+{cta_band("Essayez-les avant de prendre la route", "Dites-nous sur WhatsApp vos trajets habituels et si vous portez des lunettes de vue : nous préparons quelques modèles à essayer au magasin, à Lot Ennaim II, Meknès.", msg, slug)}
+{related(slug, ["lunettes-de-soleil/", "examen-de-vue/", "notre-boutique/"])}
 </main>
 """ + chrome_bottom(slug)
     write(slug, html)
@@ -1639,6 +1717,7 @@ if __name__ == "__main__":
     for lang in ("fr", "ar"):
         build_blog(lang)
         build_guide(lang)
+    build_soleil()
     set_lang("fr")
     build_prose("mentions-legales/", "Mentions légales", LEGAL)
     build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)
