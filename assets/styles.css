@@ -2457,3 +2457,112 @@ h3 {
 		transform: scale(0.8);
 	}
 }
+
+/* Articles: "in short" + clickable outline, line illustrations */
+.article-intro {
+	padding: 1.5rem 0 0;
+}
+
+.article-intro__card {
+	display: grid;
+	gap: 1.5rem;
+	padding: 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: #fff;
+}
+
+@media (min-width: 56rem) {
+	.article-intro__card {
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem;
+		padding: 2rem;
+	}
+}
+
+.article-intro h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.125rem;
+}
+
+.article-intro__sum {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+	padding-inline-start: 1.1rem;
+}
+
+.article-intro__sum li::marker {
+	color: var(--red);
+}
+
+.toc ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: toc;
+}
+
+.toc li {
+	border-top: 1px solid var(--line);
+	counter-increment: toc;
+}
+
+.toc a {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.35rem 0;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.toc a::before {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.6rem;
+	height: 1.6rem;
+	border: 1.5px solid var(--red);
+	border-radius: 50%;
+	color: var(--red);
+	font-size: 0.8rem;
+	font-weight: 700;
+	content: counter(toc);
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+	color: var(--red);
+	text-decoration: underline;
+}
+
+.illu {
+	margin: 1.5rem 0;
+}
+
+.illu svg {
+	display: block;
+	width: 100%;
+	max-width: 36rem;
+	height: auto;
+	margin: 0 auto;
+	color: var(--ink);
+}
+
+.illu .acc {
+	stroke: var(--red);
+}
+
+.illu text {
+	font-family: inherit;
+}
+
+.illu figcaption {
+	max-width: 36rem;
+	margin: 0.5rem auto 0;
+	color: var(--grey);
+	font-size: 0.875rem;
+	text-align: center;
+}
