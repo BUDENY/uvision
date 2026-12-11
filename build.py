@@ -189,7 +189,10 @@ def twin(slug):
 BLOG = "blog/"
 GUIDE = BLOG + "choisir-lunettes-forme-visage/"
 SOLEIL = BLOG + "lunettes-de-soleil-conduite/"
-POSTS = [SOLEIL, GUIDE]  # newest first; each post is a page in PAGES
+SIGNES = BLOG + "signes-controle-de-la-vue/"
+FATIGUE = BLOG + "fatigue-oculaire-ecrans/"
+BLEUE = BLOG + "lunettes-anti-lumiere-bleue/"
+POSTS = [BLEUE, FATIGUE, SIGNES, SOLEIL, GUIDE]  # newest first; each post is a page in PAGES
 PAGES = {
     "": ("Accueil", "Opticien à Meknès, contrôle de la vue gratuit | UVISION",
          "Centre optique UVISION à Lot Ennaim II, Meknès : contrôle de la vue gratuit, lunettes de vue et de soleil, lentilles. Prix avant commande, dossier AMO préparé."),
@@ -219,6 +222,12 @@ PAGES = {
              "Catégorie de filtre, teinte, polarisant, photochromique, monture : ce qu’il faut vérifier pour conduire avec des lunettes de soleil, et le soir."),
     GUIDE: ("Lunettes et forme du visage", "Lunettes selon la forme du visage : comment choisir | UVISION",
             "Visage rond, carré, ovale, en cœur ou long : les montures à essayer, comment trouver votre forme en une minute, et quoi vérifier à l’essayage."),
+    SIGNES: ("Signes pour contrôler sa vue", "5 signes qu’il faut faire contrôler votre vue | UVISION Meknès",
+             "Plisser les yeux, éloigner le téléphone, maux de tête en fin de journée : les signes qui demandent un contrôle de la vue, et ceux qui demandent l’ophtalmologue."),
+    FATIGUE: ("Fatigue oculaire et écrans", "Fatigue oculaire devant les écrans : 7 solutions | UVISION Meknès",
+              "Yeux qui piquent, vue qui se brouille en fin de journée : 7 réglages simples contre la fatigue oculaire devant l’écran, et quand consulter."),
+    BLEUE: ("Lunettes anti-lumière bleue", "Lunettes anti-lumière bleue : arnaque ou efficaces ? | UVISION",
+            "Ce que filtrent les verres anti-lumière bleue, ce que dit la revue Cochrane de 2023, et comment choisir des lunettes pour les écrans sans fausse promesse."),
     # Arabic pages
     "ar/blog/": ("المدونة", "مدونة النظارات: نصائح أوبتيك UVISION في مكناس | voir.ma",
                  "نصائح أوبتيك UVISION في مكناس لاختيار نظاراتكم جيداً: شكل الوجه، الإطارات، الزجاج، والتجربة في المحل."),
@@ -1407,7 +1416,8 @@ BLOG_TEXT = {
                lead="أدلة قصيرة لاختيار نظاراتكم قبل المرور إلى المحل، كتبها فريق UVISION في مكناس.",
                msg="السلام عليكم UVISION، عندي سؤال على النضاضر ديالي."),
 }
-POST_H1 = {SOLEIL: "Quelles lunettes de soleil choisir pour conduire ?", "ar/" + SOLEIL: "أي نظارات شمسية تختارون للقيادة؟", GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟"}
+POST_H1 = {SIGNES: "5 signes qu’il est temps de faire contrôler votre vue", FATIGUE: "Fatigue oculaire devant les écrans : 7 solutions à appliquer dès aujourd’hui",
+           BLEUE: "Lunettes anti-lumière bleue : arnaque ou vraiment efficaces ?", SOLEIL: "Quelles lunettes de soleil choisir pour conduire ?", "ar/" + SOLEIL: "أي نظارات شمسية تختارون للقيادة؟", GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟"}
 
 
 def posts(lang):
@@ -1632,6 +1642,272 @@ def build_soleil(lang):
 </main>
 """ + chrome_bottom(slug)
     write(slug, html)
+
+
+def illu_reading(caption):
+    """Phone pushed to arm's length, eye on the left, red dashes = the growing reading distance."""
+    return illu(f"""<svg {SVG_LINE.format("0 0 480 170")}>
+<path d="M30 85Q70 50 110 85Q70 120 30 85Z"/><circle cx="72" cy="85" r="12"/><path d="M34 76Q70 64 106 76"/>
+<rect x="250" y="50" width="44" height="76" rx="8"/><path d="M262 70h20M262 80h20M262 90h14"/>
+<rect x="400" y="50" width="44" height="76" rx="8"/><path d="M412 70h20M412 80h20M412 90h14"/>
+<path class="acc" stroke-dasharray="5 7" d="M120 150H422M422 142l8 8-8 8"/><path class="acc" d="M272 140v20"/>
+<path stroke-dasharray="3 6" d="M120 85H240"/>
+</svg>""", caption)
+
+
+def illu_desk(caption):
+    """Screen at arm's length, top of the screen at eye level, window to the side; red = the eye line and the far look."""
+    return illu(f"""<svg {SVG_LINE.format("0 0 520 220")}>
+<rect x="20" y="30" width="90" height="110" rx="4"/><path d="M65 30v110M20 85h90"/>
+<circle cx="200" cy="70" r="24"/><path d="M170 200V120Q200 100 230 120V200"/>
+<path d="M150 170H470M440 170v40M180 170v40"/><rect x="360" y="64" width="90" height="62" rx="5"/><path d="M405 126v22M385 148h40"/>
+<path class="acc" stroke-dasharray="5 7" d="M222 66H362"/><path class="acc" d="M178 66H120M128 58l-8 8 8 8"/>
+</svg>""", caption)
+
+
+def illu_sun_screen(caption):
+    """A large sun with long rays next to a small phone with short rays: who sends the most blue light."""
+    rays = "".join(f'M{120 + 70 * c:.0f} {100 + 70 * s:.0f}L{120 + 98 * c:.0f} {100 + 98 * s:.0f}' for c, s in
+                   ((1, 0), (0.71, 0.71), (0, 1), (-0.71, 0.71), (-1, 0), (-0.71, -0.71), (0, -1), (0.71, -0.71)))
+    return illu(f"""<svg {SVG_LINE.format("0 0 480 200")}>
+<circle cx="120" cy="100" r="52"/><path class="acc" d="{rays}"/>
+<rect x="360" y="70" width="40" height="70" rx="7"/><path d="M374 128h12"/><path class="acc" d="M408 90l12-4M408 105h13M408 120l12 4"/>
+<path stroke-dasharray="4 8" d="M240 100H330"/>
+</svg>""", caption)
+
+
+def build_post(base_slug, text, shapes, colour, rel_slugs):
+    """French-only article built like build_soleil: hero, 'in short' + outline, anchored sections, FAQ, CTA, related."""
+    set_lang("fr")
+    slug = base_slug
+    t = text
+    h1 = POST_H1[slug]
+    a = lambda target, txt: f'<a href="{link(target, slug)}">{txt}</a>'
+    article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI["fr"]["html"],
+               "datePublished": t["published"], "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
+               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+    # background alternates by position, so inserting a section never puts two grey blocks side by side
+    parts = [(anchor, title, section(title, inner, "block--mist" if i % 2 else "", anchor)) for i, (anchor, title, inner, _cls) in enumerate(t["sections"](a, t))]
+    parts.append(("questions", "Questions fréquentes", faq_block("Questions fréquentes", t["faq"], slug)))
+    html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
+<main id="contenu">
+{page_hero(slug, "Guide", h1, t["lead"], t["msg"], art_frames(shapes, colour))}
+{article_intro("fr", t["summary"], parts)}
+{"".join(h for _a, _t, h in parts)}
+{cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
+{related(slug, rel_slugs)}
+</main>
+""" + chrome_bottom(slug)
+    write(slug, html)
+
+
+HOURS_FR = "du lundi au vendredi de 10h à 13h30 et de 15h30 à 20h30, le samedi de 10h à 14h"
+
+SIGNES_TEXT = dict(
+    published="2026-12-11",
+    msg="Bonjour UVISION, je voudrais faire contrôler ma vue.",
+    lead="Vous plissez les yeux devant la télé, vous éloignez votre téléphone pour lire un message, vous avez mal à la tête après une journée d’écran ? Ces gênes s’installent lentement et l’on s’y habitue. Voici celles qui méritent un contrôle de la vue, et celles qui demandent un ophtalmologue sans attendre.",
+    summary=[
+        "Plisser les yeux, éloigner le téléphone, relire deux fois la même ligne : ces gênes s’installent doucement et justifient un contrôle de la vue.",
+        "Des yeux fatigués ou une tête lourde après la lecture ou l’écran : vérifiez que votre correction est encore adaptée.",
+        "Une baisse de vue brutale, des éclairs, un voile ou un œil rouge et douloureux : allez chez l’ophtalmologue ou aux urgences le jour même.",
+        "Le contrôle de la vue est gratuit au magasin UVISION, au Lot Ennaim II à Meknès.",
+    ],
+    illu_read="Le téléphone part de plus en plus loin pour lire un message : un des signes les plus fréquents après 40 ans.",
+    sections=lambda a, t: [
+        ("loin", "Signe 1 : vous plissez les yeux pour lire de loin", paras(
+            "Le numéro du bus, les panneaux sur la route de Fès, les sous-titres à la télévision : si vous devez plisser les yeux pour les lire, ou si vous les lisez après les personnes qui sont avec vous, votre vue de loin a peut-être changé.",
+            "Plisser les paupières rend l’image un peu plus nette sur le moment. C’est un réflexe, et il fatigue. Beaucoup de gens le font depuis des mois sans s’en rendre compte : c’est souvent un proche qui le remarque le premier.",
+            "La gêne est souvent plus forte le soir, quand la lumière baisse, ou en voiture de nuit, quand les phares d’en face éblouissent davantage."), ""),
+        ("pres", "Signe 2 : vous éloignez votre téléphone pour lire",
+         paras("Vous tenez le menu du restaurant à bout de bras, vous agrandissez le texte sur votre téléphone, vous lisez mieux en plein jour que sous la lampe du salon ? Après 40 ans, c’est l’un des changements les plus fréquents : la vision de près devient moins confortable, peu à peu.",
+               "D’autres gestes trahissent la même gêne : vous enfilez une aiguille près de la fenêtre, vous demandez à quelqu’un de lire la notice d’un médicament, vous allumez une lampe de plus pour lire le journal.")
+         + illu_reading(t["illu_read"])
+         + paras(f"Un contrôle permet de savoir si une correction pour la lecture vous aiderait. Les verres unifocaux et progressifs sont présentés sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}."), "block--mist"),
+        ("fatigue", "Signe 3 : yeux fatigués et tête lourde en fin de journée", paras(
+            "Une vue mal corrigée oblige les yeux à un effort continu pour garder l’image nette. Après une journée au bureau, devant l’ordinateur ou au volant, cet effort peut se sentir : yeux qui piquent, paupières lourdes, tête lourde le soir.",
+            "Les maux de tête ont beaucoup d’autres causes. S’ils sont fréquents, forts ou inhabituels, parlez-en à votre médecin. Si la gêne arrive surtout après la lecture ou l’écran, faire vérifier votre vue est une étape simple.",
+            f"Nos réglages pour le poste de travail sont réunis dans l’article {a(FATIGUE, 'Fatigue oculaire devant les écrans')}."), ""),
+        ("lunettes", "Signe 4 : vos lunettes actuelles ne suffisent plus", paras(
+            "Vous enlevez vos lunettes pour lire de près, vous les remontez sur le nez pour mieux voir, ou vous voyez mieux avec une ancienne paire qu’avec la nouvelle : la correction ne correspond peut-être plus à vos yeux.",
+            "La gêne ne vient pas toujours de la correction. Des verres rayés, ou une monture qui a bougé et place les verres trop bas, peuvent aussi brouiller l’image.",
+            "Une paire achetée il y a plusieurs années a été faite pour votre vue de l’époque. Si vous ne vous souvenez plus de votre dernier contrôle, c’est une raison suffisante d’en faire un.",
+            "Venez avec vos lunettes actuelles et votre dernière ordonnance si vous l’avez : nous regardons d’abord d’où vient le problème, des verres, de la monture ou de la correction."), "block--mist"),
+        ("enfants", "Signe 5 : chez l’enfant, des signes qu’il ne dira pas",
+         paras("Un enfant qui voit flou pense souvent que tout le monde voit comme lui. Les signes viennent plutôt de son comportement.")
+         + checklist([
+             "Il s’approche très près de la télévision ou de sa tablette.",
+             "Il plisse les yeux, cligne beaucoup ou se frotte souvent les yeux.",
+             "Il penche la tête ou ferme un œil pour regarder.",
+             "Il a du mal à recopier ce qui est écrit au tableau.",
+         ])
+         + paras(f"Chez l’enfant, le premier rendez-vous se prend chez l’ophtalmologue : c’est lui qui examine les yeux et prescrit. Avec l’ordonnance, nous choisissons ensuite une monture à sa taille (voir {a('lunettes-enfant/', 'Lunettes pour enfants')})."), ""),
+        ("urgence", "Quand il faut voir l’ophtalmologue sans attendre",
+         paras("Certains signes ne relèvent pas de l’opticien. Allez chez un ophtalmologue ou aux urgences le jour même si vous remarquez :")
+         + checklist([
+             "une baisse de vue brutale, d’un œil ou des deux ;",
+             "des éclairs lumineux, une pluie de points noirs ou un voile qui descend devant un œil ;",
+             "un œil rouge et douloureux, ou une forte gêne à la lumière ;",
+             "une vision double qui apparaît d’un coup ;",
+             "un choc ou un produit dans l’œil.",
+         ])
+         + paras("Dans ces cas, ne passez pas d’abord au magasin : allez directement chez le médecin.",
+                 "Si vous avez du diabète ou de la tension, votre médecin vous indique à quel rythme faire surveiller vos yeux chez l’ophtalmologue."), "block--mist"),
+        ("controle", "Quand faire un examen de vue chez l’opticien ?", paras(
+            "Dès qu’un des quatre premiers signes de cet article apparaît, ou quand vos lunettes ont quelques années et que vous avez l’impression de moins bien voir.",
+            "Chez UVISION, le contrôle de la vue est gratuit, au 58 Magasin, 1 Lot Ennaim II, à Meknès. C’est un contrôle d’opticien, pour savoir si votre vue a changé et si une correction peut vous aider. Ce n’est pas un examen médical : il ne cherche pas de maladie de l’œil et ne remplace pas une consultation chez l’ophtalmologue.")
+         + checklist([
+             "Apportez vos lunettes actuelles, même anciennes.",
+             "Apportez votre dernière ordonnance si vous en avez une.",
+             "Si vous portez des lentilles de contact, apportez leur boîte ou leur référence.",
+         ])
+         + paras(f"Le magasin est ouvert {HOURS_FR}. Tout le détail est sur la page {a('examen-de-vue/', 'Contrôle de la vue')}."), ""),
+    ],
+    faq=[
+        ("Le contrôle de la vue chez UVISION est-il payant ?",
+         "Non, il est gratuit au magasin de Lot Ennaim II, à Meknès. C’est un contrôle d’opticien, pas une consultation médicale."),
+        ("Le contrôle de la vue remplace-t-il l’ophtalmologue ?",
+         "Non. Il dit si votre vue a changé et si une correction peut aider. Pour un examen des yeux, une maladie ou un symptôme inhabituel, consultez un ophtalmologue."),
+        ("Tous les combien faut-il faire contrôler sa vue ?",
+         "Il n’y a pas de règle unique : votre ophtalmologue vous indique le bon rythme selon votre âge et votre santé. Côté lunettes, faites vérifier votre vue dès qu’un des signes de cet article apparaît."),
+    ],
+    cta=("Faites contrôler votre vue au magasin", "Le contrôle est gratuit, au 58 Magasin, 1 Lot Ennaim II à Meknès. Dites-nous sur WhatsApp quand vous comptez passer, et apportez vos lunettes actuelles."),
+)
+
+FATIGUE_TEXT = dict(
+    published="2026-12-11",
+    msg="Bonjour UVISION, j’ai les yeux fatigués devant l’écran, je voudrais faire contrôler ma vue.",
+    lead="Les yeux qui piquent à 17 heures, la vue qui se brouille après deux heures sur un tableau Excel, l’envie de fermer les paupières dans le taxi du retour : la fatigue oculaire touche beaucoup de personnes qui passent leur journée devant un écran. Voici sept réglages à faire dès aujourd’hui, au bureau comme à la maison.",
+    summary=[
+        "Toutes les 20 minutes, regardez au loin pendant une vingtaine de secondes.",
+        "Écran à bout de bras, haut de l’écran à hauteur des yeux ou un peu plus bas, fenêtre sur le côté.",
+        "Devant un écran, on cligne moins des yeux : pensez-y, surtout sous la climatisation.",
+        "Si la gêne revient chaque jour malgré ces réglages, faites contrôler votre vue ; avec douleur ou rougeur, consultez un ophtalmologue.",
+    ],
+    illu_desk="Le haut de l’écran à hauteur des yeux, à environ un bras de distance, la fenêtre sur le côté : et toutes les 20 minutes, un regard au loin.",
+    sections=lambda a, t: [
+        ("reconnaitre", "Fatigue oculaire : comment la reconnaître", paras(
+            "Elle arrive en fin de matinée ou en fin de journée, après un long moment sur l’ordinateur, la tablette ou le téléphone. Les yeux piquent ou brûlent, ils semblent secs ou au contraire pleurent, la vue se brouille par moments, les paupières sont lourdes.",
+            "Ces gênes s’atténuent souvent après une pause ou une nuit de repos. Les sept solutions ci-dessous visent les causes les plus courantes : regarder de près sans pause, un écran mal placé, des reflets, moins de clignements, une correction qui n’est plus adaptée."), ""),
+        ("20-20-20", "1. Appliquez la règle des 20-20-20",
+         paras("Toutes les 20 minutes, regardez quelque chose d’éloigné, à 6 mètres environ (20 pieds), pendant 20 secondes. Vos yeux font la mise au point de près en continu devant un écran ; regarder au loin les relâche.",
+               "Le plus dur est d’y penser. Mettez un rappel sur votre téléphone, ou profitez de chaque appel pour regarder par la fenêtre.")
+         + illu_desk(t["illu_desk"]), "block--mist"),
+        ("distance", "2. Éloignez l’écran à bout de bras", paras(
+            "Un écran d’ordinateur se place à environ un bras de distance, soit 50 à 70 cm. Plus près, les yeux travaillent davantage.",
+            "Si le texte paraît trop petit à cette distance, agrandissez-le plutôt que d’avancer la tête. Le téléphone aussi gagne à être tenu un peu plus loin du visage."), ""),
+        ("hauteur", "3. Placez le haut de l’écran à hauteur des yeux", paras(
+            "Le haut de l’écran se règle à hauteur des yeux ou légèrement en dessous : vous regardez ainsi un peu vers le bas, les paupières couvrent davantage les yeux et ils sèchent moins vite.",
+            "Avec un ordinateur portable, l’écran est souvent trop bas et l’on se penche. Surélevez-le sur un support ou quelques livres, et branchez un clavier séparé."), "block--mist"),
+        ("lumiere", "4. Réglez la lumière et les reflets", paras(
+            "Placez votre bureau pour que la fenêtre soit sur le côté de l’écran, pas derrière lui ni dans votre dos : en face, elle éblouit ; derrière vous, elle se reflète dans l’écran.",
+            "Réglez la luminosité de l’écran proche de celle de la pièce. Un écran très lumineux dans une pièce sombre, le soir, fatigue vite. Une lampe d’appoint allumée derrière l’écran adoucit l’écart."), ""),
+        ("cligner", "5. Clignez des yeux et surveillez l’air ambiant", paras(
+            "Concentré sur un écran, on cligne moins souvent des yeux, et ils s’assèchent. Prenez l’habitude de cligner franchement quelques fois de suite pendant vos pauses.",
+            "La climatisation et le ventilateur dirigés vers le visage assèchent aussi les yeux : orientez-les ailleurs. Pour des gouttes pour les yeux, demandez conseil à votre pharmacien ou à votre médecin."), "block--mist"),
+        ("texte", "6. Agrandissez le texte et soignez le contraste", paras(
+            "Un texte petit ou pâle oblige à forcer. Sur ordinateur, Ctrl et + agrandissent la page ; sur téléphone, la taille du texte se règle dans les paramètres d’affichage.",
+            "Un texte sombre sur fond clair, ou clair sur fond sombre, se lit mieux qu’un gris sur gris. Le mode sombre convient à certaines personnes et pas à d’autres : gardez celui où vous lisez sans effort."), ""),
+        ("correction", "7. Vérifiez que votre vue est bien corrigée", paras(
+            "Une petite erreur de correction, sans gêne au quotidien, peut se faire sentir après des heures d’écran. Des lunettes vieilles de quelques années aussi.",
+            "Après 40 ans, la question de la distance compte : des lunettes pour lire, prévues pour un livre tenu près des yeux, ne sont pas forcément confortables pour un écran placé plus loin. Dites-nous à quelle distance vous travaillez : la correction peut être pensée pour cet usage.",
+            f"Le contrôle de la vue est gratuit au magasin (voir {a('examen-de-vue/', 'Contrôle de la vue')}). Les autres signes qui doivent vous y amener sont dans l’article {a(SIGNES, '5 signes qu’il faut faire contrôler votre vue')}."), "block--mist"),
+        ("lumiere-bleue", "Et les lunettes anti-lumière bleue ?", paras(
+            f"On les présente souvent comme la solution à la fatigue oculaire. Une revue Cochrane de 2023 n’a pas montré qu’elles la réduisent à court terme. Nous faisons le point dans l’article {a(BLEUE, 'Lunettes anti-lumière bleue : arnaque ou vraiment efficaces ?')}."), ""),
+        ("ophtalmologue", "Quand consulter un ophtalmologue", paras(
+            "Consultez un ophtalmologue si la gêne ne passe pas avec le repos, si un œil est rouge ou douloureux, si la lumière devient difficile à supporter, ou si vous voyez moins bien d’un coup. Dans ces cas, n’attendez pas de nouvelles lunettes pour consulter."), "block--mist"),
+    ],
+    faq=[
+        ("Le mode sombre réduit-il la fatigue oculaire ?",
+         "Cela dépend des personnes. Ce qui compte d’abord, c’est un texte bien contrasté et un écran dont la luminosité est proche de celle de la pièce. Essayez les deux modes et gardez celui où vous lisez sans effort."),
+        ("Faut-il des lunettes spéciales pour l’ordinateur ?",
+         "Pas forcément. Commencez par les réglages de cet article. Si vous portez déjà des lunettes et passez plusieurs heures sur écran, parlez-nous de la distance de votre écran : la correction peut être prévue pour cette distance."),
+        ("Les gouttes pour les yeux aident-elles ?",
+         "Demandez à votre pharmacien ou à votre médecin. En tant qu’opticien, nous ne conseillons pas de traitement."),
+    ],
+    cta=("Votre vue est-elle adaptée à votre écran ?", "Passez faire contrôler votre vue gratuitement au magasin de Lot Ennaim II, à Meknès. Dites-nous sur WhatsApp à quelle distance vous travaillez, et apportez vos lunettes actuelles."),
+)
+
+BLEUE_TEXT = dict(
+    published="2026-12-11",
+    msg="Bonjour UVISION, j’ai une question sur les lunettes anti-lumière bleue.",
+    lead="« Protège vos yeux des écrans », « dormez mieux », « fini la fatigue » : les verres anti-lumière bleue sont vendus avec de grandes promesses. Voici ce que ces verres filtrent, ce que disent les études, et comment décider si vous en avez besoin.",
+    summary=[
+        "Les verres anti-lumière bleue filtrent une partie de la lumière bleue ; selon le verre, ils ont un reflet bleuté ou une légère teinte jaune.",
+        "Une revue Cochrane publiée en 2023 n’a pas montré qu’ils réduisent la fatigue visuelle à court terme.",
+        "Contre la fatigue devant l’écran, commencez par les pauses, la distance, la lumière et une correction à jour.",
+        "Vous aimez ces verres et voyez bien avec ? Choisissez-les pour le confort, sans y voir une protection médicale.",
+    ],
+    illu_sun="Le soleil, même voilé, envoie bien plus de lumière bleue qu’un écran de téléphone tenu près des yeux.",
+    sections=lambda a, t: [
+        ("definition", "Lunettes anti-lumière bleue : de quoi parle-t-on ?", paras(
+            "La lumière visible va du violet au rouge. La lumière bleue en est une partie, présente dans la lumière du jour, dans les ampoules LED et dans les écrans.",
+            "Les verres dits « anti-lumière bleue » en filtrent une partie. Deux techniques existent : un traitement en surface, qui renvoie une partie du bleu et donne au verre un reflet bleuté quand on le regarde de côté, ou une matière qui absorbe le bleu et donne aux verres une légère teinte jaune.",
+            "Ce filtre peut s’ajouter sur des verres correcteurs ou exister sur des verres sans correction, vendus comme « lunettes pour écran ».",
+            "La part de bleu filtrée varie beaucoup d’un verre à l’autre. Sur une fiche produit, demandez le pourcentage, et sur quelle partie de la lumière bleue il est mesuré."), ""),
+        ("soleil", "Un écran envoie beaucoup moins de lumière bleue que le soleil",
+         paras("Les publicités montrent souvent un écran qui « bombarde » les yeux de lumière bleue. La plus grande source de lumière bleue de votre journée reste le soleil. Une matinée dehors à Meknès, même par temps couvert, en apporte en général bien plus que des heures devant un ordinateur.")
+         + illu_sun_screen(t["illu_sun"])
+         + paras(f"Dehors, ce sont donc les {a('lunettes-de-soleil/', 'lunettes de soleil')} qui réduisent le plus la lumière qui arrive à vos yeux, bleue comprise.",
+                 "Les écrans fatiguent pour d’autres raisons, détaillées plus bas."), "block--mist"),
+        ("etudes", "Ce que disent les études", paras(
+            "En 2023, une revue Cochrane a rassemblé les essais qui comparent des verres filtrant la lumière bleue à des verres ordinaires. Cochrane est un réseau international qui fait la synthèse des études publiées pour en tirer ce qui est solide.",
+            "Sa conclusion : ces verres pourraient ne pas réduire la fatigue visuelle liée à l’ordinateur à court terme, par rapport à des verres sans filtre. Sur le sommeil, les résultats ne permettent pas de conclure. Sur la santé de la rétine à long terme, les études manquent.",
+            "Les promesses de protection ou de meilleur sommeil ne sont pas démontrées à ce jour. C’est pourquoi nous ne présentons pas ces verres comme une solution garantie.",
+            "La revue ne signale pas de danger ; le bénéfice annoncé dans les publicités n’est pas démontré."), ""),
+        ("anti-reflet", "Anti-lumière bleue et anti-reflet : deux choses différentes", paras(
+            "On confond souvent les deux. Un traitement anti-reflet réduit les reflets à la surface des verres : ceux que vous voyez en regardant l’écran sous les néons du bureau, et ceux que les autres voient sur vos lunettes en photo ou en visioconférence. Il ne filtre pas la lumière bleue.",
+            "Un verre anti-lumière bleue, lui, retient une partie du bleu. Certains verres combinent les deux. Si un vendeur vous propose « un verre pour les écrans », demandez lequel des deux il désigne."), "block--mist"),
+        ("fatigue", "Pourquoi vos yeux fatiguent quand même devant l’écran", paras(
+            "La fatigue devant un écran vient surtout de la façon dont on le regarde. On fixe une distance proche pendant des heures, on cligne moins des yeux, l’écran est mal placé ou plein de reflets, et la correction n’est parfois plus adaptée.",
+            f"Ces causes se corrigent sans filtre. Nos sept réglages, de la règle des 20-20-20 à la hauteur de l’écran, sont dans l’article {a(FATIGUE, 'Fatigue oculaire devant les écrans')}."), "block--mist"),
+        ("sommeil", "Et le sommeil ?", paras(
+            "On lit souvent que la lumière bleue du téléphone, le soir, empêche de dormir. La revue Cochrane n’a pas trouvé assez de données pour dire que des verres filtrants améliorent le sommeil.",
+            "Des gestes gratuits restent à essayer : baisser la luminosité le soir, activer le mode nuit du téléphone, poser le téléphone un moment avant de dormir. Si vous dormez mal de façon durable, parlez-en à votre médecin."), ""),
+        ("arnaque", "Alors, arnaque ou pas ?", paras(
+            "Le verre lui-même n’est pas une arnaque : il filtre bien une partie de la lumière bleue, et certaines personnes le trouvent agréable. Le problème vient des promesses qui l’accompagnent. Méfiez-vous d’un vendeur qui vous dit que ces verres :")
+         + checklist([
+             "« protègent la rétine » ou empêchent une maladie des yeux ;",
+             "« suppriment » la fatigue oculaire ou les maux de tête ;",
+             "sont indispensables pour un enfant qui utilise une tablette.",
+         ])
+         + paras("Aucune de ces promesses n’est démontrée. Un enfant qui se plaint de ses yeux ou s’approche de l’écran doit voir un ophtalmologue : un filtre ne remplace pas cet examen."), "block--mist"),
+        ("ecrans", "Lunettes pour les écrans : ce qui aide vraiment à choisir",
+         paras("Si vous passez vos journées devant un écran et cherchez des lunettes pour les écrans, voici ce qui compte, dans l’ordre.")
+         + checklist([
+             "Une correction à jour : c’est elle qui vous évite de forcer. Le contrôle de la vue est gratuit au magasin.",
+             "Une correction pensée pour la distance de votre écran, surtout après 40 ans : un écran se regarde plus loin qu’un livre.",
+             "Une monture stable, qui ne glisse pas quand vous baissez les yeux vers le clavier.",
+             "Le filtre lumière bleue, en option si vous le souhaitez, en sachant ce qu’il fait et ce qu’il ne fait pas.",
+         ])
+         + paras(f"Les verres unifocaux et progressifs sont présentés sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}. Si vous voyez parfaitement sans lunettes, des verres filtrants sans correction ne sont pas nécessaires pour travailler sur écran."), ""),
+        ("couleurs", "Avant d’acheter : la teinte et les couleurs", paras(
+            "Les verres qui absorbent davantage de bleu ont une teinte jaune plus visible. Elle modifie un peu les couleurs : à éviter si vous retouchez des photos, faites du graphisme ou choisissez des tissus. Les verres traités en surface restent presque clairs, avec un reflet bleuté sur les photos prises au flash.",
+            "Le mieux est de regarder à travers les deux avant de décider, devant un écran et devant une feuille blanche.",
+            f"Pour conduire la nuit, gardez des verres clairs : une teinte, même légère et jaune, réduit la lumière qui arrive aux yeux au moment où ils en manquent (voir {a(SOLEIL, 'Lunettes de soleil pour conduire')})."), "block--mist"),
+        ("magasin", "Au magasin UVISION : comment nous en parlons avec vous", paras(
+            "Nous proposons le traitement anti-lumière bleue parmi les options de verres, sans le présenter comme indispensable. Dites-nous combien d’heures vous passez sur écran et à quelle distance : nous vous expliquons les options et leur prix avant toute décision.",
+            f"Le magasin est au 58 Magasin, 1 Lot Ennaim II, à Meknès, ouvert {HOURS_FR}. Pour tout symptôme qui inquiète (douleur, rougeur, baisse de vue), consultez un ophtalmologue."), ""),
+    ],
+    faq=[
+        ("Peut-on porter des lunettes anti-lumière bleue toute la journée ?",
+         "Oui, si vous voyez bien avec et qu’elles sont confortables. Si les verres ont une teinte jaune, gardez en tête qu’ils changent un peu les couleurs."),
+        ("Les lunettes anti-lumière bleue aident-elles à dormir ?",
+         "La revue Cochrane de 2023 n’a pas trouvé assez de données pour l’affirmer. Baisser la luminosité le soir et poser le téléphone avant de dormir sont des gestes simples à essayer d’abord."),
+        ("Faut-il des verres anti-lumière bleue pour les enfants ?",
+         "Rien ne montre qu’ils soient nécessaires. Si votre enfant se plaint de ses yeux ou s’approche de l’écran, consultez un ophtalmologue. Des pauses régulières et un écran tenu à bonne distance sont des réglages simples à mettre en place."),
+        ("Le mode nuit du téléphone suffit-il ?",
+         "Il rend l’écran plus chaud le soir, gratuitement. Ce n’est pas un traitement, mais beaucoup de personnes le trouvent plus agréable. Rien ne vous empêche de l’essayer avant d’acheter des verres."),
+    ],
+    cta=("Parlez-nous de vos journées d’écran", "Dites-nous sur WhatsApp combien d’heures vous passez sur écran et à quelle distance. Au magasin de Lot Ennaim II, à Meknès, nous regardons vos lunettes actuelles, et le contrôle de la vue est gratuit."),
+)
+
+# (slug, text, hero frames, hero colour, related pages); French only for now
+POSTS_FR = [
+    (SIGNES, SIGNES_TEXT, ["rectangulaire", "ronde"], "rouge", ["examen-de-vue/", FATIGUE, "lunettes-de-vue/", "notre-boutique/"]),
+    (FATIGUE, FATIGUE_TEXT, ["rectangulaire", "ovale"], "noir", ["examen-de-vue/", BLEUE, SIGNES, "lunettes-de-vue/"]),
+    (BLEUE, BLEUE_TEXT, ["ronde", "rectangulaire"], "rouge", [FATIGUE, "lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]),
+]
 
 
 FAQ_TEXT = {
@@ -1885,6 +2161,8 @@ if __name__ == "__main__":
         build_blog(lang)
         build_guide(lang)
         build_soleil(lang)
+    for post_slug, text, shapes, colour, rel_slugs in POSTS_FR:
+        build_post(post_slug, text, shapes, colour, rel_slugs)
     set_lang("fr")
     build_prose("mentions-legales/", "Mentions légales", LEGAL)
     build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)
