@@ -192,7 +192,9 @@ SOLEIL = BLOG + "lunettes-de-soleil-conduite/"
 SIGNES = BLOG + "signes-controle-de-la-vue/"
 FATIGUE = BLOG + "fatigue-oculaire-ecrans/"
 BLEUE = BLOG + "lunettes-anti-lumiere-bleue/"
-POSTS = [BLEUE, FATIGUE, SIGNES, SOLEIL, GUIDE]  # newest first; each post is a page in PAGES
+ENFANT = BLOG + "examen-de-vue-enfant/"
+PROGRESSIFS = BLOG + "verres-progressifs-40-ans/"
+POSTS = [PROGRESSIFS, ENFANT, BLEUE, FATIGUE, SIGNES, SOLEIL, GUIDE]  # newest first; each post is a page in PAGES
 PAGES = {
     "": ("Accueil", "Opticien à Meknès, contrôle de la vue gratuit | UVISION",
          "Centre optique UVISION à Lot Ennaim II, Meknès : contrôle de la vue gratuit, lunettes de vue et de soleil, lentilles. Prix avant commande, dossier AMO préparé."),
@@ -228,6 +230,10 @@ PAGES = {
               "Yeux qui piquent, vue qui se brouille en fin de journée : 7 réglages simples contre la fatigue oculaire devant l’écran, et quand consulter."),
     BLEUE: ("Lunettes anti-lumière bleue", "Lunettes anti-lumière bleue : arnaque ou efficaces ? | UVISION",
             "Ce que filtrent les verres anti-lumière bleue, ce que dit la revue Cochrane de 2023, et comment choisir des lunettes pour les écrans sans fausse promesse."),
+    ENFANT: ("Examen de vue enfant", "Examen de vue enfant : quand le faire ? | UVISION Meknès",
+             "Quand faire examiner les yeux de votre enfant, qui s’en charge, les signes à surveiller à la maison et à l’école, et comment choisir ses lunettes ensuite."),
+    PROGRESSIFS: ("Verres progressifs à 40 ans", "Verres progressifs ou bifocaux à 40 ans : que choisir ? | UVISION",
+                  "Lire devient difficile vers 40 ans ? Verres unifocaux, bifocaux ou progressifs : ce que fait chaque verre, l’adaptation aux progressifs, et comment choisir."),
     # Arabic pages
     "ar/blog/": ("المدونة", "مدونة النظارات: نصائح أوبتيك UVISION في مكناس | voir.ma",
                  "نصائح أوبتيك UVISION في مكناس لاختيار نظاراتكم جيداً: شكل الوجه، الإطارات، الزجاج، والتجربة في المحل."),
@@ -239,6 +245,10 @@ PAGES = {
                       "عيون تحرق ونظر يضطرب آخر النهار: 7 تعديلات بسيطة ضد تعب العين أمام الشاشة، ومتى تستشيرون طبيب العيون."),
     "ar/" + BLEUE: ("نظارات الضوء الأزرق", "نظارات الضوء الأزرق: خدعة أم فعّالة؟ | UVISION",
                     "ما الذي يرشّحه زجاج الضوء الأزرق، وماذا تقول مراجعة Cochrane لسنة 2023، وكيف تختارون نظارات للشاشات دون وعود كاذبة."),
+    "ar/" + ENFANT: ("فحص نظر الطفل", "فحص نظر الطفل: متى يكون؟ | UVISION مكناس",
+                     "متى تفحصون عيني طفلكم، ومن يقوم بالفحص، والعلامات التي تراقبونها في البيت والمدرسة، وكيف تختارون نظارته بعد ذلك."),
+    "ar/" + PROGRESSIFS: ("الزجاج التدريجي في سن الأربعين", "زجاج تدريجي أو ثنائي البؤرة في سن الأربعين؟ | UVISION",
+                          "القراءة تصعب حوالي سن الأربعين؟ الزجاج أحادي البؤرة وثنائي البؤرة والتدريجي: ما يفعله كل نوع، التعوّد على التدريجي، وكيف تختارون."),
     "ar/" + GUIDE: ("النظارات وشكل الوجه", "نظارات طبية حسب شكل الوجه: كيف تختارون الإطار | UVISION",
                     "وجه مستدير أو مربع أو بيضاوي أو على شكل قلب أو طويل: الإطارات التي تجربونها، كيف تعرفون شكل وجهكم في دقيقة، وما تتحققون منه عند التجربة."),
     "ar/": ("الرئيسية", "أوبتيك في مكناس: نظارات وفحص النظر بالمجان | UVISION",
@@ -903,7 +913,7 @@ def build_services_fr():
             ])),
         ],
         ("Une question sur vos lunettes de vue ?", "Envoyez-nous un message : dites-nous ce que vous cherchez, nous vous répondons simplement.", "Bonjour UVISION, j’ai une question sur les lunettes de vue."),
-        [GUIDE, "examen-de-vue/", "lunettes-enfant/", "notre-boutique/"], "Lunettes de vue",
+        [GUIDE, PROGRESSIFS, "examen-de-vue/", "lunettes-enfant/"], "Lunettes de vue",
     )
     build_service(
         "lunettes-de-soleil/", "Lunettes de soleil", "Lunettes de soleil à Meknès",
@@ -939,7 +949,7 @@ def build_services_fr():
             section("Après l’achat", f"<p class=\"lead\">{fr('Les lunettes d’un enfant bougent et se dérèglent. Repassez au magasin : nous regardons la monture et nous l’ajustons quand c’est possible.')}</p><p class=\"note\">{fr('Pour un examen médical des yeux de votre enfant, consultez un ophtalmologue.')}</p>", "block--mist"),
         ],
         ("Une question pour votre enfant ?", "Dites-nous son âge et ce que vous cherchez. Nous vous répondons simplement.", "Bonjour UVISION, je cherche des lunettes pour mon enfant."),
-        ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"], "Lunettes pour enfants",
+        [ENFANT, "lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"], "Lunettes pour enfants",
     )
     build_service(
         "lentilles-de-contact/", "Lentilles", "Lentilles de contact à Meknès",
@@ -1005,7 +1015,7 @@ def build_services_ar():
             ])),
         ],
         ("لديكم سؤال عن النظارات الطبية؟", "أرسلوا لنا رسالة وقولوا لنا ماذا تبحثون عنه، ونجيبكم بكل بساطة.", "السلام عليكم UVISION، عندي سؤال على نضاضر الشوف."),
-        ["ar/" + GUIDE, "ar/examen-de-vue/", "ar/lunettes-enfant/", "ar/notre-boutique/"], "Lunettes de vue",
+        ["ar/" + GUIDE, "ar/" + PROGRESSIFS, "ar/examen-de-vue/", "ar/lunettes-enfant/"], "Lunettes de vue",
     )
     build_service(
         "ar/lunettes-de-soleil/", "النظارات الشمسية", "نظارات شمسية في مكناس",
@@ -1041,7 +1051,7 @@ def build_services_ar():
             section("بعد الشراء", '<p class="lead">نظارات الأطفال تتحرك وتختلّ. مرّوا بالمحل، فنفحص الإطار ونضبطه كلما أمكن.</p><p class="note">للفحص الطبي لعيني طفلكم، استشيروا طبيب العيون.</p>', "block--mist"),
         ],
         ("سؤال يخص طفلكم؟", "قولوا لنا عمره وما تبحثون عنه، ونجيبكم بكل بساطة.", "السلام عليكم UVISION، بغيت نضاضر للطفل ديالي."),
-        ["ar/lunettes-de-vue/", "ar/examen-de-vue/", "ar/notre-boutique/"], "Lunettes pour enfants",
+        ["ar/" + ENFANT, "ar/lunettes-de-vue/", "ar/examen-de-vue/", "ar/notre-boutique/"], "Lunettes pour enfants",
     )
     build_service(
         "ar/lentilles-de-contact/", "العدسات اللاصقة", "عدسات لاصقة في مكناس",
@@ -1425,7 +1435,9 @@ BLOG_TEXT = {
 POST_H1 = {SIGNES: "5 signes qu’il est temps de faire contrôler votre vue", FATIGUE: "Fatigue oculaire devant les écrans : 7 solutions à appliquer dès aujourd’hui",
            BLEUE: "Lunettes anti-lumière bleue : arnaque ou vraiment efficaces ?", SOLEIL: "Quelles lunettes de soleil choisir pour conduire ?", "ar/" + SOLEIL: "أي نظارات شمسية تختارون للقيادة؟", GUIDE: "Quelles lunettes choisir selon la forme de votre visage ?", "ar/" + GUIDE: "أي نظارات تختارون حسب شكل وجهكم؟",
            "ar/" + SIGNES: "5 علامات تقول لكم إن وقت فحص النظر قد حان", "ar/" + FATIGUE: "تعب العين أمام الشاشات: 7 حلول تطبّقونها من اليوم",
-           "ar/" + BLEUE: "نظارات الضوء الأزرق: خدعة أم فعّالة حقاً؟"}
+           "ar/" + BLEUE: "نظارات الضوء الأزرق: خدعة أم فعّالة حقاً؟",
+           ENFANT: "Examen de vue enfant : quand le faire, et quels signes surveiller ?", "ar/" + ENFANT: "فحص نظر الطفل: متى يكون، وما العلامات التي تراقبونها؟",
+           PROGRESSIFS: "Verres progressifs, bifocaux ou unifocaux : que choisir à 40 ans ?", "ar/" + PROGRESSIFS: "زجاج تدريجي أو ثنائي البؤرة أو أحادي البؤرة: ماذا تختارون في سن الأربعين؟"}
 
 
 def posts(lang):
@@ -1684,6 +1696,26 @@ def illu_sun_screen(caption):
 </svg>""", caption)
 
 
+def illu_classroom(caption):
+    """A child at a desk on the left, the board far on the right; red dashes = the long look to the board."""
+    return illu(f"""<svg {SVG_LINE.format("0 0 520 200")}>
+<rect x="330" y="20" width="170" height="100" rx="4"/><path d="M352 48h90M352 70h120M352 92h70"/>
+<circle cx="92" cy="96" r="20"/><path d="M70 150V134Q92 118 114 134V150"/>
+<path d="M40 150H190M56 150v40M174 150v40M122 146l34-6"/>
+<path class="acc" stroke-dasharray="5 7" d="M116 90L318 62M308 58l10 4-8 7"/>
+</svg>""", caption)
+
+
+def illu_lenses(caption):
+    """Three lenses: unifocal (plain), bifocal (reading segment + line), progressive (red corridor from far to near)."""
+    return illu(f"""<svg {SVG_LINE.format("0 0 520 170")}>
+<rect x="30" y="30" width="130" height="110" rx="40"/>
+<rect x="195" y="30" width="130" height="110" rx="40"/><path d="M228 104H292Q292 130 260 132Q228 130 228 104Z"/>
+<rect x="360" y="30" width="130" height="110" rx="40"/><path class="acc" d="M412 64Q418 92 406 122M438 64Q432 92 444 122"/>
+<path stroke-dasharray="3 6" d="M374 98l18 26M476 98l-18 26"/>
+</svg>""", caption)
+
+
 def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
     """Article built like build_soleil: hero, 'in short' + outline, anchored sections, FAQ, CTA, related."""
     set_lang(lang)
@@ -1911,8 +1943,156 @@ BLEUE_TEXT = dict(
     cta=("Parlez-nous de vos journées d’écran", "Dites-nous sur WhatsApp combien d’heures vous passez sur écran et à quelle distance. Au magasin de Lot Ennaim II, à Meknès, nous regardons vos lunettes actuelles, et le contrôle de la vue est gratuit."),
 )
 
+ENFANT_TEXT = dict(
+    published="2026-12-21",
+    msg="Bonjour UVISION, j’ai l’ordonnance de mon enfant, je cherche des lunettes pour lui.",
+    lead="Votre enfant s’approche de la télévision, plisse les yeux ou peine à recopier le tableau ? Ou rien de tout cela, et vous vous demandez simplement quand faire examiner sa vue. Voici qui examine les yeux d’un enfant, les signes à surveiller, et comment se passe ensuite le choix des lunettes.",
+    summary=[
+        "Le premier examen de vue d’un enfant se fait chez l’ophtalmologue : il examine les yeux, prescrit si besoin, et vous indique le rythme des contrôles suivants.",
+        "Un enfant se rend rarement compte qu’il voit mal : ce sont ses gestes, à la maison et à l’école, qui vous alertent.",
+        "Un signe apparaît ? N’attendez pas le prochain rendez-vous prévu. Un œil qui dévie, qui est rouge ou qui fait mal : montrez-le vite au médecin.",
+        "Avec l’ordonnance, venez avec votre enfant au magasin UVISION, à Meknès, pour choisir une monture à sa taille.",
+    ],
+    illu_class="Au fond de la classe, le tableau est loin : un enfant qui voit flou le recopie avec peine, souvent sans le dire.",
+    sections=lambda a, t: [
+        ("quand", "Examen de vue enfant : quand le faire ?",
+         paras("Il n’y a pas une date unique valable pour tous les enfants. Le médecin de votre enfant et l’ophtalmologue fixent le moment du premier examen des yeux, puis le rythme des contrôles. Notez-le dans son carnet de santé, comme les vaccins.",
+               "Trois situations méritent de poser la question au médecin sans attendre :")
+         + checklist([
+             "vous remarquez un des signes décrits plus bas ;",
+             "votre enfant entre à l’école, ou ses résultats baissent sans raison claire ;",
+             "un parent, un frère ou une sœur porte des lunettes depuis l’enfance.",
+         ])
+         + paras("Dans ces cas, demandez s’il faut avancer le rendez-vous. La réponse revient au médecin."), ""),
+        ("pourquoi", "Pourquoi ne pas attendre qu’il se plaigne", paras(
+            "Un enfant qui voit flou pense que tout le monde voit comme lui. Il n’a pas de point de comparaison, et il ne vous dira pas « je vois mal ».",
+            "Si un œil voit moins bien que l’autre, le meilleur œil fait souvent le travail. L’enfant semble voir normalement, à la maison comme dans la cour. Seul un examen vérifie chaque œil séparément.",
+            "Inutile de s’inquiéter à chaque clignement d’yeux. Faites simplement examiner ses yeux au moment que le médecin indique, même si tout semble aller bien."), ""),
+        ("signes", "Les signes à surveiller à la maison et à l’école",
+         paras("Ce sont surtout ses gestes qui vous alertent.")
+         + checklist([
+             "Il s’approche très près de la télévision, de sa tablette ou de son cahier.",
+             "Il plisse les yeux, cligne beaucoup ou se frotte souvent les yeux.",
+             "Il penche la tête ou ferme un œil pour regarder.",
+             "Il a du mal à recopier ce qui est écrit au tableau, ou saute des lignes en lisant.",
+             "Il se plaint de maux de tête ou d’yeux fatigués après l’école.",
+         ])
+         + illu_classroom(t["illu_class"])
+         + paras(f"L’enseignant voit votre enfant devant le tableau toute la journée : demandez-lui s’il a remarqué quelque chose. Ces signes sont aussi détaillés dans l’article {a(SIGNES, '5 signes qu’il faut faire contrôler votre vue')}."), ""),
+        ("urgence", "Quand consulter rapidement",
+         paras("Allez vite chez l’ophtalmologue, ou aux urgences le jour même pour un choc ou un produit dans l’œil, si vous remarquez :")
+         + checklist([
+             "un œil qui part en dedans ou en dehors, même par moments ;",
+             "un reflet blanc dans la pupille, sur une photo ou à la lumière ;",
+             "un œil rouge, douloureux ou qui coule beaucoup ;",
+             "un choc à l’œil, ou un produit entré dans l’œil ;",
+             "une baisse de vue que votre enfant vous signale lui-même.",
+         ])
+         + paras("Dans ces cas, ne passez pas d’abord au magasin : allez directement chez le médecin."), ""),
+        ("ophtalmologue", "Qui fait l’examen : l’ophtalmologue, puis l’opticien",
+         paras("L’ophtalmologue est le médecin des yeux. Il examine les yeux de votre enfant, recherche ce qui pourrait gêner sa vision, et rédige une ordonnance si des lunettes sont utiles. C’est aussi lui qui vous dit quand revenir.",
+               "L’opticien intervient ensuite : il prépare les verres prescrits et ajuste la monture au visage de l’enfant.",
+               "Chez UVISION, le contrôle de la vue gratuit est un contrôle d’opticien. Il ne remplace pas l’examen de l’ophtalmologue, et pour un enfant, le premier rendez-vous se prend chez l’ophtalmologue. Pour ce rendez-vous :")
+         + checklist([
+             "Apportez le carnet de santé de votre enfant.",
+             "Apportez ses anciennes ordonnances, et ses lunettes s’il en porte déjà.",
+             "Notez ce que vous avez remarqué, avec des exemples : la télévision, le tableau, les devoirs.",
+         ]), ""),
+        ("lunettes", "Après l’ordonnance : choisir ses lunettes au magasin", paras(
+            "Venez avec votre enfant et son ordonnance. La monture doit être essayée sur lui : largeur, appui sur le nez, tenue derrière les oreilles. Une monture trop grande glisse, et l’enfant finit par regarder par-dessus ses verres.",
+            "Laissez-le choisir parmi les montures qui lui vont : un enfant porte plus volontiers des lunettes qu’il a choisies.",
+            f"Le prix vous est confirmé avant la commande, et nous préparons les documents pour le remboursement (voir {a('remboursement-amo-mutuelle/', 'Remboursement AMO et mutuelle')}). Les lunettes d’un enfant bougent : repassez au magasin pour les faire ajuster. L’essentiel est résumé sur la page {a('lunettes-enfant/', 'Lunettes pour enfants')}."), ""),
+        ("ecrans", "À l’école et devant les écrans", paras(
+            "Si votre enfant porte des lunettes, prévenez son enseignant : il pourra vérifier qu’il les garde en classe et, si besoin, le placer plus près du tableau.",
+            "Devant la tablette ou la console, des pauses régulières et un écran tenu à bonne distance sont de bons réflexes. Chaque pause est l’occasion de regarder au loin, par la fenêtre ou dehors.",
+            f"Rien ne montre que des verres anti-lumière bleue soient nécessaires pour un enfant (voir {a(BLEUE, 'Lunettes anti-lumière bleue')})."), ""),
+    ],
+    faq=[
+        ("À quel âge faire le premier examen de vue d’un enfant ?",
+         "Le médecin de votre enfant et l’ophtalmologue indiquent le bon moment, puis le rythme des contrôles. Sans attendre cette date, consultez si vous remarquez un des signes de cet article."),
+        ("Le contrôle de la vue gratuit chez UVISION convient-il à un enfant ?",
+         "C’est un contrôle d’opticien, pas un examen médical. Pour un enfant, le premier rendez-vous se prend chez l’ophtalmologue, qui examine les yeux et prescrit. Nous intervenons ensuite, pour les lunettes."),
+        ("Mon enfant ne veut pas porter ses lunettes, que faire ?",
+         "Vérifiez d’abord qu’elles tiennent bien : une monture qui glisse ou qui serre se porte mal. Repassez au magasin pour un ajustement. S’il dit mal voir avec, parlez-en à l’ophtalmologue."),
+        ("Faut-il venir avec l’enfant pour choisir ses lunettes ?",
+         "Oui. La monture s’essaie sur son visage : taille, appui sur le nez, tenue derrière les oreilles. Et il peut donner son avis."),
+    ],
+    cta=("Vous avez l’ordonnance de votre enfant ?", "Venez avec lui au 58 Magasin, 1 Lot Ennaim II, à Meknès, pour essayer les montures. Dites-nous son âge sur WhatsApp avant de passer."),
+)
+
+PROGRESSIFS_TEXT = dict(
+    published="2026-12-21",
+    msg="Bonjour UVISION, je voudrais un conseil sur les verres progressifs.",
+    lead="Vous tenez le téléphone à bout de bras, et l’on vous parle de verres progressifs, de bifocaux, de lunettes de lecture. Voici ce que fait chaque type de verre, l’habitude qu’il demande, et comment choisir selon vos journées.",
+    summary=[
+        "Vers 40 ans, la vision de près devient souvent moins confortable : c’est un changement courant, appelé presbytie.",
+        "Verres unifocaux : une seule distance, nette sur tout le verre. Bifocaux : deux zones séparées par une ligne visible. Progressifs : loin, intermédiaire et près dans le même verre, sans ligne.",
+        "Les verres progressifs demandent un temps d’adaptation : on apprend à baisser les yeux pour lire et à tourner la tête pour regarder sur le côté.",
+        "Le choix dépend de votre ordonnance et de vos journées. Chez UVISION, à Meknès, nous expliquons les options et leur prix avant la commande.",
+    ],
+    illu_lens="De gauche à droite : un verre unifocal, net partout ; un verre bifocal, avec sa zone de lecture en bas et sa ligne ; un verre progressif, avec son couloir (en rouge) qui descend du loin vers le près.",
+    sections=lambda a, t: [
+        ("40-ans", "Pourquoi la lecture se complique vers 40 ans", paras(
+            "Le menu du restaurant tenu plus loin, les petits caractères d’une notice qui se brouillent, une lampe de plus pour lire le soir : ces gestes apparaissent souvent autour de 40 ou 45 ans, même chez des personnes qui ont toujours bien vu.",
+            "Ce changement s’appelle la presbytie. Avec l’âge, l’œil fait moins facilement la mise au point de près. C’est une évolution normale, qui arrive à presque tout le monde, et la correction peut changer au fil des années.",
+            f"Si vous portez déjà des lunettes pour voir de loin, la question devient : comment voir net de loin et de près avec une seule paire ? Les signes qui doivent vous amener à un contrôle sont réunis dans l’article {a(SIGNES, '5 signes qu’il faut faire contrôler votre vue')}."), ""),
+        ("unifocaux", "Verres unifocaux (monofocaux) : une seule distance", paras(
+            "Un verre unifocal, qu’on appelle aussi monofocal, corrige une seule distance. Toute la surface du verre donne la même correction : l’image est nette partout, sans zone à chercher.",
+            "Pour la presbytie, c’est le principe des lunettes de lecture. Elles rendent le livre ou le téléphone nets, mais au-delà de la distance de lecture la vue se brouille : on les enlève pour regarder au loin, ou on regarde par-dessus.",
+            "Si vous voyez bien de loin sans lunettes et que vous lisez surtout à la maison, une paire pour lire peut suffire. Si vous avez déjà une correction de loin, il vous faut deux paires, et passer de l’une à l’autre dans la journée."), ""),
+        ("bifocaux", "Verres bifocaux : deux zones et une ligne", paras(
+            "Le verre bifocal réunit deux corrections : le loin dans la partie haute, le près dans une petite zone en bas, séparée par une ligne visible.",
+            "On passe du loin au près en baissant les yeux, sans changer de lunettes. Ses limites sont connues : la ligne se voit sur le verre, l’image saute quand le regard la franchit, et rien n’est prévu pour la distance intermédiaire, celle de l’écran ou du tableau de bord.",
+            "Certaines personnes portent des bifocaux depuis des années et s’y sentent bien. Si c’est votre cas, apportez vos lunettes : nous vous disons ce que nous pouvons vous proposer."), ""),
+        ("progressifs", "Verres progressifs : loin, intermédiaire et près dans un même verre",
+         paras("Le verre progressif change de correction du haut vers le bas, sans ligne : le loin en haut, l’intermédiaire au milieu pour l’écran ou le tableau de bord, le près en bas pour lire.")
+         + illu_lenses(t["illu_lens"])
+         + paras("Entre ces zones, la correction passe par un couloir étroit. Sur les côtés du bas du verre, l’image est moins nette : c’est le fonctionnement normal d’un verre progressif. On prend l’habitude de tourner la tête plutôt que les yeux pour regarder de côté.",
+                 "De l’extérieur, rien ne distingue un verre progressif d’un verre ordinaire. La même paire peut vous suivre du matin au soir : conduire, lire un message, travailler sur l’ordinateur."), ""),
+        ("comparatif", "Unifocaux, bifocaux ou progressifs : le comparatif",
+         checklist([
+             "Unifocaux : une distance nette sur tout le verre, aucune adaptation, mais une paire par distance (lecture ou loin).",
+             "Bifocaux : loin et près dans le même verre, une ligne visible, un saut d’image, pas de zone intermédiaire.",
+             "Progressifs : loin, intermédiaire et près, sans ligne ; une zone de lecture plus étroite et un temps d’adaptation.",
+         ])
+         + paras("Aucun verre n’est le meilleur pour tout le monde. Celui qui vous convient dépend de votre correction, de vos habitudes et du compromis que vous acceptez."), ""),
+        ("adaptation", "S’habituer aux verres progressifs",
+         paras("Les premiers jours, le sol peut sembler un peu plus proche dans les escaliers, et les côtés un peu flous. Le temps d’adaptation varie d’une personne à l’autre : souvent quelques jours, parfois plus. Quelques gestes aident :")
+         + checklist([
+             "Portez-les toute la journée dès le début, plutôt que par moments.",
+             "Pour lire, baissez les yeux et gardez la tête droite ; pour regarder sur le côté, tournez la tête.",
+             "Dans les escaliers, regardez par le haut du verre en inclinant un peu la tête.",
+             "Attendez d’être à l’aise avec vos nouveaux verres avant de reprendre le volant.",
+         ])
+         + paras("Si la gêne ne diminue pas, revenez au magasin avec vos lunettes : la position des verres devant les yeux compte beaucoup, et une monture qui a bougé se réajuste. Pour une gêne inhabituelle ou une vue qui baisse, consultez un ophtalmologue."), ""),
+        ("choisir", "Lunettes progressives à 40 ans : comment choisir",
+         paras("Partez de vos journées plutôt que du nom du verre. Dites-nous ce que vous faites, et à quelle distance : lecture, couture, ordinateur, comptoir, conduite.")
+         + checklist([
+             "Vous voyez bien de loin et lisez peu : une paire de lecture en verres unifocaux peut suffire.",
+             "Vous portez déjà des lunettes de loin et lisez souvent : les verres progressifs évitent de changer de paire.",
+             "Vous passez vos journées sur écran : dites-nous à quelle distance est votre écran, la zone intermédiaire compte.",
+         ])
+         + paras(f"La monture doit être assez haute pour loger les trois zones du verre progressif : nous le vérifions à l’essayage (voir aussi {a(GUIDE, 'Lunettes selon la forme du visage')}).",
+                 f"Venez avec votre ordonnance et vos lunettes actuelles au 58 Magasin, 1 Lot Ennaim II, à Meknès, ouvert {HOURS_FR}. Nous proposons des verres unifocaux et progressifs, et nous vous expliquons les options et leur prix avant toute commande. Les types de verres sont aussi présentés sur la page {a('lunettes-de-vue/', 'Lunettes de vue')}.",
+                 f"Pas d’ordonnance récente ? Le contrôle de la vue est gratuit au magasin (voir {a('examen-de-vue/', 'Contrôle de la vue')}). Pour un examen médical des yeux, consultez un ophtalmologue."), ""),
+    ],
+    faq=[
+        ("Peut-on porter des verres progressifs dès 40 ans ?",
+         "Oui, si votre ordonnance comporte une correction de près et que vous avez aussi besoin de voir net de loin. L’âge ne décide pas seul : votre correction et vos habitudes comptent davantage."),
+        ("Combien de temps faut-il pour s’habituer aux verres progressifs ?",
+         "Cela varie d’une personne à l’autre : souvent quelques jours, parfois plus. Portez-les toute la journée dès le début. Si la gêne persiste, revenez au magasin avec vos lunettes."),
+        ("Des lunettes loupes toutes prêtes suffisent-elles ?",
+         "Elles donnent la même correction aux deux yeux et ne tiennent pas compte d’une correction de loin. Faites d’abord contrôler votre vue ; pour un examen médical, consultez un ophtalmologue."),
+        ("Les verres progressifs conviennent-ils pour l’ordinateur ?",
+         "La zone intermédiaire sert à l’écran, mais elle est plus étroite que le reste du verre. Dites-nous combien d’heures vous passez sur écran et à quelle distance : nous vous expliquons les options."),
+    ],
+    cta=("Vous hésitez entre deux types de verres ?", "Apportez votre ordonnance et vos lunettes actuelles au magasin de Lot Ennaim II, à Meknès. Dites-nous d’abord sur WhatsApp ce que vous faites dans la journée : nous vous expliquons les options et leur prix avant la commande."),
+)
+
 # (slug, text, hero frames, hero colour, related pages); Arabic twins in POSTS_AR
 POSTS_FR = [
+    (PROGRESSIFS, PROGRESSIFS_TEXT, ["rectangulaire", "carree"], "rouge", ["lunettes-de-vue/", SIGNES, FATIGUE, "examen-de-vue/"]),
+    (ENFANT, ENFANT_TEXT, ["ronde", "ovale"], "noir", ["lunettes-enfant/", SIGNES, "examen-de-vue/", "remboursement-amo-mutuelle/"]),
     (SIGNES, SIGNES_TEXT, ["rectangulaire", "ronde"], "rouge", ["examen-de-vue/", FATIGUE, "lunettes-de-vue/", "notre-boutique/"]),
     (FATIGUE, FATIGUE_TEXT, ["rectangulaire", "ovale"], "noir", ["examen-de-vue/", BLEUE, SIGNES, "lunettes-de-vue/"]),
     (BLEUE, BLEUE_TEXT, ["ronde", "rectangulaire"], "rouge", [FATIGUE, "lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]),
@@ -2120,7 +2300,153 @@ BLEUE_AR = dict(
     cta=("حدّثونا عن أيامكم أمام الشاشة", "أخبرونا على واتساب كم ساعة تقضون أمام الشاشة وعلى أي مسافة. في المحل بتجزئة النعيم 2 بمكناس، ننظر في نظارتكم الحالية، وفحص النظر بالمجان."),
 )
 
-POSTS_AR = {SIGNES: SIGNES_AR, FATIGUE: FATIGUE_AR, BLEUE: BLEUE_AR}  # same anchors, frames and related pages as the French posts
+ENFANT_AR = dict(
+    published="2026-12-21", pill="دليل", faq_h2="أسئلة شائعة",
+    msg="السلام عليكم UVISION، عندي الوصفة ديال ولدي وبغيت نظارات ليه.",
+    lead="طفلكم يقترب من التلفاز، يضيّق عينيه، أو يجد صعوبة في نقل ما على السبورة؟ أو لا شيء من هذا، وتتساءلون فقط متى تفحصون نظره. إليكم من يفحص عيني الطفل، والعلامات التي تراقبونها، وكيف يتم بعد ذلك اختيار النظارات.",
+    summary=[
+        "أول فحص لنظر الطفل يكون عند طبيب العيون: يفحص العينين، ويكتب الوصفة إذا لزم الأمر، ويخبركم بوتيرة الفحوص التالية.",
+        "نادراً ما ينتبه الطفل إلى أنه لا يرى جيداً: حركاته في البيت وفي المدرسة هي التي تنبّهكم.",
+        "ظهرت علامة؟ لا تنتظروا الموعد المقبل. العين التي تنحرف أو تحمرّ أو تؤلم تُعرض على الطبيب بسرعة.",
+        "بالوصفة، تعالوا مع طفلكم إلى محل UVISION بمكناس لاختيار إطار على مقاسه.",
+    ],
+    illu_class="في آخر القسم، السبورة بعيدة: الطفل الذي يرى بشكل ضبابي ينقل منها بصعوبة، وغالباً دون أن يقول ذلك.",
+    sections=lambda a, t: [
+        ("quand", "فحص نظر الطفل: متى يكون؟",
+         paras("لا يوجد تاريخ واحد يصلح لكل الأطفال. طبيب طفلكم وطبيب العيون هما من يحددان موعد أول فحص للعينين، ثم وتيرة الفحوص. سجّلوه في الدفتر الصحي، مثل التلقيحات.",
+               "ثلاث حالات تستحق أن تطرحوا فيها السؤال على الطبيب دون انتظار:")
+         + checklist([
+             "لاحظتم إحدى العلامات المذكورة أسفله؛",
+             "طفلكم يدخل المدرسة، أو تراجعت نتائجه دون سبب واضح؛",
+             "أحد الوالدين أو الإخوة يلبس نظارات منذ الصغر.",
+         ])
+         + paras("في هذه الحالات، اسألوا هل يجب تقديم الموعد. والجواب يعود إلى الطبيب."), ""),
+        ("pourquoi", "لماذا لا تنتظرون أن يشتكي", paras(
+            "الطفل الذي يرى بشكل ضبابي يظن أن الجميع يرى مثله. ليس لديه ما يقارن به، ولن يقول لكم «لا أرى جيداً».",
+            "إذا كانت إحدى العينين ترى أقل من الأخرى، فالعين الأقوى تقوم غالباً بالعمل. يبدو الطفل وكأنه يرى بشكل عادي، في البيت كما في الساحة. والفحص وحده يتحقق من كل عين على حدة.",
+            "لا داعي للقلق مع كل رمشة عين. يكفي أن تفحصوا عينيه في الموعد الذي يحدده الطبيب، حتى لو بدا كل شيء على ما يرام."), ""),
+        ("signes", "العلامات التي تراقبونها في البيت وفي المدرسة",
+         paras("حركاته هي التي تنبّهكم في الغالب.")
+         + checklist([
+             "يقترب كثيراً من التلفاز أو الجهاز اللوحي أو الدفتر.",
+             "يضيّق عينيه، يرمش كثيراً أو يفرك عينيه باستمرار.",
+             "يميل برأسه أو يغلق عيناً لينظر.",
+             "يجد صعوبة في نقل ما كُتب على السبورة، أو يقفز السطور وهو يقرأ.",
+             "يشتكي من ألم في الرأس أو تعب في العينين بعد المدرسة.",
+         ])
+         + illu_classroom(t["illu_class"])
+         + paras(f"المعلّم يرى طفلكم أمام السبورة طوال اليوم: اسألوه هل لاحظ شيئاً. هذه العلامات مفصّلة أيضاً في مقال {a('ar/' + SIGNES, '5 علامات تقول لكم إن وقت فحص النظر قد حان')}."), ""),
+        ("urgence", "متى تستشيرون بسرعة",
+         paras("اذهبوا بسرعة إلى طبيب العيون، أو إلى المستعجلات في نفس اليوم إذا تعلّق الأمر بضربة أو مادة في العين، إذا لاحظتم:")
+         + checklist([
+             "عيناً تنحرف إلى الداخل أو إلى الخارج، ولو أحياناً؛",
+             "انعكاساً أبيض في البؤبؤ، في صورة أو تحت الضوء؛",
+             "عيناً حمراء أو مؤلمة أو تدمع كثيراً؛",
+             "ضربة في العين، أو مادة دخلت إليها؛",
+             "انخفاضاً في النظر يخبركم به الطفل بنفسه.",
+         ])
+         + paras("في هذه الحالات، لا تمرّوا أولاً بالمحل: اذهبوا مباشرة إلى الطبيب."), ""),
+        ("ophtalmologue", "من يقوم بالفحص: طبيب العيون، ثم محل النظارات",
+         paras("طبيب العيون هو الطبيب المختص في العينين. يفحص عيني طفلكم، ويبحث عمّا قد يعيق نظره، ويكتب الوصفة إذا كانت النظارات مفيدة. وهو أيضاً من يخبركم متى تعودون.",
+               "بعد ذلك يأتي دور محل النظارات: نحضّر الزجاج الموصوف ونضبط الإطار على وجه الطفل.",
+               "عند UVISION، فحص النظر المجاني فحص بصري يقوم به محل النظارات. لا يعوّض فحص طبيب العيون، وبالنسبة للطفل، يكون الموعد الأول عند طبيب العيون. لهذا الموعد:")
+         + checklist([
+             "أحضروا الدفتر الصحي لطفلكم.",
+             "أحضروا وصفاته القديمة، ونظارته إن كان يلبسها.",
+             "دوّنوا ما لاحظتموه مع أمثلة: التلفاز، السبورة، الواجبات.",
+         ]), ""),
+        ("lunettes", "بعد الوصفة: اختيار النظارات في المحل", paras(
+            "تعالوا مع طفلكم ووصفته. الإطار يُجرَّب على وجهه: العرض، الارتكاز على الأنف، الثبات خلف الأذنين. الإطار الكبير جداً ينزلق، فينتهي الطفل بالنظر من فوق الزجاج.",
+            "دعوه يختار من بين الإطارات التي تناسبه: الطفل يلبس عن طيب خاطر نظارات اختارها بنفسه.",
+            f"نؤكد لكم الثمن قبل الطلب، ونحضّر الوثائق من أجل التعويض (انظروا {a('ar/remboursement-amo-mutuelle/', 'التعويض من AMO والتعاضدية')}). نظارات الطفل تتحرك: مرّوا بالمحل لضبطها. الأساسي ملخّص في صفحة {a('ar/lunettes-enfant/', 'نظارات الأطفال')}."), ""),
+        ("ecrans", "في المدرسة وأمام الشاشات", paras(
+            "إذا كان طفلكم يلبس نظارات، أخبروا معلّمه: يمكنه أن يتأكد من أنه يلبسها في القسم، وأن يُجلسه أقرب إلى السبورة إذا لزم الأمر.",
+            "أمام الجهاز اللوحي أو ألعاب الفيديو، الاستراحات المنتظمة وشاشة على مسافة مناسبة عادات جيدة. وكل استراحة فرصة للنظر إلى البعيد، من النافذة أو في الخارج.",
+            f"لا شيء يُظهر أن زجاج الضوء الأزرق ضروري للطفل (انظروا {a('ar/' + BLEUE, 'نظارات الضوء الأزرق')})."), ""),
+    ],
+    faq=[
+        ("في أي سن يكون أول فحص لنظر الطفل؟",
+         "طبيب طفلكم وطبيب العيون يحددان الوقت المناسب، ثم وتيرة الفحوص. ودون انتظار هذا الموعد، استشيروا إذا لاحظتم إحدى علامات هذا المقال."),
+        ("هل يناسب فحص النظر المجاني عند UVISION الأطفال؟",
+         "هو فحص بصري يقوم به محل النظارات، وليس فحصاً طبياً. بالنسبة للطفل، يكون الموعد الأول عند طبيب العيون، الذي يفحص العينين ويكتب الوصفة. ونحن نتدخل بعد ذلك، من أجل النظارات."),
+        ("طفلي يرفض لبس نظارته، ماذا أفعل؟",
+         "تحققوا أولاً من أنها ثابتة: الإطار الذي ينزلق أو يضغط لا يُلبس بسهولة. مرّوا بالمحل لضبطه. وإذا قال إنه لا يرى جيداً بها، تحدثوا مع طبيب العيون."),
+        ("هل يجب إحضار الطفل لاختيار نظارته؟",
+         "نعم. الإطار يُجرَّب على وجهه: المقاس، الارتكاز على الأنف، الثبات خلف الأذنين. ويمكنه أن يعطي رأيه."),
+    ],
+    cta=("عندكم وصفة طفلكم؟", f"تعالوا معه إلى {SHOP_AR} لتجربة الإطارات. أخبرونا بسنّه على واتساب قبل المرور."),
+)
+
+PROGRESSIFS_AR = dict(
+    published="2026-12-21", pill="دليل", faq_h2="أسئلة شائعة",
+    msg="السلام عليكم UVISION، بغيت نصيحة على الزجاج التدريجي (progressif).",
+    lead="تمسكون الهاتف بعيداً عن أعينكم، ويحدّثكم الناس عن الزجاج التدريجي وثنائي البؤرة ونظارات القراءة. إليكم ما يفعله كل نوع من الزجاج، وما يتطلبه من تعوّد، وكيف تختارون حسب أيامكم.",
+    summary=[
+        "حوالي سن الأربعين، تصبح الرؤية القريبة غالباً أقل راحة: هذا تغيّر شائع يسمّى طول النظر الشيخوخي (presbytie).",
+        "الزجاج أحادي البؤرة: مسافة واحدة واضحة في كل الزجاج. ثنائي البؤرة: منطقتان يفصلهما خط ظاهر. التدريجي: البعيد والمتوسط والقريب في نفس الزجاج، دون خط.",
+        "الزجاج التدريجي يتطلب وقتاً للتعوّد: نتعلم خفض العينين للقراءة وإدارة الرأس للنظر إلى الجانب.",
+        "الاختيار يتوقف على وصفتكم وعلى أيامكم. عند UVISION بمكناس، نشرح لكم الخيارات وثمنها قبل الطلب.",
+    ],
+    illu_lens="من اليسار إلى اليمين: زجاج أحادي البؤرة واضح في كل مكان؛ زجاج ثنائي البؤرة بمنطقة القراءة في الأسفل وخطّها؛ زجاج تدريجي بممرّه (بالأحمر) الذي ينزل من البعيد إلى القريب.",
+    sections=lambda a, t: [
+        ("40-ans", "لماذا تصعب القراءة حوالي سن الأربعين", paras(
+            "قائمة المطعم تبتعد، والحروف الصغيرة في نشرة الدواء تضطرب، ومصباح إضافي للقراءة في المساء: هذه الحركات تظهر غالباً حوالي 40 أو 45 سنة، حتى عند من كان نظرهم جيداً دائماً.",
+            "هذا التغيّر يسمّى طول النظر الشيخوخي (presbytie). مع التقدم في السن، تضبط العين الرؤية القريبة بصعوبة أكبر. إنه تطور طبيعي يصيب الجميع تقريباً، وقد يتغيّر التصحيح مع مرور السنوات.",
+            f"إذا كنتم تلبسون نظارات للبعيد، يصبح السؤال: كيف ترون بوضوح من بعيد ومن قريب بزوج واحد؟ العلامات التي تستدعي الفحص مجموعة في مقال {a('ar/' + SIGNES, '5 علامات تقول لكم إن وقت فحص النظر قد حان')}."), ""),
+        ("unifocaux", "الزجاج أحادي البؤرة (unifocal): مسافة واحدة", paras(
+            "الزجاج أحادي البؤرة، ويسمّى أيضاً monofocal، يصحّح مسافة واحدة. كل سطح الزجاج يعطي نفس التصحيح: الصورة واضحة في كل مكان، دون منطقة تبحثون عنها.",
+            "بالنسبة لطول النظر الشيخوخي، هذا هو مبدأ نظارات القراءة. تجعل الكتاب أو الهاتف واضحاً، لكن أبعد من مسافة القراءة يضطرب النظر: ننزعها للنظر إلى البعيد، أو ننظر من فوقها.",
+            "إذا كنتم ترون جيداً من بعيد دون نظارات وتقرؤون أساساً في البيت، قد يكفي زوج للقراءة. وإذا كان لديكم تصحيح للبعيد، فستحتاجون زوجين، والانتقال من واحد إلى آخر خلال اليوم."), ""),
+        ("bifocaux", "الزجاج ثنائي البؤرة (bifocal): منطقتان وخط", paras(
+            "الزجاج ثنائي البؤرة يجمع تصحيحين: البعيد في الجزء العلوي، والقريب في منطقة صغيرة في الأسفل، يفصلهما خط ظاهر.",
+            "ننتقل من البعيد إلى القريب بخفض العينين، دون تغيير النظارات. حدوده معروفة: الخط يظهر على الزجاج، والصورة تقفز حين يعبره النظر، ولا شيء مخصص للمسافة المتوسطة، مسافة الشاشة أو لوحة القيادة.",
+            "بعض الناس يلبسون هذا الزجاج منذ سنوات ويرتاحون به. إذا كانت هذه حالتكم، أحضروا نظارتكم: نخبركم بما يمكن أن نقترحه عليكم."), ""),
+        ("progressifs", "الزجاج التدريجي (progressif): البعيد والمتوسط والقريب في زجاج واحد",
+         paras("الزجاج التدريجي يتغيّر تصحيحه من الأعلى إلى الأسفل، دون خط: البعيد في الأعلى، والمتوسط في الوسط للشاشة أو لوحة القيادة، والقريب في الأسفل للقراءة.")
+         + illu_lenses(t["illu_lens"])
+         + paras("بين هذه المناطق، يمرّ التصحيح عبر ممرّ ضيق. وعلى جانبي أسفل الزجاج تكون الصورة أقل وضوحاً: هذا هو الاشتغال العادي للزجاج التدريجي. نتعوّد على إدارة الرأس بدل العينين للنظر إلى الجانب.",
+                 "من الخارج، لا شيء يميّز الزجاج التدريجي عن زجاج عادي. ونفس الزوج يمكن أن يرافقكم من الصباح إلى المساء: القيادة، قراءة رسالة، العمل على الحاسوب."), ""),
+        ("comparatif", "أحادي البؤرة أو ثنائي البؤرة أو تدريجي: المقارنة",
+         checklist([
+             "أحادي البؤرة: مسافة واحدة واضحة على كل الزجاج، دون تعوّد، لكن زوج لكل مسافة (القراءة أو البعيد).",
+             "ثنائي البؤرة: البعيد والقريب في نفس الزجاج، خط ظاهر، قفزة في الصورة، ولا منطقة متوسطة.",
+             "تدريجي: البعيد والمتوسط والقريب دون خط؛ منطقة قراءة أضيق ووقت للتعوّد.",
+         ])
+         + paras("لا يوجد زجاج هو الأفضل للجميع. الذي يناسبكم يتوقف على تصحيحكم، وعاداتكم، والتنازل الذي تقبلونه."), ""),
+        ("adaptation", "التعوّد على الزجاج التدريجي",
+         paras("في الأيام الأولى، قد تبدو الأرض أقرب قليلاً في الدرج، والجوانب ضبابية بعض الشيء. مدة التعوّد تختلف من شخص لآخر: غالباً بضعة أيام، وأحياناً أكثر. بعض الحركات تساعد:")
+         + checklist([
+             "البسوها طوال اليوم منذ البداية، لا بين الحين والآخر.",
+             "للقراءة، اخفضوا العينين وأبقوا الرأس مستقيماً؛ وللنظر إلى الجانب، أديروا الرأس.",
+             "في الدرج، انظروا عبر أعلى الزجاج مع إمالة الرأس قليلاً.",
+             "انتظروا أن ترتاحوا بزجاجكم الجديد قبل العودة إلى القيادة.",
+         ])
+         + paras("إذا لم يخفّ الانزعاج، عودوا إلى المحل بنظارتكم: موضع الزجاج أمام العينين مهم جداً، والإطار الذي تحرّك يُعاد ضبطه. ولأي انزعاج غير معتاد أو نظر ينخفض، استشيروا طبيب العيون."), ""),
+        ("choisir", "النظارات التدريجية في سن الأربعين: كيف تختارون",
+         paras("انطلقوا من أيامكم، لا من اسم الزجاج. أخبرونا بما تفعلونه وعلى أي مسافة: القراءة، الخياطة، الحاسوب، العمل في الشبّاك، القيادة.")
+         + checklist([
+             "ترون جيداً من بعيد وتقرؤون قليلاً: قد يكفي زوج للقراءة بزجاج أحادي البؤرة.",
+             "تلبسون نظارات للبعيد وتقرؤون كثيراً: الزجاج التدريجي يجنّبكم تغيير الزوج.",
+             "تقضون أيامكم أمام الشاشة: أخبرونا على أي مسافة توجد شاشتكم، فالمنطقة المتوسطة مهمة.",
+         ])
+         + paras(f"يجب أن يكون الإطار عالياً بما يكفي ليحتضن المناطق الثلاث للزجاج التدريجي: نتحقق من ذلك عند التجربة (انظروا أيضاً {a('ar/' + GUIDE, 'النظارات وشكل الوجه')}).",
+                 f"تعالوا بوصفتكم ونظارتكم الحالية إلى {SHOP_AR}، المفتوح {HOURS_AR}. نقترح الزجاج أحادي البؤرة والزجاج التدريجي، ونشرح لكم الخيارات وثمنها قبل أي طلب. أنواع الزجاج معروضة أيضاً في صفحة {a('ar/lunettes-de-vue/', 'النظارات الطبية')}.",
+                 f"ليست لديكم وصفة حديثة؟ فحص النظر بالمجان في المحل (انظروا {a('ar/examen-de-vue/', 'فحص النظر')}). وللفحص الطبي للعينين، استشيروا طبيب العيون."), ""),
+    ],
+    faq=[
+        ("هل يمكن لبس الزجاج التدريجي ابتداءً من 40 سنة؟",
+         "نعم، إذا كانت وصفتكم تتضمن تصحيحاً للقريب وكنتم تحتاجون أيضاً إلى رؤية واضحة من بعيد. السن وحده لا يحسم: تصحيحكم وعاداتكم أهم."),
+        ("كم يلزم من الوقت للتعوّد على الزجاج التدريجي؟",
+         "يختلف ذلك من شخص لآخر: غالباً بضعة أيام، وأحياناً أكثر. البسوه طوال اليوم منذ البداية. وإذا استمر الانزعاج، عودوا إلى المحل بنظارتكم."),
+        ("هل تكفي نظارات القراءة الجاهزة؟",
+         "تعطي نفس التصحيح للعينين ولا تأخذ بعين الاعتبار تصحيح البعيد. افحصوا نظركم أولاً؛ وللفحص الطبي، استشيروا طبيب العيون."),
+        ("هل يناسب الزجاج التدريجي العمل على الحاسوب؟",
+         "المنطقة المتوسطة مخصصة للشاشة، لكنها أضيق من باقي الزجاج. أخبرونا كم ساعة تقضون أمام الشاشة وعلى أي مسافة، ونشرح لكم الخيارات."),
+    ],
+    cta=("مترددون بين نوعين من الزجاج؟", "أحضروا وصفتكم ونظارتكم الحالية إلى المحل بتجزئة النعيم 2 بمكناس. أخبرونا أولاً على واتساب بما تفعلونه خلال اليوم، ونشرح لكم الخيارات وثمنها قبل الطلب."),
+)
+
+POSTS_AR = {SIGNES: SIGNES_AR, FATIGUE: FATIGUE_AR, BLEUE: BLEUE_AR, ENFANT: ENFANT_AR, PROGRESSIFS: PROGRESSIFS_AR}  # same anchors, frames and related pages as the French posts
 
 
 FAQ_TEXT = {

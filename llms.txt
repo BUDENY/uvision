@@ -23,6 +23,8 @@
 - [Le magasin](https://voir.ma/notre-boutique/): Magasin UVISION au 58 Magasin, 1 Lot Ennaim II, Meknès : horaires d’ouverture, itinéraire Google Maps, photos, WhatsApp et téléphone 06 00 38 06 68.
 - [Questions](https://voir.ma/faq/): Réponses aux questions fréquentes sur UVISION à Meknès : ordonnance, contrôle de la vue gratuit, remboursement AMO et mutuelle, rendez-vous.
 - [Blog](https://voir.ma/blog/): Les conseils de l’opticien UVISION à Meknès pour bien choisir vos lunettes : forme du visage, montures, verres, essayage.
+- [Verres progressifs à 40 ans](https://voir.ma/blog/verres-progressifs-40-ans/): Lire devient difficile vers 40 ans ? Verres unifocaux, bifocaux ou progressifs : ce que fait chaque verre, l’adaptation aux progressifs, et comment choisir.
+- [Examen de vue enfant](https://voir.ma/blog/examen-de-vue-enfant/): Quand faire examiner les yeux de votre enfant, qui s’en charge, les signes à surveiller à la maison et à l’école, et comment choisir ses lunettes ensuite.
 - [Lunettes anti-lumière bleue](https://voir.ma/blog/lunettes-anti-lumiere-bleue/): Ce que filtrent les verres anti-lumière bleue, ce que dit la revue Cochrane de 2023, et comment choisir des lunettes pour les écrans sans fausse promesse.
 - [Fatigue oculaire et écrans](https://voir.ma/blog/fatigue-oculaire-ecrans/): Yeux qui piquent, vue qui se brouille en fin de journée : 7 réglages simples contre la fatigue oculaire devant l’écran, et quand consulter.
 - [Signes pour contrôler sa vue](https://voir.ma/blog/signes-controle-de-la-vue/): Plisser les yeux, éloigner le téléphone, maux de tête en fin de journée : les signes qui demandent un contrôle de la vue, et ceux qui demandent l’ophtalmologue.
@@ -39,6 +41,8 @@
 - [المحل](https://voir.ma/ar/notre-boutique/): أوبتيك UVISION في المحل 58، تجزئة النعيم 2، مكناس: أوقات العمل، الطريق على Google Maps، صور المحل، واتساب والهاتف.
 - [أسئلة](https://voir.ma/ar/faq/): أجوبة عن الأسئلة الشائعة حول UVISION في مكناس: الوصفة الطبية، فحص النظر بالمجان، التعويض من AMO والتعاضدية، الموعد.
 - [المدونة](https://voir.ma/ar/blog/): نصائح أوبتيك UVISION في مكناس لاختيار نظاراتكم جيداً: شكل الوجه، الإطارات، الزجاج، والتجربة في المحل.
+- [الزجاج التدريجي في سن الأربعين](https://voir.ma/ar/blog/verres-progressifs-40-ans/): القراءة تصعب حوالي سن الأربعين؟ الزجاج أحادي البؤرة وثنائي البؤرة والتدريجي: ما يفعله كل نوع، التعوّد على التدريجي، وكيف تختارون.
+- [فحص نظر الطفل](https://voir.ma/ar/blog/examen-de-vue-enfant/): متى تفحصون عيني طفلكم، ومن يقوم بالفحص، والعلامات التي تراقبونها في البيت والمدرسة، وكيف تختارون نظارته بعد ذلك.
 - [نظارات الضوء الأزرق](https://voir.ma/ar/blog/lunettes-anti-lumiere-bleue/): ما الذي يرشّحه زجاج الضوء الأزرق، وماذا تقول مراجعة Cochrane لسنة 2023، وكيف تختارون نظارات للشاشات دون وعود كاذبة.
 - [تعب العين والشاشات](https://voir.ma/ar/blog/fatigue-oculaire-ecrans/): عيون تحرق ونظر يضطرب آخر النهار: 7 تعديلات بسيطة ضد تعب العين أمام الشاشة، ومتى تستشيرون طبيب العيون.
 - [علامات فحص النظر](https://voir.ma/ar/blog/signes-controle-de-la-vue/): تضييق العينين، إبعاد الهاتف، ثقل الرأس آخر النهار: العلامات التي تستدعي فحص النظر، وتلك التي تستدعي طبيب العيون دون انتظار.
