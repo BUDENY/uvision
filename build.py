@@ -1252,7 +1252,7 @@ def faq_block(title, items, here):
     return f'<section class="faq" id="questions" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{title}</h2>{faq_html(items, here)}</div></section>'
 
 
-def article_intro(lang, summary, parts, published):
+def article_intro(lang, summary, parts, published, story=""):
     """'In short' + a clickable outline of the article; parts are (anchor, title, html)."""
     short, outline = {"fr": ("En bref", "Dans cet article"), "ar": ("باختصار", "في هذا المقال")}[lang]
     items = "".join(f"<li>{fr(x)}</li>" for x in summary)
@@ -1260,7 +1260,8 @@ def article_intro(lang, summary, parts, published):
     pub, upd = {"fr": ("Publié le", "mis à jour le"), "ar": ("نُشر في", "آخر تحديث")}[lang]
     dates = (f'<p class="post-dates">{pub} <time datetime="{published}">{DMY(published)}</time> · '
              f'{upd} <time datetime="{TODAY}">{DMY(TODAY)}</time></p>')
-    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}<div class="article-intro__card">'
+    story = f'<p class="article-intro__story">{fr(story)}</p>' if story else ""
+    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}{story}<div class="article-intro__card">'
             f'<div><h2>{short}</h2><ul class="article-intro__sum">{items}</ul></div>'
             f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div></div></section>')
 
@@ -1498,8 +1499,8 @@ def build_guide(lang):
     ]
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
-{page_hero(slug, t["pill"], h1, t["lead"], msg, art_frames(["papillon", "carree"], "ecaille"))}
-{article_intro(lang, gi["summary"], parts, t["published"])}
+{page_hero(slug, t["pill"], h1, " ".join(gi["summary"][:2]), msg, art_frames(["papillon", "carree"], "ecaille"))}
+{article_intro(lang, gi["summary"], parts, t["published"], t["lead"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1660,8 +1661,8 @@ def build_soleil(lang):
     parts.append(("questions", t["faq_h2"], faq_block(t["faq_h2"], t["faq"], slug)))
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
-{page_hero(slug, t["pill"], h1, t["lead"], msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
-{article_intro(lang, t["summary"], parts, t["published"])}
+{page_hero(slug, t["pill"], h1, " ".join(t["summary"][:2]), msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
+{article_intro(lang, t["summary"], parts, t["published"], t["lead"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-soleil/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1738,8 +1739,8 @@ def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
     parts.append(("questions", faq_h2, faq_block(faq_h2, t["faq"], slug)))
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
-{page_hero(slug, pill, h1, t["lead"], t["msg"], art_frames(shapes, colour))}
-{article_intro(lang, t["summary"], parts, t["published"])}
+{page_hero(slug, pill, h1, " ".join(t["summary"][:2]), t["msg"], art_frames(shapes, colour))}
+{article_intro(lang, t["summary"], parts, t["published"], t["lead"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
 {related(slug, [HOME[lang] + r for r in rel_slugs])}

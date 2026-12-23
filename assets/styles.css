@@ -2567,3 +2567,4 @@ h3 {
 	text-align: center;
 }
 .post-dates{margin:0 0 .75rem;color:var(--muted,#555);font-size:.875rem}
+.article-intro__story{max-width:46rem;margin:0 0 1rem;font-size:1.0625rem}
