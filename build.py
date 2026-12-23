@@ -856,9 +856,18 @@ def build_home(lang):
 
 
 # ---------------------------------------------------------------- service pages
+# Questions reused from FAQ (same order in fr and ar) on each service page; visible only, FAQPage schema stays on /faq/.
+SERVICE_FAQ = {"lunettes-de-vue/": [0, 1, 11, 13, 4], "lunettes-de-soleil/": [14, 15, 16, 17],
+               "lunettes-enfant/": [7, 3, 1, 5], "lentilles-de-contact/": [18, 19, 1], "examen-de-vue/": [2, 5, 23, 3]}
+
+
 def build_service(slug, pill, h1, lead, message, art, body_sections, cta, related_slugs, service_name, faq=None):
     sections = "".join(body_sections)
     extra = [service_graph(slug, service_name, PAGES[slug][2])]
+    picked = [FAQ[lang_of(slug)][i] for i in SERVICE_FAQ.get(base(slug), [])]
+    if picked and not faq:
+        title = "Questions fréquentes" if lang_of(slug) == "fr" else "أسئلة شائعة"
+        sections += f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{title}</h2>{faq_html(picked, slug)}</div></section>'
     if faq:
         title = "Questions fréquentes" if lang_of(slug) == "fr" else "أسئلة شائعة"
         sections += f'<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{title}</h2>{faq_html(faq, slug)}</div></section>'
