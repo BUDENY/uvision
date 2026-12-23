@@ -20,6 +20,7 @@
 }
 
 :root {
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--ink: #1e2629;
 	--grey: #425156;
 	--notes: #5c6a6f;
@@ -58,7 +59,7 @@ body {
 	background: var(--white);
 	color: var(--ink);
 	font-family: var(--sans);
-	font-size: 1.0625rem;
+	font-size: 1rem;
 	line-height: 1.65;
 	-webkit-font-smoothing: antialiased;
 }
@@ -186,7 +187,7 @@ p {
 .nav {
 	display: none;
 	gap: 0.25rem;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
 
@@ -227,10 +228,10 @@ p {
 	border-radius: 999px;
 	background: var(--ink);
 	color: var(--white);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 700;
 	text-decoration: none;
-	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+	transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .btn:hover {
@@ -377,7 +378,7 @@ section {
 	border: 1px solid var(--line);
 	border-radius: var(--radius);
 	color: var(--grey);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	line-height: 1.4;
 }
 
@@ -444,7 +445,7 @@ section {
 .tiles p {
 	margin: 0;
 	color: var(--grey);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 }
 
 .tiles--faces .frame {
@@ -521,13 +522,13 @@ section {
 	border-radius: 50%;
 	background: var(--white);
 	color: var(--grey);
-	font-weight: 800;
+	font-weight: 700;
 }
 
 .steps__card p {
 	margin: 0.3rem 0 0;
 	color: rgb(255 255 255 / 0.85);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 }
 
 .steps__card :focus-visible {
@@ -650,7 +651,7 @@ section {
 	right: 0.5rem;
 	font-size: 1.5rem;
 	font-weight: 400;
-	transition: transform 0.2s ease;
+	transition: transform 0.2s var(--ease);
 }
 
 .faq details[open] summary::after {
@@ -667,7 +668,7 @@ section {
 	padding-block: 3rem 6rem;
 	background: var(--ink);
 	color: var(--white);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 }
 
 .footer .wrap {
@@ -685,7 +686,7 @@ section {
 	margin-bottom: 0.75rem;
 	font-family: var(--sans);
 	font-size: 0.875rem;
-	font-weight: 800;
+	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
@@ -888,11 +889,11 @@ address {
 	stroke-width: 7;
 	stroke-linecap: round;
 	stroke-linejoin: round;
-	transition: stroke 0.35s ease;
+	transition: stroke 0.35s var(--ease);
 }
 
 .frame__lens {
-	transition: fill 0.35s ease;
+	transition: fill 0.35s var(--ease);
 }
 
 [data-colour="ecaille"] .frame { --frame: #6b3e26; --lens: rgb(107 62 38 / 0.1); }
@@ -957,9 +958,9 @@ address {
 	border-radius: 999px;
 	background: #fff;
 	cursor: pointer;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 600;
-	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+	transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .chip input,
@@ -1046,12 +1047,12 @@ address {
 	border-radius: var(--radius);
 	background: #fff;
 	color: var(--notes);
-	transition: transform 0.3s ease, border-color 0.3s ease;
+	transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .shape .frame {
 	opacity: 0.35;
-	transition: opacity 0.3s ease;
+	transition: opacity 0.3s var(--ease);
 }
 
 .shape.is-match .frame {
@@ -1073,8 +1074,8 @@ address {
 	border-radius: 999px;
 	background: var(--red);
 	color: #fff;
-	font-size: 0.6875rem;
-	font-weight: 800;
+	font-size: 0.75rem;
+	font-weight: 700;
 	letter-spacing: 0.04em;
 }
 
@@ -1135,7 +1136,7 @@ address {
 	color: var(--ink);
 	cursor: pointer;
 	font: inherit;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
 
@@ -1160,7 +1161,7 @@ address {
 	gap: 0.75rem;
 	align-items: center;
 	color: var(--grey);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 }
 
 .lens-demo {
@@ -1174,7 +1175,7 @@ address {
 .lens-demo rect,
 .lens-demo g,
 .lens-demo path {
-	transition: opacity 0.7s ease;
+	transition: opacity 0.7s var(--ease);
 }
 
 .ld-prog,
@@ -1281,7 +1282,7 @@ address {
 }
 
 .zoom img {
-	transition: transform 0.4s ease;
+	transition: transform 0.4s var(--ease);
 }
 
 .zoom:hover img {
@@ -1390,7 +1391,7 @@ address {
 
 .footer__brand small {
 	font-family: var(--sans);
-	font-size: 0.8rem;
+	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	opacity: 0.85;
@@ -1452,17 +1453,17 @@ address {
 	gap: 0.15em;
 	color: var(--ink);
 	font-family: var(--sans);
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1;
 	letter-spacing: 0.35em;
 	user-select: none;
 }
 
-.chart span:nth-child(1) { font-size: 3.2rem; }
-.chart span:nth-child(2) { font-size: 2.3rem; }
-.chart span:nth-child(3) { font-size: 1.6rem; color: var(--red); }
-.chart span:nth-child(4) { font-size: 1.15rem; }
-.chart span:nth-child(5) { font-size: 0.85rem; }
+.chart span:nth-child(1) { font-size: 3rem; }
+.chart span:nth-child(2) { font-size: 2.25rem; }
+.chart span:nth-child(3) { font-size: 1.5rem; color: var(--red); }
+.chart span:nth-child(4) { font-size: 1.125rem; }
+.chart span:nth-child(5) { font-size: 0.75rem; }
 .chart span:nth-child(6) { font-size: 0.65rem; color: var(--notes); }
 
 /* Page heroes with illustration instead of photos */
@@ -1499,7 +1500,7 @@ address {
 	max-width: 14rem;
 }
 
-.art--chart .chart span:nth-child(1) { font-size: 4rem; }
+.art--chart .chart span:nth-child(1) { font-size: 3.75rem; }
 
 .hero--page .crumbs ol {
 	margin-bottom: 0.75rem;
@@ -1596,7 +1597,7 @@ address {
 	background: var(--mist);
 	color: inherit;
 	text-decoration: none;
-	transition: background-color 0.2s ease, transform 0.2s ease;
+	transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .tiles li {
@@ -1618,7 +1619,7 @@ address {
 .tile p {
 	margin: 0 0 1rem;
 	color: var(--grey);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 }
 
 .tile__more,
@@ -1628,13 +1629,13 @@ address {
 	gap: 0.4rem;
 	min-height: 2.75rem;
 	color: var(--ink);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 700;
 }
 
 .tile__more .i,
 .more .i {
-	transition: transform 0.2s ease;
+	transition: transform 0.2s var(--ease);
 }
 
 .tile:hover .tile__more .i,
@@ -1889,7 +1890,7 @@ address {
 .tile {
 	border: 1px solid var(--line);
 	background: #fff;
-	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+	transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .tile:hover,
@@ -1954,7 +1955,7 @@ address {
 	border-left: 1px solid rgb(255 255 255 / 0.25);
 	color: rgb(255 255 255 / 0.8);
 	font-family: var(--sans);
-	font-size: 0.8rem;
+	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
 }
@@ -2019,7 +2020,7 @@ address {
 }
 
 .btn--wa {
-	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+	transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 /* ==========================================================================
@@ -2092,7 +2093,7 @@ address {
 	}
 
 	.nav-mobile a {
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 	}
 }
 
@@ -2117,7 +2118,7 @@ html {
 }
 
 /* consent banner (track.js) */
-.consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:50;max-width:40rem;margin:0 auto;padding:1rem 1.25rem;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.15);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.95rem}
+.consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:50;max-width:40rem;margin:0 auto;padding:1rem 1.25rem;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.15);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.875rem}
 .consent p{margin:0 0 .75rem}
 .consent .btns{display:flex;gap:.5rem;flex-wrap:wrap}
 
@@ -2245,7 +2246,7 @@ h3 {
 }
 
 .btn {
-	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+	transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .btn[aria-disabled="true"],
@@ -2261,7 +2262,7 @@ h3 {
 	align-items: center;
 	gap: 0.5rem 1rem;
 	margin: 0.25rem 0 0;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
 
@@ -2346,7 +2347,7 @@ h3 {
 	}
 
 	.lead {
-		font-size: 1.0625rem;
+		font-size: 1rem;
 	}
 
 	.trust .status {
@@ -2402,7 +2403,7 @@ h3 {
 	.phonebar .btn {
 		min-height: 3.25rem;
 		padding-inline: 0.5rem;
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 	}
 
 	.phonebar .btn--line {
@@ -2421,7 +2422,7 @@ h3 {
 		grid-column: 1 / -1;
 		margin: 0;
 		color: var(--closed);
-		font-size: 0.8125rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		text-align: center;
 	}
@@ -2527,7 +2528,7 @@ h3 {
 	border: 1.5px solid var(--red);
 	border-radius: 50%;
 	color: var(--red);
-	font-size: 0.8rem;
+	font-size: 0.75rem;
 	font-weight: 700;
 	content: counter(toc);
 }
@@ -2567,7 +2568,7 @@ h3 {
 	text-align: center;
 }
 .post-dates{margin:0 0 .75rem;color:var(--muted,#555);font-size:.875rem}
-.article-intro__story{max-width:46rem;margin:0 0 1rem;font-size:1.0625rem}
+.article-intro__story{max-width:46rem;margin:0 0 1rem;font-size:1rem}
 /* Article photo: centered, the hero's offset line square behind it, floating line-drawn glasses */
 .article-photo {
 	max-width: 38rem;
@@ -2623,7 +2624,7 @@ h3 {
 .article-photo figcaption {
 	margin-top: 1.9rem;
 	color: #555;
-	font-size: 0.8125rem;
+	font-size: 0.75rem;
 }
 
 /* Phone polish (CSS only): one readable column of service cards, a hint that the menu scrolls. */
