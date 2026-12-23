@@ -2566,3 +2566,4 @@ h3 {
 	font-size: 0.875rem;
 	text-align: center;
 }
+.post-dates{margin:0 0 .75rem;color:var(--muted,#555);font-size:.875rem}

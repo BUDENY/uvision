@@ -22,6 +22,7 @@ ROOT = Path(__file__).parent
 SITE = os.environ.get("SITE_URL", "https://voir.ma/")  # canonical address
 ABS = os.environ.get("ABS_PATH", "/")  # absolute path prefix, used by 404.html only
 TODAY = date.today().isoformat()
+DMY = lambda iso: f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"  # visible dates; stamp_lastmod rewrites TODAY in both forms
 # ---- Google measurement: paste the IDs here (or pass them as env vars), then run build.py. ----
 # GA4 measurement ID (G-XXXXXXX). Empty = no tracking script at all, and the privacy page says so.
 GA_ID = os.environ.get("GA_ID", "")
@@ -514,15 +515,17 @@ def graph(slug, extra=None):
         {"@type": "WebPage", "@id": SITE + slug + "#page", "url": SITE + slug, "name": title, "description": desc, "inLanguage": UI[lang]["html"],
          "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#magasin"}, "dateModified": TODAY},
     ]
-    if slug == "":
+    page = nodes[1]
+    if base(slug) in ("", "notre-boutique/"):
         nodes.insert(0, business())
-        nodes[-1]["primaryImageOfPage"] = SITE + "assets/img/magasin-interieur-1024.jpg"
+    if base(slug) == "":
+        page["primaryImageOfPage"] = SITE + "assets/img/magasin-interieur-1024.jpg"
     elif slug != "ar/":
         home = HOME[lang]
         trail = [(UI[lang]["home"], home)] + ([(PAGES[parent(slug)][0], parent(slug))] if parent(slug) else []) + [(PAGES[slug][0], slug)]
         nodes.append({"@type": "BreadcrumbList", "@id": SITE + slug + "#ariane", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail, 1)]})
-        nodes[1]["breadcrumb"] = {"@id": SITE + slug + "#ariane"}
+        page["breadcrumb"] = {"@id": SITE + slug + "#ariane"}
     nodes += extra or []
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
 
@@ -1249,12 +1252,15 @@ def faq_block(title, items, here):
     return f'<section class="faq" id="questions" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{title}</h2>{faq_html(items, here)}</div></section>'
 
 
-def article_intro(lang, summary, parts):
+def article_intro(lang, summary, parts, published):
     """'In short' + a clickable outline of the article; parts are (anchor, title, html)."""
     short, outline = {"fr": ("En bref", "Dans cet article"), "ar": ("باختصار", "في هذا المقال")}[lang]
     items = "".join(f"<li>{fr(x)}</li>" for x in summary)
     toc = "".join(f'<li><a href="#{anchor}">{fr(title)}</a></li>' for anchor, title, _h in parts)
-    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap"><div class="article-intro__card">'
+    pub, upd = {"fr": ("Publié le", "mis à jour le"), "ar": ("نُشر في", "آخر تحديث")}[lang]
+    dates = (f'<p class="post-dates">{pub} <time datetime="{published}">{DMY(published)}</time> · '
+             f'{upd} <time datetime="{TODAY}">{DMY(TODAY)}</time></p>')
+    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}<div class="article-intro__card">'
             f'<div><h2>{short}</h2><ul class="article-intro__sum">{items}</ul></div>'
             f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div></div></section>')
 
@@ -1493,7 +1499,7 @@ def build_guide(lang):
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, t["pill"], h1, t["lead"], msg, art_frames(["papillon", "carree"], "ecaille"))}
-{article_intro(lang, gi["summary"], parts)}
+{article_intro(lang, gi["summary"], parts, t["published"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1655,7 +1661,7 @@ def build_soleil(lang):
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, t["pill"], h1, t["lead"], msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
-{article_intro(lang, t["summary"], parts)}
+{article_intro(lang, t["summary"], parts, t["published"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-soleil/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1733,7 +1739,7 @@ def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, pill, h1, t["lead"], t["msg"], art_frames(shapes, colour))}
-{article_intro(lang, t["summary"], parts)}
+{article_intro(lang, t["summary"], parts, t["published"])}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
 {related(slug, [HOME[lang] + r for r in rel_slugs])}
@@ -2644,13 +2650,13 @@ def stamp_lastmod():
     for slug in PAGES:
         f = ROOT / (slug + "index.html")
         html = f.read_text()
-        masked = html.replace(TODAY, "@@DATE@@")
+        masked = html.replace(TODAY, "@@DATE@@").replace(DMY(TODAY), "@@DMY@@")
         h = hashlib.sha256(masked.encode()).hexdigest()[:16]
         old = state.get(slug)
         d = old[1] if old and old[0] == h else TODAY
         state[slug] = [h, d]
         dates[slug] = d
-        f.write_text(masked.replace("@@DATE@@", d))
+        f.write_text(masked.replace("@@DATE@@", d).replace("@@DMY@@", DMY(d)))
     state_file.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
     return dates
 
