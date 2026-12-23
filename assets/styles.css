@@ -2568,7 +2568,63 @@ h3 {
 }
 .post-dates{margin:0 0 .75rem;color:var(--muted,#555);font-size:.875rem}
 .article-intro__story{max-width:46rem;margin:0 0 1rem;font-size:1.0625rem}
-.article-photo{margin:1.5rem 0 0;max-width:46rem}.article-photo img{width:100%;height:auto;border-radius:12px;display:block}.article-photo figcaption{font-size:.8125rem;color:#555;margin-top:.4rem}
+/* Article photo: centered, the hero's offset line square behind it, floating line-drawn glasses */
+.article-photo {
+	max-width: 38rem;
+	margin: 0.5rem auto 2.75rem;
+	text-align: center;
+}
+
+.article-photo__frame {
+	position: relative;
+	isolation: isolate;
+	margin: 0.9rem 0.9rem 0 0.9rem;
+}
+
+.article-photo__frame::before {
+	position: absolute;
+	inset: -0.9rem 0.9rem 0.9rem -0.9rem;
+	z-index: -1;
+	border: 2px solid var(--brand);
+	border-radius: calc(var(--radius-lg) + 0.4rem);
+	content: "";
+	opacity: 0.55;
+}
+
+.article-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow);
+}
+
+.article-photo__glasses {
+	position: absolute;
+	right: -0.75rem;
+	bottom: -1.25rem;
+	width: min(34%, 10rem);
+	padding: 0.7rem 0.8rem;
+	border: 1px solid var(--line);
+	border-radius: 1.1rem;
+	background: #fff;
+	box-shadow: 0 16px 36px -14px rgb(30 38 41 / 0.35);
+}
+
+[dir="rtl"] .article-photo__glasses {
+	right: auto;
+	left: -0.75rem;
+}
+
+[dir="rtl"] .article-photo__frame::before {
+	inset: -0.9rem -0.9rem 0.9rem 0.9rem;
+}
+
+.article-photo figcaption {
+	margin-top: 1.9rem;
+	color: #555;
+	font-size: 0.8125rem;
+}
 
 /* Phone polish (CSS only): one readable column of service cards, a hint that the menu scrolls. */
 @media (max-width: 39.99rem) {

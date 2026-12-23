@@ -1310,7 +1310,10 @@ def article_photo(slug):
     lang = lang_of(slug)
     alt = alt_fr if lang == "fr" else alt_ar
     credit = "Photo" if lang == "fr" else "صورة"
-    return (f'<figure class="article-photo">{picture("article-" + key, [640, 1024], "(min-width: 48rem) 46rem, 100vw", alt, slug, w=1024, h=682)}'
+    shape = {"soleil": "aviateur", "visage": "ronde", "signes": "rectangulaire", "fatigue": "carree",
+             "bleue": "rectangulaire", "enfant": "ronde", "progressifs": "papillon"}.get(key, "ovale")
+    glasses = f'<div class="article-photo__glasses" aria-hidden="true">{ix.frame_svg(shape, "frame frame--float draw c-rouge")}</div>'
+    return (f'<figure class="article-photo"><div class="article-photo__frame">{picture("article-" + key, [640, 1024], "(min-width: 48rem) 38rem, 100vw", alt, slug, w=1024, h=682)}{glasses}</div>'
             f'<figcaption>{credit}{NB if lang == "fr" else ""}: <a href="https://www.pexels.com/photo/{pid}/" rel="noopener">{who}</a> / Pexels</figcaption></figure>')
 
 
@@ -1323,9 +1326,9 @@ def article_intro(lang, summary, parts, published, story="", slug=""):
     dates = (f'<p class="post-dates">{pub} <time datetime="{published}">{DMY(published)}</time> · '
              f'{upd} <time datetime="{TODAY}">{DMY(TODAY)}</time> · {by} {AUTHOR_NAME[lang]}{"،" if lang == "ar" else ","} {AUTHOR_TITLE[lang]}</p>')
     story = f'<p class="article-intro__story">{fr(story)}</p>' if story else ""
-    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}{story}<div class="article-intro__card">'
+    return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}{story}{article_photo(slug)}<div class="article-intro__card">'
             f'<div><h2>{short}</h2><ul class="article-intro__sum">{items}</ul></div>'
-            f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div>{article_photo(slug)}</div></section>')
+            f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div></div></section>')
 
 
 def illu(svg, caption):
