@@ -2568,3 +2568,21 @@ h3 {
 }
 .post-dates{margin:0 0 .75rem;color:var(--muted,#555);font-size:.875rem}
 .article-intro__story{max-width:46rem;margin:0 0 1rem;font-size:1.0625rem}
+.article-photo{margin:1.5rem 0 0;max-width:46rem}.article-photo img{width:100%;height:auto;border-radius:12px;display:block}.article-photo figcaption{font-size:.8125rem;color:#555;margin-top:.4rem}
+
+/* Phone polish (CSS only): one readable column of service cards, a hint that the menu scrolls. */
+@media (max-width: 39.99rem) {
+	.tiles {
+		grid-template-columns: 1fr;
+	}
+
+	.nav-mobile .wrap {
+		-webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+		mask-image: linear-gradient(to right, #000 88%, transparent);
+	}
+
+	[dir="rtl"] .nav-mobile .wrap {
+		-webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
+		mask-image: linear-gradient(to left, #000 88%, transparent);
+	}
+}

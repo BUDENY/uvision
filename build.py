@@ -9,6 +9,7 @@ French pages live at the root (/lunettes-de-vue/…), Arabic pages under /ar/ wi
 URLs deliberately match the WordPress site (wp-content/themes/uvision), so moving
 to WordPress later keeps every address. All internal links and assets are relative.
 """
+import html as html_lib
 import json
 import os
 import re
@@ -530,6 +531,15 @@ def graph(slug, extra=None):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
 
 
+AUTHOR_TITLE = {"fr": "opticienne optométriste et contactologue", "ar": "أخصائية بصريات وقياس النظر والعدسات اللاصقة"}
+AUTHOR_NAME = {"fr": "Hajar", "ar": "هاجر"}
+
+
+def author(lang):
+    return {"@type": "Person", "@id": SITE + "#hajar", "name": AUTHOR_NAME[lang], "alternateName": "Hajar",
+            "jobTitle": AUTHOR_TITLE[lang], "worksFor": {"@id": SITE + "#magasin"}}
+
+
 def faq_graph(slug, items):
     return {"@type": "FAQPage", "@id": SITE + slug + "#questions", "inLanguage": UI[lang_of(slug)]["html"], "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a.replace(" {remb}", ""))}} for q, a in items]}
@@ -589,7 +599,7 @@ def head(slug, robots="index, follow, max-image-preview:large", extra="", title=
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{slug}">
-<meta property="og:image" content="{SITE}assets/img/partage-1200x630.jpg">
+<meta property="og:image" content="{share_img(slug)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{u['og_alt']}">
@@ -774,7 +784,7 @@ def build_home(lang):
     preload = (
         f'<link rel="preload" as="image" type="image/webp" '
         f'imagesrcset="{r}assets/img/magasin-interieur-640.webp 640w, {r}assets/img/magasin-interieur-1024.webp 1024w" '
-        'imagesizes="(min-width: 60rem) 34rem, 100vw" fetchpriority="high">\n' + graph(s) + "\n"
+        'imagesizes="(min-width: 60rem) 34rem, 100vw" fetchpriority="high">\n' + graph(s, [faq_graph(s, FAQ[lang][:4])]) + "\n"
     )
     store = "notre-boutique/" if lang == "fr" else "ar/notre-boutique/"
     faq = "faq/" if lang == "fr" else "ar/faq/"
@@ -1261,18 +1271,61 @@ def faq_block(title, items, here):
     return f'<section class="faq" id="questions" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{title}</h2>{faq_html(items, here)}</div></section>'
 
 
-def article_intro(lang, summary, parts, published, story=""):
+# Article photos from Pexels (free licence, credit shown). Files: assets/img/article-<key>-{640,1024}.{jpg,webp}, -partage.jpg (1200x630).
+PHOTOS = {
+    "blog/lunettes-de-soleil-conduite/": ("soleil", 2304794, "Alex Qian",
+        "Un conducteur porte des lunettes de soleil, vu dans le rétroviseur intérieur pendant un trajet",
+        "سائق يرتدي نظارات شمسية، يظهر في المرآة الداخلية للسيارة أثناء الطريق"),
+    "blog/choisir-lunettes-forme-visage/": ("visage", 1627639, "Francesco Paggiaro",
+        "Des montures de lunettes métalliques rangées dans un présentoir",
+        "إطارات نظارات معدنية مصفوفة في عارضة"),
+    "blog/signes-controle-de-la-vue/": ("signes", 5996748, "Pavel Danilyuk",
+        "Une paire de lunettes posée sur un tableau d’anneaux utilisé pour tester la vue",
+        "نظارات موضوعة على لوحة حلقات تُستعمل لقياس النظر"),
+    "blog/fatigue-oculaire-ecrans/": ("fatigue", 6345335, "Kaboompics",
+        "Un jeune homme se frotte les yeux sous ses lunettes, devant son ordinateur portable",
+        "شاب يفرك عينيه تحت نظاراته أمام حاسوبه المحمول"),
+    "blog/lunettes-anti-lumiere-bleue/": ("bleue", 35208, "Pixabay",
+        "Un bureau avec un écran d’ordinateur, un clavier, une tasse et des lunettes posées sur un carnet",
+        "مكتب عليه شاشة حاسوب ولوحة مفاتيح وكوب ونظارات فوق دفتر"),
+    "blog/examen-de-vue-enfant/": ("enfant", 8083726, "RDNE Stock project",
+        "Une petite fille qui porte des lunettes, en plein air",
+        "طفلة ترتدي نظارات في الهواء الطلق"),
+    "blog/verres-progressifs-40-ans/": ("progressifs", 267642, "Pixabay",
+        "Des lunettes de lecture posées sur un livre ouvert",
+        "نظارات قراءة موضوعة على كتاب مفتوح"),
+}
+
+
+def share_img(slug):
+    ph = PHOTOS.get(base(slug))
+    return SITE + (f"assets/img/article-{ph[0]}-partage.jpg" if ph else "assets/img/partage-1200x630.jpg")
+
+
+def article_photo(slug):
+    ph = PHOTOS.get(base(slug))
+    if not ph:
+        return ""
+    key, pid, who, alt_fr, alt_ar = ph
+    lang = lang_of(slug)
+    alt = alt_fr if lang == "fr" else alt_ar
+    credit = "Photo" if lang == "fr" else "صورة"
+    return (f'<figure class="article-photo">{picture("article-" + key, [640, 1024], "(min-width: 48rem) 46rem, 100vw", alt, slug, w=1024, h=682)}'
+            f'<figcaption>{credit}{NB if lang == "fr" else ""}: <a href="https://www.pexels.com/photo/{pid}/" rel="noopener">{who}</a> / Pexels</figcaption></figure>')
+
+
+def article_intro(lang, summary, parts, published, story="", slug=""):
     """'In short' + a clickable outline of the article; parts are (anchor, title, html)."""
     short, outline = {"fr": ("En bref", "Dans cet article"), "ar": ("باختصار", "في هذا المقال")}[lang]
     items = "".join(f"<li>{fr(x)}</li>" for x in summary)
     toc = "".join(f'<li><a href="#{anchor}">{fr(title)}</a></li>' for anchor, title, _h in parts)
-    pub, upd = {"fr": ("Publié le", "mis à jour le"), "ar": ("نُشر في", "آخر تحديث")}[lang]
+    pub, upd, by = {"fr": ("Publié le", "mis à jour le", "Par"), "ar": ("نُشر في", "آخر تحديث", "بقلم")}[lang]
     dates = (f'<p class="post-dates">{pub} <time datetime="{published}">{DMY(published)}</time> · '
-             f'{upd} <time datetime="{TODAY}">{DMY(TODAY)}</time></p>')
+             f'{upd} <time datetime="{TODAY}">{DMY(TODAY)}</time> · {by} {AUTHOR_NAME[lang]}{"،" if lang == "ar" else ","} {AUTHOR_TITLE[lang]}</p>')
     story = f'<p class="article-intro__story">{fr(story)}</p>' if story else ""
     return (f'<section class="article-intro" aria-label="{short}"><div class="wrap">{dates}{story}<div class="article-intro__card">'
             f'<div><h2>{short}</h2><ul class="article-intro__sum">{items}</ul></div>'
-            f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div></div></section>')
+            f'<nav class="toc" aria-label="{outline}"><h2>{outline}</h2><ol>{toc}</ol></nav></div>{article_photo(slug)}</div></section>')
 
 
 def illu(svg, caption):
@@ -1495,8 +1548,8 @@ def build_guide(lang):
     )
     a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
     article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
-               "datePublished": t["published"], "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
-               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug),
+               "author": author(lang), "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
     gi = GUIDE_INTRO[lang]
     parts = [
         ("forme", t["steps_h2"], section(t["steps_h2"], steps(t["steps"]), "block--steps", "forme")),
@@ -1509,7 +1562,7 @@ def build_guide(lang):
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, t["pill"], h1, " ".join(gi["summary"][:2]), msg, art_frames(["papillon", "carree"], "ecaille"))}
-{article_intro(lang, gi["summary"], parts, t["published"], t["lead"])}
+{article_intro(lang, gi["summary"], parts, t["published"], t["lead"], slug)}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-vue/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1664,14 +1717,14 @@ def build_soleil(lang):
     msg = t["msg"]
     a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
     article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
-               "datePublished": t["published"], "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
-               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug),
+               "author": author(lang), "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
     parts = [(anchor, title, section(title, inner, cls, anchor)) for anchor, title, inner, cls in t["sections"](a, t)]
     parts.append(("questions", t["faq_h2"], faq_block(t["faq_h2"], t["faq"], slug)))
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, t["pill"], h1, " ".join(t["summary"][:2]), msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
-{article_intro(lang, t["summary"], parts, t["published"], t["lead"])}
+{article_intro(lang, t["summary"], parts, t["published"], t["lead"], slug)}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-soleil/", "examen-de-vue/", "notre-boutique/"]])}
@@ -1741,15 +1794,15 @@ def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
     pill, faq_h2 = t.get("pill", "Guide"), t.get("faq_h2", "Questions fréquentes")
     a = lambda target, txt: f'<a href="{link(target, slug)}">{txt}</a>'
     article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
-               "datePublished": t["published"], "dateModified": TODAY, "image": SITE + "assets/img/partage-1200x630.jpg",
-               "author": {"@id": SITE + "#magasin"}, "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
+               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug),
+               "author": author(lang), "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
     # background alternates by position, so inserting a section never puts two grey blocks side by side
     parts = [(anchor, title, section(title, inner, "block--mist" if i % 2 else "", anchor)) for i, (anchor, title, inner, _cls) in enumerate(t["sections"](a, t))]
     parts.append(("questions", faq_h2, faq_block(faq_h2, t["faq"], slug)))
     html = head(slug, extra=graph(slug, [article]) + "\n") + chrome_top(slug) + f"""
 <main id="contenu">
 {page_hero(slug, pill, h1, " ".join(t["summary"][:2]), t["msg"], art_frames(shapes, colour))}
-{article_intro(lang, t["summary"], parts, t["published"], t["lead"])}
+{article_intro(lang, t["summary"], parts, t["published"], t["lead"], slug)}
 {"".join(h for _a, _t, h in parts)}
 {cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
 {related(slug, [HOME[lang] + r for r in rel_slugs])}
@@ -2538,6 +2591,17 @@ def build_llms():
 {faq}
 """
     (ROOT / "llms.txt").write_text(text)
+    full = [text, "\n# Contenu complet des pages / المحتوى الكامل للصفحات\n"]
+    for slug in PAGES:
+        f = ROOT / (slug + "index.html")
+        main = re.search(r"<main[^>]*>(.*?)</main>", f.read_text(), re.S)
+        if not main:
+            continue
+        body = re.sub(r'<div class="hero__art">.*?</section>', " ", main.group(1), flags=re.S)  # decorative eye chart
+        body = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", body, flags=re.S)
+        body = html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))).strip()
+        full.append(f"\n## {PAGES[slug][1]}\nURL: {SITE}{slug}\n\n{body}\n")
+    (ROOT / "llms-full.txt").write_text("".join(full))
 
 
 def build_faq(lang):
