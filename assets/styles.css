@@ -2643,3 +2643,70 @@ h3 {
 		mask-image: linear-gradient(to left, #000 88%, transparent);
 	}
 }
+
+/* Google Ads offer page (offre-lunettes/): phone first */
+.ad .header .wrap { display: flex; align-items: center; justify-content: space-between; }
+.offer { padding-block: 0.75rem 0; }
+.offer__card { padding: 1.25rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--gradient); }
+.offer__eyebrow { margin: 0 0 0.35rem; color: var(--red); font-size: 0.875rem; font-weight: 600; }
+.offer h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.offer__price { display: flex; align-items: baseline; gap: 0.5rem; color: var(--red); }
+.offer__price small { font-size: 1.125rem; font-weight: 600; }
+.offer__price b { font-size: min(3.75rem, 16vw); white-space: nowrap; font-weight: 700; line-height: 1.1; }
+.offer__incl { margin: 0; font-weight: 600; }
+.offer__gifts { margin-block: 0.9rem; padding: 0.8rem 0.9rem; border: 1.5px dashed var(--red); border-radius: var(--radius); background: var(--white); }
+.offer__gifts h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+.offer__gifts ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.4; }
+.offer__gifts li { display: flex; align-items: center; gap: 0.6rem; }
+.offer__gifts .i { flex: none; color: var(--red); }
+.offer__card .btn, .offer-now .btn { width: 100%; min-height: 3.5rem; font-size: 1.125rem; }
+.offer__note { margin: 0.5rem 0 0; color: var(--grey); font-size: 0.875rem; text-align: center; }
+.offer__card .trust { justify-content: center; margin: 0.6rem 0 0; }
+.offer__photo { display: none; }
+.offer__place { display: grid; gap: 1.25rem; }
+.offer__place img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.offer__terms { margin-top: 1.5rem; color: var(--notes); font-size: 0.875rem; }
+.offer-foot { padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.offer-foot .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+/* One green button at a time: the bar appears once the offer's own button has scrolled away (app.js) */
+.ad .phonebar { transition: transform 0.3s var(--ease), visibility 0.3s; }
+.ad .phonebar.is-away { transform: translateY(110%); visibility: hidden; }
+
+.offer__card .trust .status { display: inline-flex; }
+[dir="rtl"] .offer__price b { font-size: min(3rem, 12.5vw); }
+[dir="rtl"] .offer__price small { font-size: 0.875rem; white-space: nowrap; }
+/* Short phone screens: the button comes before the gifts, clear of the consent banner */
+@media (max-width: 47.99rem) and (max-height: 47rem) {
+	.offer__card { display: flex; flex-direction: column; }
+	.offer__card .btn { margin-top: 0.8rem; }
+	.offer__gifts { order: 1; margin-bottom: 0; }
+	.offer__card .trust { order: 2; }
+}
+
+.offer-now .checklist + p { margin-block: 1rem; }
+
+@media (max-width: 47.99rem) {
+	.offer-foot { padding-bottom: 8.5rem; }
+	/* Consent banner: compact and at the very bottom, so it never hides the offer button */
+	.ad .consent { inset-inline: 0.5rem; bottom: 0.5rem; padding: 0.6rem 0.8rem; font-size: 0.75rem; line-height: 1.4; }
+	.ad .consent p { margin-bottom: 0.4rem; }
+	.ad .consent .btn { flex: 1; min-height: 2.75rem; padding-block: 0.25rem; }
+}
+
+@media (min-width: 48rem) {
+	.offer { padding-block: 2rem 0; }
+	.offer__card { padding: 2rem; }
+	.offer h1 { font-size: 2.25rem; }
+	.offer__place { grid-template-columns: 24rem 1fr; align-items: center; }
+	.offer-now .btn { width: auto; }
+}
+
+@media (min-width: 60rem) {
+	.offer__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3.5rem; }
+	.offer__photo { display: block; }
+}
+
+.sources { padding-block: 0 2.5rem; }
+.sources h2 { font-size: 1.25rem; }
+.sources ul { margin: 0; padding-inline-start: 1.25rem; font-size: 0.875rem; line-height: 1.6; }
+.sources li + li { margin-top: 0.4rem; }

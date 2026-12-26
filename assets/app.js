@@ -105,6 +105,13 @@
 		update();
 	}
 
+	/* Ad page: keep the bottom bar away while the offer's own button is on screen */
+	const offerCta = $( '.offer__card .btn--wa' );
+	const adBar = $( '.ad .phonebar' );
+	if ( offerCta && adBar && 'IntersectionObserver' in window ) {
+		new IntersectionObserver( ( [ e ] ) => adBar.classList.toggle( 'is-away', e.isIntersecting ) ).observe( offerCta );
+	}
+
 	/* Open-now status (shop time zone), next to the WhatsApp / call buttons. Hours come from build.py. */
 	const statusEls = $$( '[data-open-status]' );
 	if ( statusEls.length && root.dataset.hours ) {

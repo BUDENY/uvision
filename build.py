@@ -208,6 +208,10 @@ PAGES = {
                          "Lunettes pour enfants à Meknès : des montures à la taille de votre enfant, essayées et ajustées au magasin UVISION."),
     "lentilles-de-contact/": ("Lentilles", "Lentilles de contact à Meknès | voir.ma by UVISION",
                               "Lentilles de contact chez UVISION à Meknès : vente et adaptation sur ordonnance. Demandez la disponibilité de votre référence sur WhatsApp."),
+    "offre-lunettes/": ("Offre lunettes", "Lunettes de vue complètes dès 440 DH à Meknès | UVISION",
+        "Monture et verres simples compris dès 440 DH, contrôle de la vue gratuit sans obligation d’achat, pochette, chiffon et liquide offerts. Lot Ennaim II, Meknès."),
+    "ar/offre-lunettes/": ("عرض النظارات", "نظارات طبية كاملة ابتداءً من 440 درهم في مكناس | UVISION",
+        "الإطار والزجاج العادي ابتداءً من 440 درهم، فحص النظر بالمجان بدون إلزام بالشراء، ومعها هدايا. تجزئة النعيم 2، مكناس."),
     "examen-de-vue/": ("Contrôle de la vue", "Examen de vue à Meknès : contrôle gratuit | voir.ma by UVISION",
                        "Contrôle de la vue gratuit au magasin UVISION à Meknès, par notre optométriste : pour qui, comment ça se passe, et ce qu’il ne remplace pas."),
     "notre-boutique/": ("Le magasin", "UVISION Meknès : adresse, horaires, itinéraire (Lot Ennaim II)",
@@ -1535,6 +1539,53 @@ def build_blog(lang):
     write(slug, html)
 
 
+# Outside sources, each read on 2026-12-26 and tied to the claim it backs. The face-shape guide is style advice: none needed.
+SRC = {
+    "aao_strain": ("American Academy of Ophthalmology", "https://www.aao.org/eye-health/diseases/what-is-eye-strain", "en"),
+    "aao_screen": ("American Academy of Ophthalmology", "https://www.aao.org/eye-health/tips-prevention/computer-usage", "en"),
+    "aao_blue": ("American Academy of Ophthalmology", "https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light", "en"),
+    "inrs": ("INRS", "https://www.inrs.fr/risques/travail-ecran/prevention-risques.html", "fr"),
+    "cochrane": ("Cochrane, 2023", "https://www.cochrane.org/fr/evidence/CD013244_blue-light-filtering-spectacle-lenses-visual-performance-macular-back-part-eye-protection-and", "fr"),
+    "ameli_enfant": ("Assurance Maladie (ameli.fr)", "https://www.ameli.fr/assure/sante/themes/astigmatisme/sante-yeux-enfant", "fr"),
+    "ameli_retine": ("Assurance Maladie (ameli.fr)", "https://www.ameli.fr/assure/sante/urgence/pathologies/decollement-retine", "fr"),
+    "has_leuco": ("Haute Autorité de santé", "https://www.has-sante.fr/upload/docs/application/pdf/Amblyopie_recos.pdf", "fr"),
+    "has_lunettes": ("Haute Autorité de santé", "https://www.has-sante.fr/upload/docs/application/pdf/2011-04/renouveler_ses_lunettes_de_vue_-_mode_demploi_-_document_pour_les_usagers_-_pour_impression_recto_verso.pdf", "fr"),
+    "nei": ("National Eye Institute", "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/presbyopia", "en"),
+    "inc": ("Institut national de la consommation", "https://www.inc-conso.fr/content/les-lunettes-de-soleil", "fr"),
+    "route": ("Sécurité routière", "https://www.securite-routiere.gouv.fr/sites/default/files/2026-04/depliant_vue.pdf", "fr"),
+}
+SOURCES = {
+    FATIGUE: [("aao_strain", "La règle des 20-20-20", "قاعدة 20-20-20"),
+              ("aao_screen", "On cligne moins des yeux devant un écran", "نرمش أقل أمام الشاشة"),
+              ("inrs", "Distance de 50 à 70 cm et hauteur de l’écran", "مسافة 50 إلى 70 سم وعلوّ الشاشة")],
+    BLEUE: [("cochrane", "Verres filtrants, fatigue visuelle et sommeil : ce que montrent les essais", "النظارات المرشِّحة وإجهاد العين والنوم: ما تُظهره التجارب"),
+            ("aao_blue", "Le soleil émet bien plus de lumière bleue que les écrans", "الشمس تبعث ضوءًا أزرق أكثر بكثير من الشاشات")],
+    ENFANT: [("ameli_enfant", "Signes qui demandent un examen, et dépistage selon l’âge", "علامات تستدعي الفحص، والكشف حسب العمر"),
+             ("has_leuco", "Tache blanche dans la pupille : un examen dans les jours qui suivent", "بقعة بيضاء في الحدقة: فحص خلال الأيام الموالية")],
+    PROGRESSIFS: [("has_lunettes", "La presbytie après 40 ans et ses signes", "قصو البصر الشيخوخي بعد 40 سنة وعلاماته"),
+                  ("nei", "Une évolution normale, qui touche tout le monde avec l’âge", "تطور طبيعي يصيب الجميع مع التقدم في العمر")],
+    SIGNES: [("has_lunettes", "Éloigner son journal pour lire : un signe de presbytie", "إبعاد الجريدة للقراءة: علامة على قصو البصر الشيخوخي"),
+             ("ameli_enfant", "Les signes à surveiller chez l’enfant", "العلامات التي يجب مراقبتها عند الطفل"),
+             ("ameli_retine", "Éclairs, points noirs, voile : les signes d’alerte", "ومضات أو نقط سوداء أو ستار: علامات الإنذار")],
+    SOLEIL: [("inc", "Catégories de verres, teintes et conduite", "فئات العدسات وألوانها والسياقة"),
+             ("route", "Pas de catégorie 4 ni de verres trop foncés au volant", "لا للفئة 4 ولا للعدسات الداكنة جدًا أثناء السياقة")],
+}
+
+
+def sources_html(slug):
+    items = SOURCES.get(base(slug))
+    if not items:
+        return ""
+    ar = lang_of(slug) == "ar"
+    tag = {"fr": ("", "بالفرنسية"), "en": ("en anglais", "بالإنجليزية")}
+    lis = ""
+    for key, claim_fr, claim_ar in items:
+        name, url, hl = SRC[key]
+        note = tag[hl][ar]
+        lis += f'<li>{fr(claim_ar if ar else claim_fr)}{" : " if not ar else ": "}<a href="{url}" hreflang="{hl}" rel="noopener"><bdi>{name}</bdi></a>{f" ({note})" if note else ""}</li>'
+    return f'<section class="sources" aria-labelledby="sources"><div class="wrap"><h2 id="sources">{"المصادر" if ar else "Sources"}</h2><ul>{lis}</ul></div></section>\n'
+
+
 def build_guide(lang):
     slug = HOME[lang] + GUIDE
     set_lang(lang)
@@ -1720,7 +1771,7 @@ def build_soleil(lang):
     msg = t["msg"]
     a = lambda target, text: f'<a href="{link(target, slug)}">{text}</a>'
     article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
-               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug),
+               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug), "citation": [SRC[k][1] for k, *_ in SOURCES[base(slug)]],
                "author": author(lang), "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
     parts = [(anchor, title, section(title, inner, cls, anchor)) for anchor, title, inner, cls in t["sections"](a, t)]
     parts.append(("questions", t["faq_h2"], faq_block(t["faq_h2"], t["faq"], slug)))
@@ -1729,7 +1780,7 @@ def build_soleil(lang):
 {page_hero(slug, t["pill"], h1, " ".join(t["summary"][:2]), msg, art_frames(["aviateur", "rectangulaire"], "noir"))}
 {article_intro(lang, t["summary"], parts, t["published"], t["lead"], slug)}
 {"".join(h for _a, _t, h in parts)}
-{cta_band(t["cta"][0], t["cta"][1], msg, slug)}
+{sources_html(slug)}{cta_band(t["cta"][0], t["cta"][1], msg, slug)}
 {related(slug, [HOME[lang] + s for s in ["lunettes-de-soleil/", "examen-de-vue/", "notre-boutique/"]])}
 </main>
 """ + chrome_bottom(slug)
@@ -1797,7 +1848,7 @@ def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
     pill, faq_h2 = t.get("pill", "Guide"), t.get("faq_h2", "Questions fréquentes")
     a = lambda target, txt: f'<a href="{link(target, slug)}">{txt}</a>'
     article = {"@type": "BlogPosting", "isPartOf": {"@id": SITE + HOME[lang] + BLOG + "#blog"}, "@id": SITE + slug + "#article", "headline": h1, "inLanguage": UI[lang]["html"],
-               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug),
+               "datePublished": t["published"], "dateModified": TODAY, "image": share_img(slug), "citation": [SRC[k][1] for k, *_ in SOURCES[base(slug)]],
                "author": author(lang), "publisher": {"@id": SITE + "#magasin"}, "mainEntityOfPage": {"@id": SITE + slug + "#page"}}
     # background alternates by position, so inserting a section never puts two grey blocks side by side
     parts = [(anchor, title, section(title, inner, "block--mist" if i % 2 else "", anchor)) for i, (anchor, title, inner, _cls) in enumerate(t["sections"](a, t))]
@@ -1807,7 +1858,7 @@ def build_post(lang, base_slug, text, shapes, colour, rel_slugs):
 {page_hero(slug, pill, h1, " ".join(t["summary"][:2]), t["msg"], art_frames(shapes, colour))}
 {article_intro(lang, t["summary"], parts, t["published"], t["lead"], slug)}
 {"".join(h for _a, _t, h in parts)}
-{cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
+{sources_html(slug)}{cta_band(t["cta"][0], t["cta"][1], t["msg"], slug)}
 {related(slug, [HOME[lang] + r for r in rel_slugs])}
 </main>
 """ + chrome_bottom(slug)
@@ -2596,6 +2647,8 @@ def build_llms():
     (ROOT / "llms.txt").write_text(text)
     full = [text, "\n# Contenu complet des pages / المحتوى الكامل للصفحات\n"]
     for slug in PAGES:
+        if slug in NOINDEX:
+            continue
         f = ROOT / (slug + "index.html")
         main = re.search(r"<main[^>]*>(.*?)</main>", f.read_text(), re.S)
         if not main:
@@ -2683,6 +2736,79 @@ def build_prose(slug, h1, body):
     write(slug, html)
 
 
+# Google Ads landing page: one offer, one action (funnel-architect, docs/funnel.md). Not indexed, not in sitemap/llms.
+NOINDEX = {"offre-lunettes/", "ar/offre-lunettes/"}
+AD_TEXT = {
+    "fr": dict(eyebrow="Opticien à Meknès, Lot Ennaim II", h1="Vos lunettes de vue complètes", from_="dès", price="440 DH", incl="Monture et verres simples compris",
+        gifts_h="Offert", gifts=[("eye", "Contrôle de la vue, sans obligation d’achat"), ("calendar", "Accompagnement et contrôle après 15 jours"), ("glasses", "Avec vos lunettes : pochette, chiffon et liquide")],
+        msg="Bonjour UVISION, je veux profiter de l’offre lunettes complètes dès 440 DH.", cta="Je veux cette offre", cta_note="Le message WhatsApp est déjà écrit. Il reste à l’envoyer.",
+        how="Comment en profiter", steps=[("Envoyez le message", "Ou passez directement au magasin, sans rendez-vous."),
+            ("Choisissez au magasin", "Nous contrôlons votre vue, puis vous essayez les montures."),
+            ("Vous connaissez le prix total", "Il est confirmé avant la commande. Vous décidez ensuite.")],
+        now="Pourquoi maintenant ?", now_list=["Vous éloignez le téléphone pour lire", "Vous plissez les yeux devant un panneau", "Vos lunettes sont rayées ou ne vous vont plus"],
+        now_p="Si une de ces phrases vous parle, n’attendez pas la prochaine gêne : le contrôle est gratuit et vous repartez sans rien devoir.",
+        place="Où nous trouver", map="Ouvrir l’itinéraire", q="Vos questions",
+        terms="Prix à partir de 440 DH, monture et verres simples compris. L’antireflet, les verres progressifs et les autres options sont en supplément. Le prix final dépend de votre correction, de la monture et des verres choisis. Le contrôle de la vue n’est pas un examen médical.",
+        alt="L’intérieur du magasin UVISION à Meknès",
+        hours="Lundi à vendredi : 10:00–13:30 et 15:30–20:30<br>Samedi : 10:00–14:00"),
+    "ar": dict(eyebrow="محل نظارات في مكناس، تجزئة النعيم 2", h1="نظارات طبية كاملة", from_="ابتداءً من", price="440 درهم", incl="الإطار والزجاج العادي داخلين في الثمن",
+        gifts_h="بالمجان", gifts=[("eye", "فحص النظر، بدون إلزام بالشراء"), ("calendar", "مواكبة ومراقبة بعد 15 يوم"), ("glasses", "مع النظارات: جيب، منديل وسائل التنظيف")],
+        msg="السلام عليكم UVISION، بغيت نستافد من عرض النظارات الكاملة ابتداءً من 440 درهم.", cta="بغيت هاد العرض", cta_note="رسالة واتساب مكتوبة من قبل. بقا غير ترسلوها.",
+        how="كيفاش تستافدوا", steps=[("رسلوا الرسالة", "ولا دوزوا مباشرة للمحل، بلا موعد."),
+            ("ختاروا فالمحل", "كنفحصوا ليكم النظر، ومن بعد كتجربوا الإطارات."),
+            ("كتعرفوا الثمن الكامل", "كيتأكد قبل الطلب. ومن بعد القرار ديالكم.")],
+        now="علاش دابا؟", now_list=["كتبعدوا التلفون باش تقراو", "كتزيّروا عينيكم باش تقراو بلاكة", "النظارات ديالكم مخدوشة ولا ما بقاتش مناسبة"],
+        now_p="إلا كانت شي وحدة فيهم كتوقع ليكم، ما تسناوش: الفحص بالمجان وما كيلزمكم بوالو.",
+        place="فين كاينين", map="فتح الطريق", q="أسئلة",
+        terms="الثمن ابتداءً من 440 درهم، الإطار والزجاج العادي داخلين. الزجاج ضد الانعكاس والزجاج التدريجي والخيارات الأخرى بثمن إضافي. الثمن النهائي على حساب القياس والإطار والزجاج اللي ختاريتو. فحص النظر ماشي فحص طبي.",
+        alt="داخل محل UVISION في مكناس",
+        hours="من الاثنين إلى الجمعة: 10:00–13:30 و15:30–20:30<br>السبت: 10:00–14:00"),
+}
+
+
+def build_ad(lang):
+    """Phone first: offer, gifts and button fit the first screen. No menu, so nothing competes with the offer."""
+    slug = HOME[lang] + "offre-lunettes/"
+    set_lang(lang)
+    t, u = AD_TEXT[lang], UI[lang]
+    b_wa, b_call, b_map = u["bar"]
+    cta = f'<a class="btn btn--wa" href="{wa(t["msg"])}" rel="noopener">{icon("chat")}{t["cta"]}</a>'
+    gifts = "".join(f"<li>{icon(i)}<span>{fr(g)}</span></li>" for i, g in t["gifts"])
+    html = head(slug, robots="noindex, follow").replace("<body", '<body class="ad"', 1) + f"""<header class="header"><div class="wrap">
+{brand(slug)}
+{lang_switch(slug)}
+</div></header>
+<main id="contenu">
+<section class="offer" aria-labelledby="titre"><div class="wrap offer__grid">
+<div class="offer__card">
+<p class="offer__eyebrow">{fr(t['eyebrow'])}</p>
+<h1 id="titre">{fr(t['h1'])} <span class="offer__price"><small>{t['from_']}</small> <b>{t['price'].replace(' ', NB)}</b></span></h1>
+<p class="offer__incl">{fr(t['incl'])}</p>
+<div class="offer__gifts"><h2>{fr(t['gifts_h'])}</h2><ul>{gifts}</ul></div>
+{cta}
+<p class="offer__note">{fr(t['cta_note'])}</p>
+{trust_row(lang)}
+</div>
+<div class="hero__photo offer__photo">{picture("magasin-interieur", [640, 1024], "34rem", t['alt'], slug, w=1024, h=575)}</div>
+</div></section>
+{section(t['how'], steps(t['steps']), "steps")}
+{section(t['now'], checklist(t['now_list']) + f"<p>{fr(t['now_p'])}</p>" + cta, "offer-now")}
+{section(t['place'], f'<div class="offer__place">{picture("magasin-facade", [640, 1080], "(min-width: 48rem) 24rem, 100vw", t["place"], slug, w=1080, h=1080)}<div><p>{ADDRESS if lang == "fr" else ADDRESS_AR}</p><p>{t["hours"]}</p><a class="btn btn--line" href="{FACTS["maps"]}" rel="noopener">{icon("pin")}{t["map"]}</a></div></div>')}
+<section class="faq" aria-labelledby="questions-titre"><div class="wrap"><h2 id="questions-titre">{t['q']}</h2>{faq_html([FAQ[lang][i] for i in (5, 23, 1)], slug)}<p class="offer__terms">{fr(t['terms'])}</p></div></section>
+</main>
+<footer class="offer-foot"><div class="wrap"><a href="{link('mentions-legales/', slug)}">{u['legal']}</a><a href="{link('politique-de-confidentialite/', slug)}">{u['privacy']}</a></div></footer>
+<nav class="phonebar" aria-label="{u['quick']}">
+<p class="phonebar__status" data-open-status hidden></p>
+<a class="btn btn--wa" href="{wa(t['msg'])}" rel="noopener">{icon('chat')}{b_wa}</a>
+<a class="btn btn--line" href="{TEL}">{icon('phone')}{b_call}</a>
+<a class="btn btn--line" href="{FACTS['maps']}" rel="noopener">{icon('pin')}{b_map}</a>
+</nav>
+</body>
+</html>
+"""
+    write(slug, html)
+
+
 def build_404():
     # Served for unknown addresses at any depth: absolute paths.
     html = head("", robots="noindex", canonical=False, title="Page introuvable | voir.ma by UVISION", desc="Page introuvable sur voir.ma.")
@@ -2744,6 +2870,8 @@ def build_meta_files():
     urls = []
     dates = stamp_lastmod()
     for slug in PAGES:
+        if slug in NOINDEX:
+            continue
         imgs = "".join(f"<image:image><image:loc>{SITE}assets/img/{i}</image:loc></image:image>" for i in images.get(base(slug), []))
         alt = ""
         other = twin(slug)
@@ -2787,6 +2915,8 @@ if __name__ == "__main__":
         build_post("fr", post_slug, text, shapes, colour, rel_slugs)
         if post_slug in POSTS_AR:
             build_post("ar", post_slug, POSTS_AR[post_slug], shapes, colour, rel_slugs)
+    build_ad("fr")
+    build_ad("ar")
     set_lang("fr")
     build_prose("mentions-legales/", "Mentions légales", LEGAL)
     build_prose("politique-de-confidentialite/", "Politique de confidentialité", PRIVACY)
